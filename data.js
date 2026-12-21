@@ -3,6 +3,7 @@
 // FPL feed (kick-off times, injury news, set-piece orders, season xG/xA).
 window.PFC_DATA = {
   gw: 17,
+  statsThrough: 15, // last SuperCoach round included in the season numbers
   roundLabel: 'Boxing Day round',
   updated: { solio: '21 Dec 5:29pm', fpl: '21 Dec 6:25pm' },
 
@@ -34,23 +35,24 @@ window.PFC_DATA = {
   // Empty until the next refresh.
   prevClubs: {},
 
-  // Squad (SuperCoach): position, club, form (season average, last-3 average), minutes per game.
+  // Squad (SuperCoach): position, club, season total, base average (points minus goals, assists and clean sheets, per game),
+  // season average, last-3 average and minutes per game.
   // sp = set-piece orders and inj = injury note are fallbacks; the live FPL file overrides them when present.
   squad: [
-    { name: 'Verbruggen', club: 'BHA', pos: 'GK', avg: 8.73, avg3: 10.0, mpg: 90 },
-    { name: 'Kerkez', club: 'LIV', pos: 'DEF', avg: 6.33, avg3: 6.33, mpg: 81 },
-    { name: 'Vuskovic', club: 'BHA', pos: 'DEF', avg: 10.13, avg3: 13.0, mpg: 86 },
-    { name: 'Van Hecke', club: 'TOT', pos: 'DEF', avg: 10.43, avg3: 7.0, mpg: 87 },
-    { name: 'Gudmundsson', club: 'LEE', pos: 'DEF', avg: 8.67, avg3: 12.67, mpg: 82 },
-    { name: 'Truffert', club: 'BOU', pos: 'DEF', avg: 7.4, avg3: 6.33, mpg: 90 },
-    { name: 'Palmer', club: 'CHE', pos: 'MID', avg: 9.4, avg3: 11.0, mpg: 88, solio: ['Goals #8', 'Assists #10'], sp: ['Pens'] },
-    { name: 'Caicedo', club: 'CHE', pos: 'MID', avg: 6.82, avg3: 12.33, mpg: 74 },
-    { name: 'Anderson', club: 'MCI', pos: 'MID', avg: 7.53, avg3: 7.0, mpg: 82 },
-    { name: 'Stach', club: 'LEE', pos: 'MID', avg: 6.85, avg3: 4.0, mpg: 59, sp: ['FKs', 'Corners 2nd'] },
-    { name: 'Ahoka', club: 'SUN', pos: 'MID', avg: 7.71, avg3: 9.33, mpg: 80 },
-    { name: 'Anthony', club: 'BRE', pos: 'FWD', avg: 7.29, avg3: 8.0, mpg: 63 },
-    { name: 'Mbeumo', club: 'MUN', pos: 'FWD', avg: 7.67, avg3: 7.67, mpg: 78, sp: ['Pens 2nd', 'Corners 2nd', 'FKs 2nd'] },
-    { name: 'Kroupi', club: 'BOU', pos: 'FWD', avg: 2.88, avg3: 1.67, mpg: 30, sp: ['Pens'] }
+    { name: 'Verbruggen', club: 'BHA', pos: 'GK', total: 131, base: 3.9, avg: 8.73, avg3: 10.0, mpg: 90 },
+    { name: 'Kerkez', club: 'LIV', pos: 'DEF', total: 95, base: 4.3, avg: 6.33, avg3: 6.33, mpg: 81 },
+    { name: 'Vuskovic', club: 'BHA', pos: 'DEF', total: 152, base: 5.7, avg: 10.13, avg3: 13.0, mpg: 86 },
+    { name: 'Van Hecke', club: 'TOT', pos: 'DEF', total: 146, base: 6.1, avg: 10.43, avg3: 7.0, mpg: 87 },
+    { name: 'Gudmundsson', club: 'LEE', pos: 'DEF', total: 104, base: 4.8, avg: 8.67, avg3: 12.67, mpg: 82 },
+    { name: 'Truffert', club: 'BOU', pos: 'DEF', total: 111, base: 4.9, avg: 7.4, avg3: 6.33, mpg: 90 },
+    { name: 'Palmer', club: 'CHE', pos: 'MID', total: 141, base: 5.1, avg: 9.4, avg3: 11.0, mpg: 88, solio: ['Goals #8', 'Assists #10'], sp: ['Pens'] },
+    { name: 'Caicedo', club: 'CHE', pos: 'MID', total: 75, base: 4.8, avg: 6.82, avg3: 12.33, mpg: 74 },
+    { name: 'Anderson', club: 'MCI', pos: 'MID', total: 113, base: 5.5, avg: 7.53, avg3: 7.0, mpg: 82 },
+    { name: 'Stach', club: 'LEE', pos: 'MID', total: 89, base: 5.6, avg: 6.85, avg3: 4.0, mpg: 59, sp: ['FKs', 'Corners 2nd'] },
+    { name: 'Ahoka', club: 'SUN', pos: 'MID', total: 54, base: 6.9, avg: 7.71, avg3: 9.33, mpg: 80 },
+    { name: 'Anthony', club: 'BRE', pos: 'FWD', total: 102, base: 4.4, avg: 7.29, avg3: 8.0, mpg: 63 },
+    { name: 'Mbeumo', club: 'MUN', pos: 'FWD', total: 115, base: 4.6, avg: 7.67, avg3: 7.67, mpg: 78, sp: ['Pens 2nd', 'Corners 2nd', 'FKs 2nd'] },
+    { name: 'Kroupi', club: 'BOU', pos: 'FWD', total: 23, base: 2.1, avg: 2.88, avg3: 1.67, mpg: 30, sp: ['Pens'] }
   ],
 
   // Legal formations (DEF-MID-FWD). Edit if the league's list differs.
@@ -60,7 +62,7 @@ window.PFC_DATA = {
   notes: {
     gw: 17,
     xi: ['Verbruggen', 'Van Hecke', 'Vuskovic', 'Gudmundsson', 'Truffert', 'Palmer', 'Caicedo', 'Anderson', 'Ahoka', 'Anthony', 'Mbeumo'],
-    closeCall: 'Truffert over Kerkez. Kerkez has the better fixture (37% clean sheet chance at Hull against 21% at Spurs), but Truffert has played every minute and his base points don\u2019t rely on clean sheets.'
+    closeCall: 'Kerkez has the better fixture (37% clean sheet chance at Hull against 21% at Spurs), but Truffert has played every minute and his base points don\u2019t rely on clean sheets.'
   },
 
   // Free agents: top 6 per outfield position by form (season and last-3 average), min 45 mins a game.
