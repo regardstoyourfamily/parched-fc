@@ -396,9 +396,12 @@
   };
   // Opponent from the league file when it covers this gameweek
   const fixtureOpp = () => {
-    if (!LG || LG.round !== L.gw) return null;
-    const f = LG.fixtures.find(x => x[0] === SC.myTeam || x[1] === SC.myTeam);
-    return f ? (f[0] === SC.myTeam ? f[1] : f[0]) : null;
+    if (LG && LG.round === L.gw) {
+      const f = LG.fixtures.find(x => x[0] === SC.myTeam || x[1] === SC.myTeam);
+      if (f) return f[0] === SC.myTeam ? f[1] : f[0];
+    }
+    const c = D.h2hCycle;
+    return c && c.length ? c[(L.gw - 1) % c.length] : null;
   };
   let oppSel = null;
   try { oppSel = localStorage.getItem('pfc-opp'); } catch (e) { /* storage unavailable */ }

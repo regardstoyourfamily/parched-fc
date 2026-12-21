@@ -41,6 +41,8 @@ window.PFC_DATA = {
 
   // Next head-to-head opponent (SuperCoach team id) and the league's team names, set at each weekly update.
   opponent: null,
+  // Parched FC's H2H order (league reference doc): GW n plays h2hCycle[(n-1) % 9]. GW37-38 repeat GW1-2.
+  h2hCycle: ['5703', '6367', '6167', '5702', '5701', '6118', '6368', '5692', '5695'],
   teamNames: {},
 
   // Claude's notes from the weekly update. Shown only while the live data is for this gameweek.
