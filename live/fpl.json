@@ -1,5 +1,5 @@
 {
- "fetched": "21 Dec 9:01pm",
+ "fetched": "22 Dec 12:22am",
  "gw": 17,
  "kickoffs": {
   "ARS": "Mon 6:00am",
@@ -4484,14 +4484,14 @@
    "xg": "0.00"
   },
   {
-   "chance": 100,
+   "chance": 75,
    "cor": 6,
    "dfk": null,
    "name": "Philogene",
-   "news": "",
+   "news": "Illness - 75% chance of playing",
    "pen": 3,
    "second": "Philogene",
-   "status": "a",
+   "status": "d",
    "team": "IPS",
    "xa": "0.13",
    "xg": "0.25"
