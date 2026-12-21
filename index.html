@@ -100,6 +100,7 @@
 
 <script src="data.js"></script>
 <script src="sc.js"></script>
+<script src="league.js"></script>
 <script>
 (function () {
   const D = window.PFC_DATA;
@@ -383,10 +384,22 @@
 
   // ---------- Opponent: their best XI on the same xSC numbers ----------
   const rivals = () => Object.keys(SC.teams).filter(id => id !== SC.myTeam);
-  const teamName = id => (D.teamNames && D.teamNames[id]) || (() => {
+  const LG = window.PFC_LEAGUE || null;
+  const teamName = id => (LG && LG.teams[id] && LG.teams[id].name) || (D.teamNames && D.teamNames[id]) || (() => {
     const top = (SC.teams[id] || []).slice().sort((a, b) => b.avg - a.avg)[0];
     return top ? `${top.name}'s team` : `Team ${id}`;
   })();
+  const ord = n => n + ([, 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || 'th');
+  const ladderLine = id => {
+    const t = LG && LG.teams[id];
+    return t ? `${ord(t.pos)} · ${t.w}–${t.l}${t.d ? '–' + t.d : ''} · ${t.pf.toLocaleString('en-AU')} pts` : '';
+  };
+  // Opponent from the league file when it covers this gameweek
+  const fixtureOpp = () => {
+    if (!LG || LG.round !== L.gw) return null;
+    const f = LG.fixtures.find(x => x[0] === SC.myTeam || x[1] === SC.myTeam);
+    return f ? (f[0] === SC.myTeam ? f[1] : f[0]) : null;
+  };
   let oppSel = null;
   try { oppSel = localStorage.getItem('pfc-opp'); } catch (e) { /* storage unavailable */ }
   function myRecTotal() {
@@ -396,7 +409,8 @@
   }
   function opponent() {
     const ids = rivals();
-    const id = D.opponent && SC.teams[D.opponent] ? String(D.opponent) : (oppSel && SC.teams[oppSel] ? oppSel : ids[0]);
+    const fo = fixtureOpp(), fixed = fo || (D.opponent && SC.teams[D.opponent] ? String(D.opponent) : null);
+    const id = fixed ? fixed : (oppSel && SC.teams[oppSel] ? oppSel : ids[0]);
     const A = autoLineup(SC.teams[id]);
     const mine = myRecTotal(), margin = mine - A.total;
     const counts = { easy: 0, tags: 0, flags: 0 };
@@ -406,11 +420,12 @@
     }).join('');
     const benchHtml = `<div class="section" style="padding-top:24px"><div class="label">BENCH</div><div class="list">${A.bench.map(p => fixtureRow(p, counts)).join('')}</div></div>`;
     const danger = A.xi.slice().sort((a, b) => b.X.x - a.X.x).slice(0, 3).map(p => `${p.name} ${p.X.x.toFixed(1)}`).join(' · ');
-    const picker = D.opponent ? '' : `<div class="filters">${ids.map(t => `<button type="button" data-opp="${t}" class="${t === id ? 'on' : ''}" aria-pressed="${t === id}">${esc(teamName(t))}</button>`).join('')}</div>`;
-    const tiles = `<div class="tiles"><div class="tile"><small>Parched FC</small><b>${mine.toFixed(1)}</b></div>
-       <div class="tile"><small>${esc(teamName(id))}</small><b>${A.total.toFixed(1)}</b></div>
+    const pickNote = fixed ? '' : (LG ? `<p class="why" style="padding:0 4px 8px;font-size:12px">GW${L.gw} draw not loaded yet. Pick a team.</p>` : '');
+    const picker = fixed ? '' : `<div class="filters">${ids.map(t => `<button type="button" data-opp="${t}" class="${t === id ? 'on' : ''}" aria-pressed="${t === id}">${esc(teamName(t))}${LG && LG.teams[t] ? ` · ${esc(LG.teams[t].manager)}` : ''}</button>`).join('')}</div>`;
+    const tiles = `<div class="tiles"><div class="tile"><small>Parched FC</small><b>${mine.toFixed(1)}</b>${LG ? `<small style="margin-top:4px">${esc(ladderLine(SC.myTeam))}</small>` : ''}</div>
+       <div class="tile"><small>${esc(teamName(id))}</small><b>${A.total.toFixed(1)}</b>${LG ? `<small style="margin-top:4px">${esc(ladderLine(id))}</small>` : ''}</div>
        <div class="tile"><small>Margin</small><b style="color:${margin >= 0 ? '#30D158' : '#FF6961'}">${margin >= 0 ? '+' : '−'}${Math.abs(margin).toFixed(1)}</b></div></div>`;
-    return header('Opponent', `GW${L.gw} · ${esc(teamName(id))} · ${A.f} · ${A.total.toFixed(1)} xSC`, updatedLine()) + staleBanner() + picker + tiles +
+    return header('Opponent', `GW${L.gw} · ${esc(teamName(id))} · ${A.f} · ${A.total.toFixed(1)} xSC`, updatedLine()) + staleBanner() + pickNote + picker + tiles +
       `<div class="callout"><b>Their danger men</b><p>${esc(danger)}</p><p style="margin-top:6px;font-size:12px;color:var(--muted)">Their best XI on our xSC model. Their real picks may differ.</p></div>` + xiHtml + benchHtml;
   }
 

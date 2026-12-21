@@ -29,3 +29,7 @@ Replace `data.js` in the repo with the new one (Add file › Upload files › Co
 (next gameweek's club odds, top-15 lists, previous update for the ▲▼ arrows) and `live/fpl.json`
 (kick-off times, injury news, set-piece orders, xG/xA). The app loads these on open and falls back
 to `data.js` if they aren't there. The suggested XI is worked out in the app from these numbers.
+
+## League file
+
+`python scripts/league.py <ladder.json>` writes `league.js` from the SuperCoach ladder-and-fixtures response: team names, managers' first names, ladder and that round's draw. Personal account details in the response are never written. When the file's round matches the planning gameweek, the Opponent tab opens on that week's opponent automatically.
