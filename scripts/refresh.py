@@ -142,6 +142,17 @@ def parse_fpl(gw):
                 k = ko_text(f["kickoff_time"])
                 for side in ("team_h", "team_a"):
                     ko.setdefault(teams[f[side]], k)  # first fixture if a double gameweek
+    # Historical team baselines from finished results (facts only, no FPL scoring or projections).
+    base = {}
+    for f in json.loads(get(FPL_URL + "fixtures/")):
+        if not f.get("finished") or f.get("team_h_score") is None:
+            continue
+        for side, other, venue in (("team_h", "team_a", "home"), ("team_a", "team_h", "away")):
+            code = teams[f[side]]
+            gf, ga = f[side + "_score"], f[other + "_score"]
+            b = base.setdefault(code, {"games": 0, "gf": 0, "ga": 0, "cs": 0, "home": {"games": 0, "gf": 0, "ga": 0}, "away": {"games": 0, "gf": 0, "ga": 0}})
+            b["games"] += 1; b["gf"] += gf; b["ga"] += ga; b["cs"] += 1 if ga == 0 else 0
+            v = b[venue]; v["games"] += 1; v["gf"] += gf; v["ga"] += ga
     players = []
     for e in boot["elements"]:
         orders = {"pen": e.get("penalties_order"), "cor": e.get("corners_and_indirect_freekicks_order"), "dfk": e.get("direct_freekicks_order")}
@@ -152,12 +163,13 @@ def parse_fpl(gw):
                             "xg": e.get("expected_goals"), "xa": e.get("expected_assists")})
     now = datetime.now(MEL)
     return {"gw": gw, "fetched": now.strftime("%d %b ") + now.strftime("%I:%M%p").lstrip("0").lower(),
-            "kickoffs": ko, "players": players}
+            "kickoffs": ko, "players": players, "teams": base}
 
 
 def write(name, data):
-    os.makedirs(OUT, exist_ok=True)
-    with open(os.path.join(OUT, name), "w") as f:
+    path = os.path.join(OUT, name)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
         json.dump(data, f, ensure_ascii=False, indent=1, sort_keys=True)
 
 
@@ -173,6 +185,9 @@ def main():
         elif old.get("gw") == new["gw"]:
             new["prev"], new["prevGenerated"] = old.get("prev"), old.get("prevGenerated")
         write("solio.json", new)
+        stamp = (new["generated"] or "").replace(":", "").replace("-", "")[:13]
+        if stamp:
+            write(os.path.join("history", "solio-%s.json" % stamp), new)  # kept for backtesting
         print("solio.json updated:", new["gw"], new["generated"])
     try:
         write("fpl.json", parse_fpl(new["gw"]))
