@@ -243,7 +243,12 @@
     const x = Object.values(parts).reduce((a, b) => a + b, 0);
     let conf = p.mins >= 900 && p60 >= 0.7 ? 'High' : p.mins >= 450 ? 'Medium' : 'Low';
     if (!tb || !L.live || (inj && inj.chance != null && inj.chance < 100)) conf = conf === 'High' ? 'Medium' : 'Low';
-    const r = { x, parts, xMins, pApp, p60, conf, m, hasBaseline: !!tb };
+    // Plain-English cautions, shown only when something lowers trust in the number
+    const caution = [];
+    if (p.mins < 450) caution.push(`Small sample · ${p.mins} mins`);
+    else if (p60 < 0.7) caution.push(`Rotation risk · ${Math.round(p60 * 100)}% of games 60+`);
+    if (!tb) caution.push('No fixture data for his club');
+    const r = { x, parts, xMins, pApp, p60, conf, caution, m, hasBaseline: !!tb };
     xcache.set(key, r);
     return r;
   }
@@ -291,22 +296,21 @@
     const dPrev = L.prev[p.club] ? level(p.pos, L.prev[p.club]) : null;
     const pillArrow = dPrev && dPrev !== d ? `<span class="arrow" style="opacity:.8">${RANK[d] > RANK[dPrev] ? '▲' : '▼'}</span>` : '';
     const st = solioTags(p), inj = injury(p);
-    if (counts) { if (d === 'Easy') counts.easy++; counts.tags += st.length; if (inj) counts.flags++; }
+    if (counts) { if (X.caution.length) counts.easy++; counts.tags += st.length; if (inj) counts.flags++; }
     const m = [];
     if (p.pos !== 'FWD') m.push(metric('CS ' + c.cs + '%', c.cs, pr.cs, 2, true));
     m.push(metric('GF ' + c.gf.toFixed(2), c.gf, pr.gf, 0.05, true));
     m.push(metric('GA ' + c.ga.toFixed(2), c.ga, pr.ga, 0.05, false));
     const tagHtml = st.map(t => `<span class="tag solio">${esc(t)}</span>`).concat(setPieces(p).map(t => `<span class="tag sp">${esc(t)}</span>`)).join('');
-    const confColor = { High: '#30D158', Medium: '#FFD60A', Low: '#FF6961' }[X.conf];
     const bd = Object.entries(X.parts).map(([k, v]) => `<span>${k}</span><b>${v >= 0 ? '' : '−'}${Math.abs(v).toFixed(1)}</b>`).join('');
     const mult = X.hasBaseline
       ? `Fixture v ${p.club}'s usual: goals ×${X.m.goals.toFixed(2)}, actions ×${X.m.acts.toFixed(2)}, defensive work ×${X.m.def.toFixed(2)}${p.pos === 'GK' ? `, saves ×${X.m.saves.toFixed(2)}` : ''}.`
       : 'No team baseline yet, so no fixture adjustment to actions.';
     return `<details class="row"><summary><div class="edge" style="background:${color(p.club)}"></div><div class="body">
       <div class="top"><span class="name">${esc(p.name)}</span><span class="club">${p.club}</span>
-      ${inj ? `<span class="tag inj" title="${esc(inj.news || '')}">${esc(inj.text)}</span>` : ''}<span class="grow"></span>${pill(d, pillArrow)}</div>
+      ${inj ? `<span class="tag inj" title="${esc(inj.news || '')}">${esc(inj.text)}</span>` : ''}<span class="grow"></span></div>
       <div class="stats"><span class="fix">${esc(c.fix)}</span><span>${m.join(' · ')}</span></div>
-      <div class="stats" style="font-size:12px">${c.ko ? `<span>${esc(c.ko)}</span>` : ''}<span style="color:${confColor}">${X.conf} confidence</span></div>
+      <div class="stats" style="font-size:12px">${c.ko ? `<span>${esc(c.ko)}</span>` : ''}${X.caution.map(t => `<span style="color:#FFD60A">${esc(t)}</span>`).join('')}</div>
       ${tagHtml ? `<div class="tags">${tagHtml}</div>` : ''}
     </div><div class="xsc"><b>${X.x.toFixed(1)}</b><small>xSC</small></div></summary>
     <div class="bd">${bd}<span style="color:var(--text);font-weight:600">xSC</span><b>${X.x.toFixed(1)}</b>
@@ -372,7 +376,7 @@
     }).join('');
     const benchHtml = `<div class="section" style="padding-top:24px"><div class="label">BENCH</div><div class="list">${bench.map(p => fixtureRow(p, counts)).join('')}</div></div>
       <p class="why" style="padding:16px 20px 0;font-size:12px">xSC = expected SuperCoach points, built from each player's season scoring components per 90 (steadied towards his position's average), his availability (FPL injury news), minutes per appearance and share of games reaching 60 minutes, Solio's clean-sheet chance and goals for and against, and a small form nudge. Interim model: season totals only until round-by-round data is available. Tap a player for the breakdown.</p>`;
-    const tiles = `<div class="tiles"><div class="tile"><small>Easy fixtures</small><b style="color:#30D158">${counts.easy}</b></div>
+    const tiles = `<div class="tiles"><div class="tile"><small>Cautions</small><b style="color:${counts.easy ? '#FFD60A' : 'var(--text)'}">${counts.easy}</b></div>
        <div class="tile"><small>Solio tags</small><b style="color:var(--orange)">${counts.tags}</b></div>
        <div class="tile"><small>Flagged</small><b style="color:${counts.flags ? '#FF6961' : 'var(--text)'}">${counts.flags}</b></div></div>`;
     const badge = source === 'mine'
