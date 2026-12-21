@@ -54,7 +54,7 @@ window.PFC_DATA = {
   ],
 
   // Legal formations (DEF-MID-FWD). Edit if the league's list differs.
-  formations: ['3-4-3', '3-5-2', '4-3-3', '4-4-2', '4-5-1', '5-3-2', '5-4-1'],
+  formations: ['2-5-3', '3-4-3', '3-5-2', '4-3-3', '4-4-2', '4-5-1', '5-2-3', '5-3-2', '5-4-1'],
 
   // Claude's notes from the weekly update. Shown only while the live data is for this gameweek.
   notes: {
