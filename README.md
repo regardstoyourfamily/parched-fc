@@ -22,3 +22,10 @@ Gameweek planning app for Parched FC (SuperCoach EPL Draft).
 ## Weekly update
 
 Replace `data.js` in the repo with the new one (Add file › Upload files › Commit). Installed copies pick it up next time they open.
+
+## Live data
+
+`.github/workflows/refresh.yml` runs `scripts/refresh.py` every 4 hours. It writes `live/solio.json`
+(next gameweek's club odds, top-15 lists, previous update for the ▲▼ arrows) and `live/fpl.json`
+(kick-off times, injury news, set-piece orders, xG/xA). The app loads these on open and falls back
+to `data.js` if they aren't there. The suggested XI is worked out in the app from these numbers.

@@ -14,70 +14,53 @@ window.PFC_DATA = {
     SUN: '#EB172B', TOT: '#E5E5EA'
   },
 
+  // Fallback club numbers (Solio) used until the live file loads. The live file replaces these every 4 hours.
   // This gameweek's club numbers from Solio (CS = clean sheet chance %, GF/GA = projected goals),
   // plus Melbourne kick-off time from the FPL feed.
   clubs: {
-    ARS: { cs: 39, gf: 2.16, ga: 0.94, ko: 'Sun 6:00am' }, CRY: { cs: 12, gf: 0.94, ga: 2.16, ko: 'Sun 6:00am' },
-    LIV: { cs: 37, gf: 2.07, ga: 1.00, ko: 'Sat 4:30am' }, HUL: { cs: 13, gf: 1.00, ga: 2.07, ko: 'Sat 4:30am' },
-    BHA: { cs: 33, gf: 1.75, ga: 1.11, ko: 'Sat 2:00am' }, FUL: { cs: 17, gf: 1.11, ga: 1.75, ko: 'Sat 2:00am' },
-    BRE: { cs: 33, gf: 1.94, ga: 1.12, ko: 'Sat 2:00am' }, IPS: { cs: 14, gf: 1.12, ga: 1.94, ko: 'Sat 2:00am' },
-    CHE: { cs: 30, gf: 1.99, ga: 1.20, ko: 'Sun 1:00am' }, COV: { cs: 14, gf: 1.20, ga: 1.99, ko: 'Sun 1:00am' },
-    AVL: { cs: 29, gf: 1.46, ga: 1.24, ko: 'Fri 11:30pm' }, LEE: { cs: 23, gf: 1.24, ga: 1.46, ko: 'Fri 11:30pm' },
-    MUN: { cs: 28, gf: 1.58, ga: 1.27, ko: 'Sun 3:30am' }, NFO: { cs: 21, gf: 1.27, ga: 1.58, ko: 'Sun 3:30am' },
-    MCI: { cs: 28, gf: 1.94, ga: 1.28, ko: 'Sat 7:00am' }, NEW: { cs: 14, gf: 1.28, ga: 1.94, ko: 'Sat 7:00am' },
-    TOT: { cs: 28, gf: 1.56, ga: 1.28, ko: 'Sat 2:00am' }, BOU: { cs: 21, gf: 1.28, ga: 1.56, ko: 'Sat 2:00am' },
-    EVE: { cs: 40, gf: 1.54, ga: 0.91, ko: 'Sat 2:00am' }, SUN: { cs: 21, gf: 0.91, ga: 1.54, ko: 'Sat 2:00am' }
+    ARS: { cs: 39, gf: 2.16, ga: 0.94, ko: 'Mon 6:00am', fix: '@ CRY' }, CRY: { cs: 12, gf: 0.94, ga: 2.16, ko: 'Mon 6:00am', fix: 'v ARS' },
+    LIV: { cs: 37, gf: 2.07, ga: 1.00, ko: 'Sun 4:30am', fix: '@ HUL' }, HUL: { cs: 13, gf: 1.00, ga: 2.07, ko: 'Sun 4:30am', fix: 'v LIV' },
+    BHA: { cs: 33, gf: 1.75, ga: 1.11, ko: 'Sun 2:00am', fix: '@ FUL' }, FUL: { cs: 17, gf: 1.11, ga: 1.75, ko: 'Sun 2:00am', fix: 'v BHA' },
+    BRE: { cs: 33, gf: 1.94, ga: 1.12, ko: 'Sun 2:00am', fix: '@ IPS' }, IPS: { cs: 14, gf: 1.12, ga: 1.94, ko: 'Sun 2:00am', fix: 'v BRE' },
+    CHE: { cs: 30, gf: 1.99, ga: 1.20, ko: 'Mon 1:00am', fix: '@ COV' }, COV: { cs: 14, gf: 1.20, ga: 1.99, ko: 'Mon 1:00am', fix: 'v CHE' },
+    AVL: { cs: 29, gf: 1.46, ga: 1.24, ko: 'Sat 11:30pm', fix: 'v LEE' }, LEE: { cs: 23, gf: 1.24, ga: 1.46, ko: 'Sat 11:30pm', fix: '@ AVL' },
+    MUN: { cs: 28, gf: 1.58, ga: 1.27, ko: 'Mon 3:30am', fix: 'v NFO' }, NFO: { cs: 21, gf: 1.27, ga: 1.58, ko: 'Mon 3:30am', fix: '@ MUN' },
+    MCI: { cs: 28, gf: 1.94, ga: 1.28, ko: 'Sun 7:00am', fix: '@ NEW' }, NEW: { cs: 14, gf: 1.28, ga: 1.94, ko: 'Sun 7:00am', fix: 'v MCI' },
+    TOT: { cs: 28, gf: 1.56, ga: 1.28, ko: 'Sun 2:00am', fix: 'v BOU' }, BOU: { cs: 21, gf: 1.28, ga: 1.56, ko: 'Sun 2:00am', fix: '@ TOT' },
+    EVE: { cs: 40, gf: 1.54, ga: 0.91, ko: 'Sun 2:00am', fix: 'v SUN' }, SUN: { cs: 21, gf: 0.91, ga: 1.54, ko: 'Sun 2:00am', fix: '@ EVE' }
   },
 
   // The previous Solio update's club numbers. The app compares against these to show ▲▼.
   // Empty until the next refresh.
   prevClubs: {},
 
-  // Squad. solio = top-15 Solio tags, sp = set-piece orders (FPL), inj = FPL injury note (e.g. '75%').
+  // Squad (SuperCoach): position, club, form (season average, last-3 average), minutes per game.
+  // sp = set-piece orders and inj = injury note are fallbacks; the live FPL file overrides them when present.
   squad: [
-    { name: 'Verbruggen', club: 'BHA', pos: 'GK', fix: '@ FUL' },
-    { name: 'Kerkez', club: 'LIV', pos: 'DEF', fix: '@ HUL' },
-    { name: 'Vuskovic', club: 'BHA', pos: 'DEF', fix: '@ FUL' },
-    { name: 'Van Hecke', club: 'TOT', pos: 'DEF', fix: 'v BOU' },
-    { name: 'Gudmundsson', club: 'LEE', pos: 'DEF', fix: '@ AVL' },
-    { name: 'Truffert', club: 'BOU', pos: 'DEF', fix: '@ TOT' },
-    { name: 'Palmer', club: 'CHE', pos: 'MID', fix: '@ COV', solio: ['Goals #8', 'Assists #10'], sp: ['Pens'] },
-    { name: 'Caicedo', club: 'CHE', pos: 'MID', fix: '@ COV' },
-    { name: 'Anderson', club: 'MCI', pos: 'MID', fix: '@ NEW' },
-    { name: 'Stach', club: 'LEE', pos: 'MID', fix: '@ AVL', sp: ['FKs', 'Corners 2nd'] },
-    { name: 'Ahoka', club: 'SUN', pos: 'MID', fix: '@ EVE' },
-    { name: 'Anthony', club: 'BRE', pos: 'FWD', fix: '@ IPS' },
-    { name: 'Mbeumo', club: 'MUN', pos: 'FWD', fix: 'v NFO', sp: ['Pens 2nd', 'Corners 2nd', 'FKs 2nd'] },
-    { name: 'Kroupi', club: 'BOU', pos: 'FWD', fix: '@ TOT', sp: ['Pens'] }
+    { name: 'Verbruggen', club: 'BHA', pos: 'GK', avg: 8.73, avg3: 10.0, mpg: 90 },
+    { name: 'Kerkez', club: 'LIV', pos: 'DEF', avg: 6.33, avg3: 6.33, mpg: 81 },
+    { name: 'Vuskovic', club: 'BHA', pos: 'DEF', avg: 10.13, avg3: 13.0, mpg: 86 },
+    { name: 'Van Hecke', club: 'TOT', pos: 'DEF', avg: 10.43, avg3: 7.0, mpg: 87 },
+    { name: 'Gudmundsson', club: 'LEE', pos: 'DEF', avg: 8.67, avg3: 12.67, mpg: 82 },
+    { name: 'Truffert', club: 'BOU', pos: 'DEF', avg: 7.4, avg3: 6.33, mpg: 90 },
+    { name: 'Palmer', club: 'CHE', pos: 'MID', avg: 9.4, avg3: 11.0, mpg: 88, solio: ['Goals #8', 'Assists #10'], sp: ['Pens'] },
+    { name: 'Caicedo', club: 'CHE', pos: 'MID', avg: 6.82, avg3: 12.33, mpg: 74 },
+    { name: 'Anderson', club: 'MCI', pos: 'MID', avg: 7.53, avg3: 7.0, mpg: 82 },
+    { name: 'Stach', club: 'LEE', pos: 'MID', avg: 6.85, avg3: 4.0, mpg: 59, sp: ['FKs', 'Corners 2nd'] },
+    { name: 'Ahoka', club: 'SUN', pos: 'MID', avg: 7.71, avg3: 9.33, mpg: 80 },
+    { name: 'Anthony', club: 'BRE', pos: 'FWD', avg: 7.29, avg3: 8.0, mpg: 63 },
+    { name: 'Mbeumo', club: 'MUN', pos: 'FWD', avg: 7.67, avg3: 7.67, mpg: 78, sp: ['Pens 2nd', 'Corners 2nd', 'FKs 2nd'] },
+    { name: 'Kroupi', club: 'BOU', pos: 'FWD', avg: 2.88, avg3: 1.67, mpg: 30, sp: ['Pens'] }
   ],
 
-  lineup: {
-    formation: '4-4-2',
-    closeCall: 'Truffert over Kerkez. Kerkez has the better fixture (37% clean sheet chance at Hull against 21% at Spurs), but Truffert has played every minute and his base points don\u2019t rely on clean sheets. Kerkez goes to the bench.',
-    xi: [
-      { label: 'GOALKEEPER', players: [['Verbruggen', 'Brighton 33% clean sheet chance']] },
-      { label: 'DEFENDERS', players: [
-        ['Van Hecke', 'Home to Bournemouth, CS 28%'],
-        ['Vuskovic', 'CS 33% at Fulham'],
-        ['Gudmundsson', 'In form, despite a CS 23% fixture'],
-        ['Truffert', 'Every minute, base points floor']
-      ]},
-      { label: 'MIDFIELDERS', players: [
-        ['Palmer', 'Top 15 for goals and assists'],
-        ['Caicedo', 'Chelsea project 1.99 goals'],
-        ['Anderson', 'City project 1.94 goals'],
-        ['Ahoka', 'Better recent form than Stach']
-      ]},
-      { label: 'FORWARDS', players: [
-        ['Anthony', 'Brentford project 1.94 goals'],
-        ['Mbeumo', 'Home to Forest, 1.58 goals for']
-      ]}
-    ],
-    bench: [
-      ['Kerkez', 'Best fixture in the squad, CS 37%'],
-      ['Stach', 'Leeds project 1.24 goals at Villa'],
-      ['Kroupi', 'Bournemouth project 1.28 goals at Spurs']
-    ]
+  // Legal formations (DEF-MID-FWD). Edit if the league's list differs.
+  formations: ['3-4-3', '3-5-2', '4-3-3', '4-4-2', '4-5-1', '5-3-2', '5-4-1'],
+
+  // Claude's notes from the weekly update. Shown only while the live data is for this gameweek.
+  notes: {
+    gw: 17,
+    xi: ['Verbruggen', 'Van Hecke', 'Vuskovic', 'Gudmundsson', 'Truffert', 'Palmer', 'Caicedo', 'Anderson', 'Ahoka', 'Anthony', 'Mbeumo'],
+    closeCall: 'Truffert over Kerkez. Kerkez has the better fixture (37% clean sheet chance at Hull against 21% at Spurs), but Truffert has played every minute and his base points don\u2019t rely on clean sheets.'
   },
 
   // Free agents: top 6 per outfield position by form (season and last-3 average), min 45 mins a game.

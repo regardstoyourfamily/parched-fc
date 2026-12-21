@@ -93,7 +93,8 @@
 <script>
 (function () {
   const D = window.PFC_DATA;
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const RAW = 'https://raw.githubusercontent.com/regardstoyourfamily/parched-fc/main/live/';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const PILL = { Easy: ['#0F2E18', '#30D158'], Medium: ['#2E2808', '#FFD60A'], Hard: ['#33110F', '#FF6961'] };
   const RANK = { Hard: 0, Medium: 1, Easy: 2 };
   const isDef = pos => pos === 'GK' || pos === 'DEF';
@@ -102,87 +103,226 @@
     : (c.gf >= 1.8 ? 'Easy' : c.gf >= 1.3 ? 'Medium' : 'Hard');
   const pill = (d, extra) => `<span class="pill" style="background:${PILL[d][0]};color:${PILL[d][1]}">${d}${extra || ''}</span>`;
   const color = club => D.colors[club] || '#636366';
-  const byName = Object.fromEntries(D.squad.map(p => [p.name, p]));
+  const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+  const surname = n => norm(String(n).split(/[\s.]+/).filter(Boolean).slice(-1)[0]);
+  const melTime = iso => {
+    if (!iso) return '';
+    const d = new Date(iso);
+    const f = o => new Intl.DateTimeFormat('en-AU', Object.assign({ timeZone: 'Australia/Melbourne' }, o)).format(d);
+    return `${f({ day: 'numeric', month: 'short' })} ${f({ hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\s/g, '').toLowerCase()}`;
+  };
 
-  // Arrow when a number moved since the previous Solio update. Green = better for your player.
+  // ---------- Live data (refreshed every 4 hours by GitHub) with the weekly file as fallback ----------
+  let L = null;
+  async function getJSON(name) {
+    for (const url of [RAW + name + '?t=' + Date.now(), 'live/' + name + '?t=' + Date.now()]) {
+      try {
+        const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 6000);
+        const r = await fetch(url, { cache: 'no-store', signal: ctl.signal }); clearTimeout(t);
+        if (r.ok) return await r.json();
+      } catch (e) { /* try the next source */ }
+    }
+    return null;
+  }
+  function buildLive(solio, fpl) {
+    const live = !!(solio && solio.clubs && Object.keys(solio.clubs).length);
+    const gw = live ? solio.gw : D.gw;
+    const clubs = {};
+    const src = live ? solio.clubs : D.clubs;
+    for (const k in src) {
+      const c = src[k];
+      clubs[k] = { cs: c.cs, gf: c.gf, ga: c.ga, fix: c.fix,
+        ko: (fpl && fpl.gw === gw && fpl.kickoffs && fpl.kickoffs[k]) || (gw === D.gw && D.clubs[k] ? D.clubs[k].ko : '') };
+    }
+    const prev = live ? (solio.prev || {}) : (D.prevClubs || {});
+    const lists = live ? solio : { goals: [], assists: [], defcon: [] };
+    const fplPlayers = fpl && fpl.players ? fpl.players : null;
+    return { live, gw, clubs, prev, lists, fplPlayers,
+      updated: live ? `Solio ${melTime(solio.generated)}${fpl ? ' · FPL ' + fpl.fetched : ''}` : `Solio ${D.updated.solio} · FPL ${D.updated.fpl}` };
+  }
+  function solioTags(p) {
+    const out = [];
+    const find = (list, label) => {
+      const hit = (list || []).find(r => r.team === p.club && (surname(r.player) === surname(p.name) || norm(r.player).includes(surname(p.name))));
+      if (hit) out.push(`${label} #${hit.rank}`);
+    };
+    if (!L.live) return p.solio || [];
+    find(L.lists.goals, 'Goals'); find(L.lists.assists, 'Assists'); find(L.lists.defcon, 'Def. activity');
+    return out;
+  }
+  function fplFor(p) {
+    if (!L.fplPlayers) return null;
+    return L.fplPlayers.find(e => e.team === p.club && (norm(e.second) === norm(p.name) || surname(e.name) === surname(p.name) || norm(e.second).endsWith(surname(p.name)))) || { status: 'a' };
+  }
+  function setPieces(p) {
+    const f = fplFor(p);
+    if (!f) return p.sp || [];
+    const out = [];
+    const add = (o, label) => { if (o === 1) out.push(label); else if (o === 2) out.push(label + ' 2nd'); };
+    add(f.pen, 'Pens'); add(f.cor, 'Corners'); add(f.dfk, 'FKs');
+    return out;
+  }
+  function injury(p) {
+    const f = fplFor(p);
+    if (!f) return p.inj ? { text: p.inj, chance: null } : null;
+    if (f.status === 'a' && (f.chance == null || f.chance === 100)) return null;
+    const out = f.chance === 0 || ['i', 's', 'u', 'n'].includes(f.status) && f.chance == null;
+    return { text: out ? (f.status === 's' ? 'Suspended' : 'Out') : `${f.chance}%`, chance: out ? 0 : f.chance, news: f.news };
+  }
+
+  // ---------- Projected SuperCoach score (rules, not a model): form plus this week's fixture ----------
+  function project(p) {
+    const form = ((p.avg || 0) + (p.avg3 != null ? p.avg3 : p.avg || 0)) / 2;
+    const c = L.clubs[p.club];
+    let adj = 0;
+    if (c) {
+      if (p.pos === 'GK') adj = (c.cs - 25) / 100 * 8;
+      else if (p.pos === 'DEF') adj = (c.cs - 25) / 100 * 6;
+      else if (p.pos === 'MID') adj = (c.cs - 25) / 100 * 2 + (c.gf - 1.45) * 2;
+      else adj = (c.gf - 1.45) * 3;
+    }
+    if (setPieces(p).includes('Pens')) adj += 0.5;
+    const inj = injury(p);
+    if (inj && inj.chance === 0) return -99;
+    if (inj && inj.chance != null && inj.chance < 100) adj -= (100 - inj.chance) / 25;
+    return form + adj;
+  }
+  function autoLineup() {
+    const sq = D.squad.map(p => Object.assign({}, p, { proj: project(p) }));
+    const by = pos => sq.filter(p => p.pos === pos).sort((a, b) => b.proj - a.proj);
+    let best = null;
+    for (const f of D.formations) {
+      const [d, m, fw] = f.split('-').map(Number);
+      const g = by('GK'), de = by('DEF'), mi = by('MID'), fo = by('FWD');
+      if (g.length < 1 || de.length < d || mi.length < m || fo.length < fw) continue;
+      const xi = [g[0], ...de.slice(0, d), ...mi.slice(0, m), ...fo.slice(0, fw)];
+      const total = xi.reduce((s, p) => s + p.proj, 0);
+      if (!best || total > best.total) best = { f, xi, total };
+    }
+    const inXi = new Set(best.xi.map(p => p.name));
+    const order = { GK: 0, DEF: 1, MID: 2, FWD: 3 };
+    const bench = sq.filter(p => !inXi.has(p.name)).sort((a, b) => order[a.pos] - order[b.pos] || b.proj - a.proj);
+    // Tightest call: the starter and bench player in the same position with the smallest gap.
+    let tight = null;
+    for (const b of bench) for (const s of best.xi) if (s.pos === b.pos && s.proj - b.proj >= 0 && (!tight || s.proj - b.proj < tight.gap)) tight = { s, b, gap: s.proj - b.proj };
+    return Object.assign(best, { bench, tight });
+  }
+  function reason(p) {
+    const c = L.clubs[p.club];
+    const form = ((p.avg || 0) + (p.avg3 != null ? p.avg3 : p.avg || 0)) / 2;
+    const bits = [];
+    if (c) { if (p.pos !== 'FWD') bits.push(`CS ${c.cs}%`); if (p.pos !== 'GK' && p.pos !== 'DEF' || p.pos === 'DEF' && c.gf >= 1.8) bits.push(`GF ${c.gf.toFixed(2)}`); }
+    bits.push(`form ${form.toFixed(1)}`);
+    if (setPieces(p).includes('Pens')) bits.push('on pens');
+    const inj = injury(p); if (inj) bits.push(inj.text);
+    return `${bits.join(' · ')} · proj ${p.proj.toFixed(1)}`;
+  }
+
   function metric(text, now, before, step, higherIsGood) {
-    if (before == null || Math.abs(now - before) < step) return esc(text);
+    if (before == null || now == null || Math.abs(now - before) < step) return esc(text);
     const up = now > before, good = up === higherIsGood;
     return `${esc(text)}<span class="arrow" style="color:${good ? '#30D158' : '#FF6961'}">${up ? '▲' : '▼'}</span>`;
   }
-
   const header = (title, sub, extra) => `<header><div class="brand">PARCHED FC</div><h1>${title}</h1><p class="sub">${sub}</p>${extra || ''}</header>`;
+  const staleBanner = () => L.gw !== D.gw
+    ? `<div class="callout" style="margin-top:12px"><b>Squad data is from GW${D.gw}</b><p>Club odds below are for GW${L.gw}. Send the new SuperCoach data to refresh your squad and free agents.</p></div>` : '';
 
-  // ---- Squad ----
+  // ---------- Squad ----------
   function squad() {
     const groups = [['GOALKEEPER', 'GK'], ['DEFENDERS', 'DEF'], ['MIDFIELDERS', 'MID'], ['FORWARDS', 'FWD']];
     let easy = 0, tags = 0, flags = 0;
     const sections = groups.map(([label, pos]) => {
       const rows = D.squad.filter(p => p.pos === pos).map(p => {
-        const c = D.clubs[p.club], pr = D.prevClubs[p.club] || {};
+        const c = L.clubs[p.club];
+        if (!c) return '';
+        const pr = L.prev[p.club] || {};
         const d = level(p.pos, c);
-        const dPrev = D.prevClubs[p.club] ? level(p.pos, D.prevClubs[p.club]) : null;
+        const dPrev = L.prev[p.club] ? level(p.pos, L.prev[p.club]) : null;
         const pillArrow = dPrev && dPrev !== d ? `<span class="arrow" style="opacity:.8">${RANK[d] > RANK[dPrev] ? '▲' : '▼'}</span>` : '';
+        const st = solioTags(p), sp = setPieces(p), inj = injury(p);
         if (d === 'Easy') easy++;
-        tags += (p.solio || []).length;
-        if (p.inj) flags++;
+        tags += st.length;
+        if (inj) flags++;
         const m = [];
         if (p.pos !== 'FWD') m.push(metric('CS ' + c.cs + '%', c.cs, pr.cs, 2, true));
         m.push(metric('GF ' + c.gf.toFixed(2), c.gf, pr.gf, 0.05, true));
         m.push(metric('GA ' + c.ga.toFixed(2), c.ga, pr.ga, 0.05, false));
-        const tagHtml = (p.solio || []).map(t => `<span class="tag solio">${esc(t)}</span>`)
-          .concat((p.sp || []).map(t => `<span class="tag sp">${esc(t)}</span>`)).join('');
+        const tagHtml = st.map(t => `<span class="tag solio">${esc(t)}</span>`).concat(sp.map(t => `<span class="tag sp">${esc(t)}</span>`)).join('');
         return `<div class="row"><div class="edge" style="background:${color(p.club)}"></div><div class="body">
-          <div class="top"><span class="name">${esc(p.name)}</span><span class="club">${p.club} · ${esc(c.ko)}</span>
-          ${p.inj ? `<span class="tag inj">${esc(p.inj)}</span>` : ''}<span class="grow"></span>${pill(d, pillArrow)}</div>
-          <div class="stats"><span class="fix">${esc(p.fix)}</span><span>${m.join(' · ')}</span></div>
+          <div class="top"><span class="name">${esc(p.name)}</span><span class="club">${p.club}${c.ko ? ' · ' + esc(c.ko) : ''}</span>
+          ${inj ? `<span class="tag inj" title="${esc(inj.news || '')}">${esc(inj.text)}</span>` : ''}<span class="grow"></span>${pill(d, pillArrow)}</div>
+          <div class="stats"><span class="fix">${esc(c.fix)}</span><span>${m.join(' · ')}</span></div>
           ${tagHtml ? `<div class="tags">${tagHtml}</div>` : ''}
         </div></div>`;
       }).join('');
       return `<div class="section"><div class="label">${label}</div><div class="list">${rows}</div></div>`;
     }).join('');
-    const updated = `<div class="updated"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2.2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Solio ${esc(D.updated.solio)} · FPL ${esc(D.updated.fpl)}</div>`;
-    return header('Squad', `GW${D.gw} · ${esc(D.roundLabel)}`, updated) +
+    const updated = `<div class="updated"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2.2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>${esc(L.updated)}</div>`;
+    return header('Squad', `GW${L.gw}${L.gw === D.gw ? ' · ' + esc(D.roundLabel) : ''}`, updated) + staleBanner() +
       `<div class="tiles"><div class="tile"><small>Easy fixtures</small><b style="color:#30D158">${easy}</b></div>
        <div class="tile"><small>Solio tags</small><b style="color:var(--orange)">${tags}</b></div>
        <div class="tile"><small>Flagged</small><b style="color:${flags ? '#FF6961' : 'var(--text)'}">${flags}</b></div></div>` + sections;
   }
 
-  // ---- Lineup ----
-  function lineRow(name, why) {
-    const p = byName[name] || { club: '', fix: '' };
+  // ---------- Lineup ----------
+  function lineRow(p) {
+    const c = L.clubs[p.club] || {};
     return `<div class="row"><div class="edge" style="background:${color(p.club)}"></div><div class="body" style="padding:10px 14px 10px 12px;gap:2px">
-      <div class="top" style="align-items:baseline"><span class="name">${esc(name)}</span><span class="club">${p.club} ${esc(p.fix)}</span></div>
-      <span class="why">${esc(why)}</span></div></div>`;
+      <div class="top" style="align-items:baseline"><span class="name">${esc(p.name)}</span><span class="club">${p.club} ${esc(c.fix || '')}</span></div>
+      <span class="why">${esc(reason(p))}</span></div></div>`;
   }
   function lineup() {
-    const L = D.lineup;
-    return header('Lineup', `Suggested XI · ${L.formation}`) +
-      (L.closeCall ? `<div class="callout"><b>Close call</b><p>${esc(L.closeCall)}</p></div>` : '') +
-      L.xi.map(g => `<div class="section"><div class="label">${g.label}</div><div class="list">${g.players.map(x => lineRow(x[0], x[1])).join('')}</div></div>`).join('') +
-      `<div class="section" style="padding-top:24px"><div class="label">BENCH</div><div class="list">${L.bench.map(x => lineRow(x[0], x[1])).join('')}</div></div>`;
+    const A = autoLineup();
+    const N = D.notes;
+    let callout = '';
+    if (N && N.gw === L.gw) {
+      const mine = new Set(N.xi), auto = new Set(A.xi.map(p => p.name));
+      const ins = A.xi.filter(p => !mine.has(p.name)).map(p => p.name);
+      const outs = N.xi.filter(n => !auto.has(n));
+      callout = ins.length
+        ? `<div class="callout"><b>The numbers v my pick</b><p>The numbers favour ${esc(ins.join(', '))}. I'd start ${esc(outs.join(', '))}: ${esc(N.closeCall)}</p></div>`
+        : `<div class="callout"><b>Close call</b><p>${esc(N.closeCall)}</p></div>`;
+    } else if (A.tight) {
+      callout = `<div class="callout"><b>Tightest call</b><p>${esc(A.tight.s.name)} over ${esc(A.tight.b.name)}: projected ${A.tight.s.proj.toFixed(1)} against ${A.tight.b.proj.toFixed(1)}.</p></div>`;
+    }
+    const groups = [['GOALKEEPER', 'GK'], ['DEFENDERS', 'DEF'], ['MIDFIELDERS', 'MID'], ['FORWARDS', 'FWD']];
+    return header('Lineup', `Suggested XI · ${A.f} · updates with the live numbers`) + staleBanner() + callout +
+      groups.map(([label, pos]) => {
+        const ps = A.xi.filter(p => p.pos === pos);
+        return ps.length ? `<div class="section"><div class="label">${label}</div><div class="list">${ps.map(lineRow).join('')}</div></div>` : '';
+      }).join('') +
+      `<div class="section" style="padding-top:24px"><div class="label">BENCH</div><div class="list">${A.bench.map(lineRow).join('')}</div></div>
+       <p class="why" style="padding:16px 20px 0;font-size:12px">Projected = average of season and last-3 SuperCoach averages, adjusted for this week's clean sheet chance and goals for, set-piece duty and injury news.</p>`;
   }
 
-  // ---- Players to watch ----
+  // ---------- Players to watch ----------
   let filter = 'All';
   function watch() {
     const list = D.watch.filter(p => filter === 'All' || p.pos === filter);
     const gw = (n, fix, d) => `<div class="gw" style="background:${PILL[d][0]};color:${PILL[d][1]}"><span>GW${n}</span>${esc(fix)}</div>`;
-    const cards = list.map(p => `<div class="card"><div class="edge" style="background:${color(p.club)}"></div><div class="body">
-      <div class="top"><span class="name" style="font-size:17px;font-weight:700">${esc(p.name)}</span><span class="club">${p.club} · ${p.pos}</span>
-        <span class="grow"></span>${p.tag ? `<span class="tag solio">${esc(p.tag)}</span>` : ''}</div>
+    const cards = list.map(p => {
+      const c = L.clubs[p.club];
+      const d1 = c ? level(p.pos, c) : p.d17, f1 = c ? c.fix : p.gw17;
+      const tags = L.live ? solioTags(p) : (p.tag ? [p.tag] : []);
+      const f = fplFor(p);
+      const xg = f && f.xg != null ? f.xg : p.xg, xa = f && f.xa != null ? f.xa : p.xa;
+      const inj = injury(p);
+      return `<div class="card"><div class="edge" style="background:${color(p.club)}"></div><div class="body">
+      <div class="top" style="flex-wrap:wrap"><span class="name" style="font-size:17px;font-weight:700">${esc(p.name)}</span><span class="club">${p.club} · ${p.pos}</span>
+        ${inj ? `<span class="tag inj">${esc(inj.text)}</span>` : ''}<span class="grow"></span>${tags.map(t => `<span class="tag solio">${esc(t)}</span>`).join('')}</div>
       <div class="boxes"><div class="box"><small>Base / 90</small><b>${p.b90}</b></div><div class="box"><small>Avg · last 3</small><b>${p.avg}</b></div><div class="box"><small>Mins / game</small><b>${p.mpg}</b></div></div>
-      ${p.xg ? `<div class="why" style="font-size:12px">Season xG ${p.xg} · xA ${p.xa} (FPL)</div>` : ''}
-      <div class="gws">${gw(D.gw, p.gw17, p.d17)}${gw(D.gw + 1, p.gw18, p.d18)}</div>
+      ${xg ? `<div class="why" style="font-size:12px">Season xG ${esc(xg)} · xA ${esc(xa)} (FPL)</div>` : ''}
+      <div class="gws">${gw(L.gw, f1, d1)}${L.gw === D.gw ? gw(D.gw + 1, p.gw18, p.d18) : ''}</div>
       <div class="swap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#98989F" stroke-width="2" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Would replace <b>${esc(p.swap)}</b></div>
-    </div></div>`).join('') || `<p class="why" style="padding:0 4px">No free agents on the shortlist for this position.</p>`;
+    </div></div>`;
+    }).join('') || `<p class="why" style="padding:0 4px">No free agents on the shortlist for this position.</p>`;
     const btns = ['All', 'DEF', 'MID', 'FWD'].map(f => `<button type="button" data-f="${f}" class="${f === filter ? 'on' : ''}" aria-pressed="${f === filter}">${f}</button>`).join('');
-    return header('Players to watch', `${list.length} free agents · GW${D.gw} shortlist`) +
+    return header('Players to watch', `${list.length} free agents · GW${L.gw} shortlist`) + staleBanner() +
       `<div class="filters">${btns}</div><div class="cards">${cards}</div>`;
   }
 
   const views = { squad, lineup, watch };
-  function show() {
+  function show(keepScroll) {
     const tab = (location.hash || '#squad').slice(1);
     const t = views[tab] ? tab : 'squad';
     for (const k in views) {
@@ -195,7 +335,7 @@
       a.classList.toggle('on', on);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    window.scrollTo(0, 0);
+    if (!keepScroll) window.scrollTo(0, 0);
   }
   document.getElementById('watch').addEventListener('click', e => {
     const b = e.target.closest('button[data-f]');
@@ -203,8 +343,17 @@
     filter = b.dataset.f;
     document.getElementById('watch').innerHTML = watch();
   });
-  window.addEventListener('hashchange', show);
-  show();
+  window.addEventListener('hashchange', () => show(false));
+  // Draw straight away from the weekly file, then redraw when the live data arrives.
+  L = buildLive(null, null);
+  show(false);
+  Promise.all([getJSON('solio.json'), getJSON('fpl.json')]).then(([s, f]) => {
+    if (s || f) { L = buildLive(s, f); show(true); }
+  });
+  // Reopening the app from the Home Screen refreshes the live data.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') Promise.all([getJSON('solio.json'), getJSON('fpl.json')]).then(([s, f]) => { if (s || f) { L = buildLive(s, f); show(true); } });
+  });
 })();
 </script>
 </body>
