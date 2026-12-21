@@ -1,5 +1,5 @@
 {
- "fetched": "21 Dec 8:20pm",
+ "fetched": "21 Dec 9:01pm",
  "gw": 17,
  "kickoffs": {
   "ARS": "Mon 6:00am",
@@ -4332,7 +4332,7 @@
    "cor": 1,
    "dfk": 2,
    "name": "Davis",
-   "news": "Unspecified injury - 75% chance of playing",
+   "news": "Illness - 75% chance of playing",
    "pen": null,
    "second": "Davis",
    "status": "d",
@@ -7746,5 +7746,327 @@
    "xa": "0.00",
    "xg": "0.00"
   }
- ]
+ ],
+ "teams": {
+  "ARS": {
+   "away": {
+    "ga": 7,
+    "games": 8,
+    "gf": 9
+   },
+   "cs": 7,
+   "ga": 12,
+   "games": 15,
+   "gf": 25,
+   "home": {
+    "ga": 5,
+    "games": 7,
+    "gf": 16
+   }
+  },
+  "AVL": {
+   "away": {
+    "ga": 12,
+    "games": 7,
+    "gf": 16
+   },
+   "cs": 4,
+   "ga": 23,
+   "games": 15,
+   "gf": 27,
+   "home": {
+    "ga": 11,
+    "games": 8,
+    "gf": 11
+   }
+  },
+  "BHA": {
+   "away": {
+    "ga": 8,
+    "games": 8,
+    "gf": 11
+   },
+   "cs": 9,
+   "ga": 11,
+   "games": 15,
+   "gf": 28,
+   "home": {
+    "ga": 3,
+    "games": 7,
+    "gf": 17
+   }
+  },
+  "BOU": {
+   "away": {
+    "ga": 15,
+    "games": 7,
+    "gf": 12
+   },
+   "cs": 5,
+   "ga": 21,
+   "games": 15,
+   "gf": 21,
+   "home": {
+    "ga": 6,
+    "games": 8,
+    "gf": 9
+   }
+  },
+  "BRE": {
+   "away": {
+    "ga": 8,
+    "games": 7,
+    "gf": 12
+   },
+   "cs": 6,
+   "ga": 13,
+   "games": 15,
+   "gf": 28,
+   "home": {
+    "ga": 5,
+    "games": 8,
+    "gf": 16
+   }
+  },
+  "CHE": {
+   "away": {
+    "ga": 14,
+    "games": 7,
+    "gf": 11
+   },
+   "cs": 3,
+   "ga": 27,
+   "games": 15,
+   "gf": 30,
+   "home": {
+    "ga": 13,
+    "games": 8,
+    "gf": 19
+   }
+  },
+  "COV": {
+   "away": {
+    "ga": 16,
+    "games": 7,
+    "gf": 4
+   },
+   "cs": 2,
+   "ga": 33,
+   "games": 15,
+   "gf": 16,
+   "home": {
+    "ga": 17,
+    "games": 8,
+    "gf": 12
+   }
+  },
+  "CRY": {
+   "away": {
+    "ga": 19,
+    "games": 8,
+    "gf": 9
+   },
+   "cs": 1,
+   "ga": 36,
+   "games": 15,
+   "gf": 20,
+   "home": {
+    "ga": 17,
+    "games": 7,
+    "gf": 11
+   }
+  },
+  "EVE": {
+   "away": {
+    "ga": 13,
+    "games": 8,
+    "gf": 6
+   },
+   "cs": 4,
+   "ga": 21,
+   "games": 15,
+   "gf": 17,
+   "home": {
+    "ga": 8,
+    "games": 7,
+    "gf": 11
+   }
+  },
+  "FUL": {
+   "away": {
+    "ga": 8,
+    "games": 8,
+    "gf": 7
+   },
+   "cs": 3,
+   "ga": 20,
+   "games": 15,
+   "gf": 15,
+   "home": {
+    "ga": 12,
+    "games": 7,
+    "gf": 8
+   }
+  },
+  "HUL": {
+   "away": {
+    "ga": 8,
+    "games": 7,
+    "gf": 9
+   },
+   "cs": 6,
+   "ga": 14,
+   "games": 15,
+   "gf": 21,
+   "home": {
+    "ga": 6,
+    "games": 8,
+    "gf": 12
+   }
+  },
+  "IPS": {
+   "away": {
+    "ga": 19,
+    "games": 8,
+    "gf": 10
+   },
+   "cs": 0,
+   "ga": 31,
+   "games": 15,
+   "gf": 18,
+   "home": {
+    "ga": 12,
+    "games": 7,
+    "gf": 8
+   }
+  },
+  "LEE": {
+   "away": {
+    "ga": 8,
+    "games": 8,
+    "gf": 7
+   },
+   "cs": 6,
+   "ga": 12,
+   "games": 15,
+   "gf": 19,
+   "home": {
+    "ga": 4,
+    "games": 7,
+    "gf": 12
+   }
+  },
+  "LIV": {
+   "away": {
+    "ga": 8,
+    "games": 7,
+    "gf": 11
+   },
+   "cs": 6,
+   "ga": 15,
+   "games": 15,
+   "gf": 21,
+   "home": {
+    "ga": 7,
+    "games": 8,
+    "gf": 10
+   }
+  },
+  "MCI": {
+   "away": {
+    "ga": 9,
+    "games": 7,
+    "gf": 13
+   },
+   "cs": 4,
+   "ga": 20,
+   "games": 15,
+   "gf": 30,
+   "home": {
+    "ga": 11,
+    "games": 8,
+    "gf": 17
+   }
+  },
+  "MUN": {
+   "away": {
+    "ga": 16,
+    "games": 8,
+    "gf": 6
+   },
+   "cs": 0,
+   "ga": 32,
+   "games": 15,
+   "gf": 19,
+   "home": {
+    "ga": 16,
+    "games": 7,
+    "gf": 13
+   }
+  },
+  "NEW": {
+   "away": {
+    "ga": 9,
+    "games": 7,
+    "gf": 11
+   },
+   "cs": 4,
+   "ga": 20,
+   "games": 15,
+   "gf": 21,
+   "home": {
+    "ga": 11,
+    "games": 8,
+    "gf": 10
+   }
+  },
+  "NFO": {
+   "away": {
+    "ga": 14,
+    "games": 8,
+    "gf": 9
+   },
+   "cs": 2,
+   "ga": 20,
+   "games": 15,
+   "gf": 15,
+   "home": {
+    "ga": 6,
+    "games": 7,
+    "gf": 6
+   }
+  },
+  "SUN": {
+   "away": {
+    "ga": 15,
+    "games": 8,
+    "gf": 8
+   },
+   "cs": 5,
+   "ga": 23,
+   "games": 15,
+   "gf": 12,
+   "home": {
+    "ga": 8,
+    "games": 7,
+    "gf": 4
+   }
+  },
+  "TOT": {
+   "away": {
+    "ga": 7,
+    "games": 7,
+    "gf": 5
+   },
+   "cs": 6,
+   "ga": 15,
+   "games": 15,
+   "gf": 16,
+   "home": {
+    "ga": 8,
+    "games": 8,
+    "gf": 11
+   }
+  }
+ }
 }
