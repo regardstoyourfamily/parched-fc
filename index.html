@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parched FC</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Parched FC">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root { --bg:#000; --card:#1C1C1E; --line:#2C2C2E; --text:#F2F2F7; --muted:#98989F; --orange:#FF7A1A; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Inter, sans-serif; }
+  body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  header { padding: calc(20px + env(safe-area-inset-top)) 20px 8px; }
+  .brand { font-size: 13px; font-weight: 600; color: var(--orange); letter-spacing: .3px; }
+  h1 { margin: 6px 0 0; font-size: 34px; font-weight: 700; letter-spacing: -.5px; }
+  .sub { margin: 2px 0 0; font-size: 15px; color: var(--muted); }
+  .updated { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; color: #8E8E93; }
+  .tiles { margin: 12px 20px 4px; display: flex; gap: 8px; }
+  .tile { flex: 1; background: var(--card); border-radius: 12px; padding: 10px 12px; }
+  .tile small { display: block; font-size: 12px; color: var(--muted); }
+  .tile b { font-size: 22px; }
+  .section { padding: 20px 20px 0; }
+  .label { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .4px; margin-bottom: 8px; }
+  .list { background: var(--card); border-radius: 14px; overflow: hidden; }
+  .row { display: flex; border-bottom: .5px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .edge { width: 4px; flex-shrink: 0; }
+  .body { flex: 1; min-width: 0; padding: 11px 14px 11px 12px; display: flex; flex-direction: column; gap: 4px; }
+  .top { display: flex; align-items: center; gap: 8px; }
+  .name { font-size: 16px; font-weight: 600; }
+  .club { font-size: 12px; color: var(--muted); }
+  .grow { flex: 1; }
+  .pill { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .stats { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; color: var(--muted); }
+  .stats .fix { color: var(--text); }
+  .arrow { font-size: 9px; margin-left: 2px; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; padding-top: 2px; }
+  .tag { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px; border: 1px solid; }
+  .tag.solio { color: var(--orange); border-color: #5C2E0E; background: #2A1606; }
+  .tag.sp { color: #E5E5EA; border-color: #48484A; background: #2C2C2E; }
+  .tag.inj { color: #FF6961; border-color: #5C1A16; background: #33110F; }
+  .why { font-size: 13px; color: var(--muted); }
+  .callout { margin: 12px 20px 0; background: #2A1606; border: 1px solid #5C2E0E; border-radius: 14px; padding: 12px 14px; }
+  .callout b { display: block; font-size: 13px; color: var(--orange); margin-bottom: 4px; }
+  .callout p { margin: 0; font-size: 14px; line-height: 1.4; }
+  .filters { margin: 12px 20px 0; display: flex; gap: 8px; }
+  .filters button { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 14px; min-height: 34px; border-radius: 999px;
+    border: 0; background: var(--card); color: var(--text); cursor: pointer; }
+  .filters button.on { background: #FF6B00; color: #000; }
+  .cards { padding: 16px 20px 0; display: flex; flex-direction: column; gap: 12px; }
+  .card { background: var(--card); border-radius: 16px; overflow: hidden; display: flex; }
+  .card .body { padding: 14px; gap: 10px; }
+  .boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .box { background: var(--line); border-radius: 10px; padding: 8px 10px; }
+  .box small { display: block; font-size: 11px; color: var(--muted); }
+  .box b { font-size: 17px; }
+  .gws { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .gw { height: 30px; border-radius: 8px; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .gw span { opacity: .7; }
+  .swap { display: flex; align-items: center; gap: 8px; border-top: .5px solid #3A3A3C; padding-top: 10px; font-size: 13px; color: var(--muted); }
+  .swap b { color: var(--text); }
+  nav { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(13,13,13,.92); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+    border-top: .5px solid var(--line); padding: 8px 0 env(safe-area-inset-bottom); }
+  nav .wrap { display: flex; justify-content: space-around; }
+  nav a { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 80px; min-height: 48px; padding-top: 2px;
+    font-size: 11px; font-weight: 600; color: #8E8E93; text-decoration: none; }
+  nav a.on { color: var(--orange); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main id="squad"></main>
+  <main id="lineup" hidden></main>
+  <main id="watch" hidden></main>
+</div>
+<nav aria-label="Tabs"><div class="wrap">
+  <a href="#squad" data-tab="squad"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.5 3.5 5.2"/></svg>Squad</a>
+  <a href="#lineup" data-tab="lineup"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12h18"/><circle cx="12" cy="12" r="3"/></svg>Lineup</a>
+  <a href="#watch" data-tab="watch"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Watch</a>
+</div></nav>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  const D = window.PFC_DATA;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const PILL = { Easy: ['#0F2E18', '#30D158'], Medium: ['#2E2808', '#FFD60A'], Hard: ['#33110F', '#FF6961'] };
+  const RANK = { Hard: 0, Medium: 1, Easy: 2 };
+  const isDef = pos => pos === 'GK' || pos === 'DEF';
+  const level = (pos, c) => isDef(pos)
+    ? (c.cs >= 33 ? 'Easy' : c.cs >= 25 ? 'Medium' : 'Hard')
+    : (c.gf >= 1.8 ? 'Easy' : c.gf >= 1.3 ? 'Medium' : 'Hard');
+  const pill = (d, extra) => `<span class="pill" style="background:${PILL[d][0]};color:${PILL[d][1]}">${d}${extra || ''}</span>`;
+  const color = club => D.colors[club] || '#636366';
+  const byName = Object.fromEntries(D.squad.map(p => [p.name, p]));
+
+  // Arrow when a number moved since the previous Solio update. Green = better for your player.
+  function metric(text, now, before, step, higherIsGood) {
+    if (before == null || Math.abs(now - before) < step) return esc(text);
+    const up = now > before, good = up === higherIsGood;
+    return `${esc(text)}<span class="arrow" style="color:${good ? '#30D158' : '#FF6961'}">${up ? '▲' : '▼'}</span>`;
+  }
+
+  const header = (title, sub, extra) => `<header><div class="brand">PARCHED FC</div><h1>${title}</h1><p class="sub">${sub}</p>${extra || ''}</header>`;
+
+  // ---- Squad ----
+  function squad() {
+    const groups = [['GOALKEEPER', 'GK'], ['DEFENDERS', 'DEF'], ['MIDFIELDERS', 'MID'], ['FORWARDS', 'FWD']];
+    let easy = 0, tags = 0, flags = 0;
+    const sections = groups.map(([label, pos]) => {
+      const rows = D.squad.filter(p => p.pos === pos).map(p => {
+        const c = D.clubs[p.club], pr = D.prevClubs[p.club] || {};
+        const d = level(p.pos, c);
+        const dPrev = D.prevClubs[p.club] ? level(p.pos, D.prevClubs[p.club]) : null;
+        const pillArrow = dPrev && dPrev !== d ? `<span class="arrow" style="opacity:.8">${RANK[d] > RANK[dPrev] ? '▲' : '▼'}</span>` : '';
+        if (d === 'Easy') easy++;
+        tags += (p.solio || []).length;
+        if (p.inj) flags++;
+        const m = [];
+        if (p.pos !== 'FWD') m.push(metric('CS ' + c.cs + '%', c.cs, pr.cs, 2, true));
+        m.push(metric('GF ' + c.gf.toFixed(2), c.gf, pr.gf, 0.05, true));
+        m.push(metric('GA ' + c.ga.toFixed(2), c.ga, pr.ga, 0.05, false));
+        const tagHtml = (p.solio || []).map(t => `<span class="tag solio">${esc(t)}</span>`)
+          .concat((p.sp || []).map(t => `<span class="tag sp">${esc(t)}</span>`)).join('');
+        return `<div class="row"><div class="edge" style="background:${color(p.club)}"></div><div class="body">
+          <div class="top"><span class="name">${esc(p.name)}</span><span class="club">${p.club} · ${esc(c.ko)}</span>
+          ${p.inj ? `<span class="tag inj">${esc(p.inj)}</span>` : ''}<span class="grow"></span>${pill(d, pillArrow)}</div>
+          <div class="stats"><span class="fix">${esc(p.fix)}</span><span>${m.join(' · ')}</span></div>
+          ${tagHtml ? `<div class="tags">${tagHtml}</div>` : ''}
+        </div></div>`;
+      }).join('');
+      return `<div class="section"><div class="label">${label}</div><div class="list">${rows}</div></div>`;
+    }).join('');
+    const updated = `<div class="updated"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2.2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Solio ${esc(D.updated.solio)} · FPL ${esc(D.updated.fpl)}</div>`;
+    return header('Squad', `GW${D.gw} · ${esc(D.roundLabel)}`, updated) +
+      `<div class="tiles"><div class="tile"><small>Easy fixtures</small><b style="color:#30D158">${easy}</b></div>
+       <div class="tile"><small>Solio tags</small><b style="color:var(--orange)">${tags}</b></div>
+       <div class="tile"><small>Flagged</small><b style="color:${flags ? '#FF6961' : 'var(--text)'}">${flags}</b></div></div>` + sections;
+  }
+
+  // ---- Lineup ----
+  function lineRow(name, why) {
+    const p = byName[name] || { club: '', fix: '' };
+    return `<div class="row"><div class="edge" style="background:${color(p.club)}"></div><div class="body" style="padding:10px 14px 10px 12px;gap:2px">
+      <div class="top" style="align-items:baseline"><span class="name">${esc(name)}</span><span class="club">${p.club} ${esc(p.fix)}</span></div>
+      <span class="why">${esc(why)}</span></div></div>`;
+  }
+  function lineup() {
+    const L = D.lineup;
+    return header('Lineup', `Suggested XI · ${L.formation}`) +
+      (L.closeCall ? `<div class="callout"><b>Close call</b><p>${esc(L.closeCall)}</p></div>` : '') +
+      L.xi.map(g => `<div class="section"><div class="label">${g.label}</div><div class="list">${g.players.map(x => lineRow(x[0], x[1])).join('')}</div></div>`).join('') +
+      `<div class="section" style="padding-top:24px"><div class="label">BENCH</div><div class="list">${L.bench.map(x => lineRow(x[0], x[1])).join('')}</div></div>`;
+  }
+
+  // ---- Players to watch ----
+  let filter = 'All';
+  function watch() {
+    const list = D.watch.filter(p => filter === 'All' || p.pos === filter);
+    const gw = (n, fix, d) => `<div class="gw" style="background:${PILL[d][0]};color:${PILL[d][1]}"><span>GW${n}</span>${esc(fix)}</div>`;
+    const cards = list.map(p => `<div class="card"><div class="edge" style="background:${color(p.club)}"></div><div class="body">
+      <div class="top"><span class="name" style="font-size:17px;font-weight:700">${esc(p.name)}</span><span class="club">${p.club} · ${p.pos}</span>
+        <span class="grow"></span>${p.tag ? `<span class="tag solio">${esc(p.tag)}</span>` : ''}</div>
+      <div class="boxes"><div class="box"><small>Base / 90</small><b>${p.b90}</b></div><div class="box"><small>Avg · last 3</small><b>${p.avg}</b></div><div class="box"><small>Mins / game</small><b>${p.mpg}</b></div></div>
+      <div class="why" style="font-size:12px">Season xG ${p.xg} · xA ${p.xa} (FPL)</div>
+      <div class="gws">${gw(D.gw, p.gw17, p.d17)}${gw(D.gw + 1, p.gw18, p.d18)}</div>
+      <div class="swap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#98989F" stroke-width="2" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Would replace <b>${esc(p.swap)}</b></div>
+    </div></div>`).join('') || `<p class="why" style="padding:0 4px">No free agents on the shortlist for this position.</p>`;
+    const btns = ['All', 'DEF', 'MID', 'FWD'].map(f => `<button type="button" data-f="${f}" class="${f === filter ? 'on' : ''}" aria-pressed="${f === filter}">${f}</button>`).join('');
+    return header('Players to watch', `Free agents in your league · GW${D.gw} shortlist`) +
+      `<div class="filters">${btns}</div><div class="cards">${cards}</div>`;
+  }
+
+  const views = { squad, lineup, watch };
+  function show() {
+    const tab = (location.hash || '#squad').slice(1);
+    const t = views[tab] ? tab : 'squad';
+    for (const k in views) {
+      const el = document.getElementById(k);
+      el.hidden = k !== t;
+      if (k === t) el.innerHTML = views[k]();
+    }
+    document.querySelectorAll('nav a').forEach(a => {
+      const on = a.dataset.tab === t;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+  }
+  document.getElementById('watch').addEventListener('click', e => {
+    const b = e.target.closest('button[data-f]');
+    if (!b) return;
+    filter = b.dataset.f;
+    document.getElementById('watch').innerHTML = watch();
+  });
+  window.addEventListener('hashchange', show);
+  show();
+})();
+</script>
+</body>
+</html>
