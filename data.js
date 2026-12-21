@@ -80,12 +80,28 @@ window.PFC_DATA = {
     ]
   },
 
-  // Free agents. d17 from Solio club odds, d18 from SuperCoach opponent ranking for the position.
+  // Free agents: top 6 per outfield position and 2 keepers by form (season and last-3 average), min 45 mins a game.
+  // d17 from Solio club odds, d18 from SuperCoach opponent ranking for the position. xg/xa from FPL where pulled.
   watch: [
-    { name: 'Robertson', club: 'TOT', pos: 'DEF', b90: '2.3', avg: '8.4 · 7.3', mpg: '68', xg: '0.27', xa: '2.46', gw17: 'v BOU', d17: 'Medium', gw18: 'BHA', d18: 'Hard', swap: 'Kerkez' },
-    { name: 'Alysson', club: 'AVL', pos: 'FWD', b90: '2.5', avg: '6.5 · 12.0', mpg: '42', xg: '1.69', xa: '0.21', gw17: 'v LEE', d17: 'Medium', gw18: 'LIV', d18: 'Medium', swap: 'Kroupi' },
-    { name: "O'Nien", club: 'SUN', pos: 'MID', b90: '2.0', avg: '7.2 · 9.7', mpg: '82', xg: '1.33', xa: '0.31', gw17: '@ EVE', d17: 'Hard', gw18: 'MUN', d18: 'Easy', swap: 'Stach' },
-    { name: 'Affengruber', club: 'FUL', pos: 'DEF', tag: 'Def. activity #11', b90: '2.3', avg: '7.3 · 5.7', mpg: '90', xg: '0.66', xa: '0.26', gw17: 'v BHA', d17: 'Hard', gw18: 'ARS', d18: 'Hard', swap: 'Kerkez' },
-    { name: 'Thomas-Asante', club: 'COV', pos: 'FWD', tag: 'Goals #15', b90: '2.2', avg: '5.6 · 9.3', mpg: '52', xg: '3.98', xa: '0.13', gw17: 'v CHE', d17: 'Hard', gw18: 'BRE', d18: 'Medium', swap: 'Kroupi' }
+    {"name": "Acheampong", "club": "CHE", "pos": "DEF", "b90": "2.6", "avg": "6.2 · 10.3", "mpg": "73", "gw17": "@ COV", "d17": "Medium", "gw18": "IPS", "d18": "Medium", "swap": "Kerkez"},
+    {"name": "Struijk", "club": "BHA", "pos": "DEF", "b90": "2.1", "avg": "5.2 · 10.7", "mpg": "59", "gw17": "@ FUL", "d17": "Easy", "gw18": "TOT", "d18": "Easy", "swap": "Kerkez"},
+    {"name": "Tete", "club": "FUL", "pos": "DEF", "b90": "3.2", "avg": "5.7 · 10.0", "mpg": "51", "gw17": "v BHA", "d17": "Hard", "gw18": "ARS", "d18": "Hard", "swap": "Kerkez"},
+    {"name": "Robertson", "club": "TOT", "pos": "DEF", "b90": "2.3", "avg": "8.4 · 7.3", "mpg": "68", "gw17": "v BOU", "d17": "Medium", "gw18": "BHA", "d18": "Hard", "swap": "Kerkez", "xg": "0.27", "xa": "2.46"},
+    {"name": "Egan", "club": "HUL", "pos": "DEF", "b90": "2.2", "avg": "7.3 · 8.3", "mpg": "86", "gw17": "v LIV", "d17": "Hard", "gw18": "LEE", "d18": "Medium", "swap": "Kerkez"},
+    {"name": "Mings", "club": "AVL", "pos": "DEF", "b90": "2.0", "avg": "6.7 · 8.7", "mpg": "74", "gw17": "v LEE", "d17": "Medium", "gw18": "LIV", "d18": "Medium", "swap": "Kerkez"},
+    {"name": "O'Nien", "club": "SUN", "pos": "MID", "b90": "1.9", "avg": "7.2 · 9.7", "mpg": "82", "gw17": "@ EVE", "d17": "Hard", "gw18": "MUN", "d18": "Easy", "swap": "Stach", "tag": "Def. activity #13", "xg": "1.33", "xa": "0.31"},
+    {"name": "Charles", "club": "FUL", "pos": "MID", "b90": "2.7", "avg": "6.5 · 9.0", "mpg": "77", "gw17": "v BHA", "d17": "Hard", "gw18": "ARS", "d18": "Hard", "swap": "Stach"},
+    {"name": "Gourna-Douath", "club": "HUL", "pos": "MID", "b90": "2.0", "avg": "5.9 · 8.7", "mpg": "58", "gw17": "v LIV", "d17": "Hard", "gw18": "LEE", "d18": "Hard", "swap": "Stach"},
+    {"name": "Sangaré", "club": "BRE", "pos": "MID", "b90": "2.8", "avg": "5.9 · 7.3", "mpg": "62", "gw17": "@ IPS", "d17": "Easy", "gw18": "COV", "d18": "Easy", "swap": "Stach"},
+    {"name": "Torp", "club": "COV", "pos": "MID", "b90": "2.6", "avg": "4.9 · 8.3", "mpg": "50", "gw17": "v CHE", "d17": "Hard", "gw18": "BRE", "d18": "Hard", "swap": "Stach"},
+    {"name": "Buendía", "club": "AVL", "pos": "MID", "b90": "1.8", "avg": "6.2 · 7.0", "mpg": "63", "gw17": "v LEE", "d17": "Medium", "gw18": "LIV", "d18": "Hard", "swap": "Stach"},
+    {"name": "Thomas-Asante", "club": "COV", "pos": "FWD", "b90": "2.2", "avg": "5.6 · 9.3", "mpg": "52", "gw17": "v CHE", "d17": "Hard", "gw18": "BRE", "d18": "Medium", "swap": "Kroupi", "tag": "Goals #15", "xg": "3.98", "xa": "0.13"},
+    {"name": "Fernandez-Pardo", "club": "NEW", "pos": "FWD", "b90": "1.2", "avg": "4.9 · 8.7", "mpg": "51", "gw17": "v MCI", "d17": "Hard", "gw18": "NFO", "d18": "Medium", "swap": "Kroupi", "tag": "Goals #14"},
+    {"name": "Ndoye", "club": "NFO", "pos": "FWD", "b90": "1.0", "avg": "4.8 · 8.3", "mpg": "58", "gw17": "@ MUN", "d17": "Hard", "gw18": "NEW", "d18": "Medium", "swap": "Kroupi"},
+    {"name": "Elanga", "club": "NEW", "pos": "FWD", "b90": "1.8", "avg": "5.9 · 7.0", "mpg": "63", "gw17": "v MCI", "d17": "Hard", "gw18": "NFO", "d18": "Medium", "swap": "Kroupi"},
+    {"name": "Rashford", "club": "MUN", "pos": "FWD", "b90": "3.4", "avg": "6.3 · 6.3", "mpg": "57", "gw17": "v NFO", "d17": "Medium", "gw18": "SUN", "d18": "Medium", "swap": "Kroupi"},
+    {"name": "Isidor", "club": "SUN", "pos": "FWD", "b90": "0.7", "avg": "4.2 · 8.0", "mpg": "49", "gw17": "@ EVE", "d17": "Hard", "gw18": "MUN", "d18": "Easy", "swap": "Kroupi"},
+    {"name": "Hornícek", "club": "NEW", "pos": "GK", "b90": "0.1", "avg": "6.3 · 6.7", "mpg": "90", "gw17": "v MCI", "d17": "Hard", "gw18": "NFO", "d18": "Easy", "swap": "Verbruggen"},
+    {"name": "Roefs", "club": "SUN", "pos": "GK", "b90": "0.1", "avg": "5.8 · 7.0", "mpg": "90", "gw17": "@ EVE", "d17": "Hard", "gw18": "MUN", "d18": "Easy", "swap": "Verbruggen"}
   ]
 };
