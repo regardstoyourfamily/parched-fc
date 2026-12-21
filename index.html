@@ -68,6 +68,8 @@
   .gw span { opacity: .7; }
   .swap { display: flex; align-items: center; gap: 8px; border-top: .5px solid #3A3A3C; padding-top: 10px; font-size: 13px; color: var(--muted); }
   .swap b { color: var(--text); }
+  .run { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .run span { background: #2C2C2E; border-radius: 8px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: var(--text); }
   nav { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(13,13,13,.92); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
     border-top: .5px solid var(--line); padding: 8px 0 env(safe-area-inset-bottom); }
   nav .wrap { display: flex; justify-content: space-around; }
@@ -105,7 +107,7 @@
 (function () {
   const D = window.PFC_DATA;
   const SC = window.PFC_SC;
-  D.squad = SC.squad; D.watch = SC.watch; D.statsThrough = SC.statsThrough;
+  D.squad = SC.squad; D.fa = SC.fa || []; D.statsThrough = SC.statsThrough;
   const RAW = 'https://raw.githubusercontent.com/regardstoyourfamily/parched-fc/main/live/';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const PILL = { Easy: ['#0F2E18', '#30D158'], Medium: ['#2E2808', '#FFD60A'], Hard: ['#33110F', '#FF6961'] };
@@ -151,7 +153,8 @@
     const lists = live ? solio : { goals: [], assists: [], defcon: [] };
     const fplPlayers = fpl && fpl.players ? fpl.players : null;
     const teams = fpl && fpl.teams ? fpl.teams : null;
-    return { live, gw, clubs, prev, lists, fplPlayers, teams,
+    const run = fpl && fpl.run ? fpl.run : null;
+    return { live, gw, clubs, prev, lists, fplPlayers, teams, run,
       updated: live ? `Solio ${melTime(solio.generated)}${fpl ? ' · FPL ' + fpl.fetched : ''}` : `Solio ${D.updated.solio} · FPL ${D.updated.fpl}` };
   }
   function solioTags(p) {
@@ -436,30 +439,126 @@
       `<div class="callout"><b>Their danger men</b><p>${esc(danger)}</p><p style="margin-top:6px;font-size:12px;color:var(--muted)">Their best XI on our xSC model. Their real picks may differ.</p></div>` + xiHtml + benchHtml;
   }
 
-  // ---------- Players to watch ----------
+  // ---------- Players to watch: this week's streamers, then emerging players ----------
   let filter = 'All';
+  const BADGE = '#FFD60A';
+  function recXI() {
+    const A = autoLineup(), N = D.notes;
+    if (N && N.gw === L.gw) {
+      const byName = Object.fromEntries(D.squad.map(p => [p.name, p]));
+      const mine = N.xi.map(n => byName[n]).filter(Boolean);
+      if (mine.length === 11 && !mine.some(p => { const i = injury(p); return i && i.chance === 0; })) return mine;
+    }
+    return A.xi;
+  }
+  // Fixture run: each club's next five fixtures rated from season goals for and against (our calculation, not Solio's)
+  const RUN_W = { DEF: [6, 1.2], MID: [2, 2.5], FWD: [0, 3] };
+  let runCache = null;
+  function runTable() {
+    if (runCache && runCache.key === L.updated) return runCache;
+    const T = L.teams, R = L.run, out = { key: L.updated, clubs: {} };
+    if (!T || !R) return (runCache = out);
+    let g = 0, n = 0;
+    for (const k in T) { g += T[k].gf; n += T[k].games; }
+    const mu = n ? g / n : 1.4;
+    for (const club in R) {
+      const t = T[club];
+      if (!t || !t.games) continue;
+      const fx = R[club].map(([gw, opp, home]) => {
+        const o = T[opp];
+        if (!o || !o.games) return { gw, opp, home, lf: mu, la: mu };
+        const lf = (t.gf / t.games) * (o.ga / o.games) / mu * (home ? 1.1 : 0.9);
+        const la = (o.gf / o.games) * (t.ga / t.games) / mu * (home ? 0.9 : 1.1);
+        return { gw, opp, home, lf, la };
+      });
+      out.clubs[club] = { fx, val: {} };
+      for (const pos in RUN_W) {
+        const [wc, wf] = RUN_W[pos];
+        out.clubs[club].val[pos] = fx.reduce((a, f) => a + wc * Math.exp(-f.la) + wf * f.lf, 0);
+      }
+    }
+    for (const pos in RUN_W) {
+      Object.keys(out.clubs).sort((a, b) => out.clubs[b].val[pos] - out.clubs[a].val[pos]).forEach((c, i) => { out.clubs[c]['rank' + pos] = i + 1; });
+    }
+    return (runCache = out);
+  }
+  const ordinal = n => n + ([, 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || 'th');
+  const val = p => (p.avg + p.avg5) / 2;
+
+  function streamers() {
+    const rec = recXI().map(p => Object.assign({}, p, { X: xsc(p) }));
+    const weakest = {};
+    for (const pos of ['DEF', 'MID', 'FWD']) {
+      const ps = rec.filter(p => p.pos === pos);
+      if (ps.length) weakest[pos] = ps.reduce((a, b) => (b.X.x < a.X.x ? b : a));
+    }
+    return D.fa.filter(p => weakest[p.pos] && L.clubs[p.club]).map(p => {
+      const X = xsc(p), w = weakest[p.pos];
+      return { p, X, w, gain: X.x - w.X.x };
+    }).sort((a, b) => b.gain - a.gain);
+  }
+
+  function emerging() {
+    const RT = runTable();
+    const weakest = {};
+    for (const pos of ['DEF', 'MID', 'FWD']) {
+      const ps = D.squad.filter(p => p.pos === pos);
+      if (ps.length) weakest[pos] = ps.reduce((a, b) => (val(b) < val(a) ? b : a));
+    }
+    return D.fa.filter(p => p.games >= 5 && p.mpg >= 45 && weakest[p.pos]).map(p => {
+      const badges = [];
+      if (p.avg3 >= p.avg + 1.5 && p.avg5 >= p.avg + 0.5) badges.push(`Average up · L3 ${p.avg3.toFixed(1)} v ${p.avg.toFixed(1)}`);
+      if (p.baseR != null && p.baseR >= p.base + 1.0) badges.push(`Base rising · ${p.baseR.toFixed(1)} last ${p.gR}`);
+      if (p.mpgR != null && p.mpgR >= p.mpg + 10) badges.push(`Minutes up · ${p.mpgR} a game`);
+      const rc = RT.clubs[p.club], rank = rc ? rc['rank' + p.pos] : null;
+      if (rank && rank <= 5) badges.push(`Fixture run · ${ordinal(rank)} best`);
+      const form = badges.filter(b => !b.startsWith('Fixture')).length;
+      const score = 0.4 * p.avg5 + 0.35 * p.avg + 0.25 * (p.baseR != null ? p.baseR : p.base) + 0.5 * form + (rank ? (rank <= 5 ? 1 : rank <= 10 ? 0.4 : 0) : 0);
+      const w = weakest[p.pos], gap = val(p) - val(w);
+      const cls = badges.length >= 2 && gap >= 0 && p.mpg >= 60 ? 'STRONG ADD' : gap >= -1.5 ? 'SPECULATIVE ADD' : 'WATCHLIST';
+      return { p, badges, score, rank, rc, w, gap, cls };
+    }).filter(r => r.badges.length).sort((a, b) => b.score - a.score).slice(0, 8);
+  }
+
+  const swapLine = html => `<div class="swap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#98989F" stroke-width="2" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>${html}</div>`;
+  const CLS_COL = { 'STREAMER': '#64D2FF', 'STRONG ADD': '#30D158', 'SPECULATIVE ADD': '#FFD60A', 'WATCHLIST': '#98989F' };
+  const clsTag = c => `<span class="tag" style="color:${CLS_COL[c]};border:1px solid ${CLS_COL[c]}55">${c}</span>`;
+  function cardHead(p, cls) {
+    const inj = injury(p);
+    const tags = (L.live ? solioTags(p) : []).map(t => `<span class="tag solio">${esc(t)}</span>`).concat(setPieces(p).map(t => `<span class="tag sp">${esc(t)}</span>`)).join('');
+    return `<div class="top" style="flex-wrap:wrap"><span class="name" style="font-size:17px;font-weight:700">${esc(p.name)}</span><span class="club">${p.club} · ${p.pos}</span>
+        ${inj ? `<span class="tag inj">${esc(inj.text)}</span>` : ''}<span class="grow"></span>${clsTag(cls)}</div>${tags ? `<div class="tags">${tags}</div>` : ''}`;
+  }
+
   function watch() {
-    const list = D.watch.filter(p => filter === 'All' || p.pos === filter);
-    const gw = (n, fix, d) => `<div class="gw" style="background:${PILL[d][0]};color:${PILL[d][1]}"><span>GW${n}</span>${esc(fix)}</div>`;
-    const cards = list.map(p => {
+    const keep = r => filter === 'All' || r.p.pos === filter;
+    const SA = streamers().filter(keep), S = SA.filter(r => r.gain >= 1.0).slice(0, 3), near = SA[0];
+    const E = emerging().filter(keep);
+    const sCards = S.map(({ p, X, w, gain }) => {
       const c = L.clubs[p.club];
-      const d1 = c ? level(p.pos, c) : p.d17, f1 = c ? c.fix : p.gw17;
-      const tags = L.live ? solioTags(p) : (p.tag ? [p.tag] : []);
-      const f = fplFor(p);
-      const xg = f && f.xg != null ? f.xg : p.xg, xa = f && f.xa != null ? f.xa : p.xa;
-      const inj = injury(p);
       return `<div class="card"><div class="edge" style="background:${color(p.club)}"></div><div class="body">
-      <div class="top" style="flex-wrap:wrap"><span class="name" style="font-size:17px;font-weight:700">${esc(p.name)}</span><span class="club">${p.club} · ${p.pos}</span>
-        ${inj ? `<span class="tag inj">${esc(inj.text)}</span>` : ''}<span class="grow"></span>${tags.map(t => `<span class="tag solio">${esc(t)}</span>`).join('')}</div>
-      <div class="boxes"><div class="box"><small>Base avg</small><b>${p.base}</b></div><div class="box"><small>Avg · last 3</small><b>${p.avg}</b></div><div class="box"><small>Mins / game</small><b>${p.mpg}</b></div></div>
-      <div class="why" style="font-size:12px">60+ min games ${esc(p.full)}${xg ? ` · season xG ${esc(xg)} · xA ${esc(xa)} (FPL)` : ''}</div>
-      <div class="gws">${gw(L.gw, f1, d1)}${L.gw === D.gw ? gw(D.gw + 1, p.gw18, p.d18) : ''}</div>
-      <div class="swap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#98989F" stroke-width="2" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Would replace <b>${esc(p.swap)}</b></div>
+      ${cardHead(p, 'STREAMER')}
+      <div class="boxes"><div class="box"><small>GW${L.gw} xSC</small><b>${X.x.toFixed(1)}</b></div><div class="box"><small>${esc(w.name)}</small><b>${w.X.x.toFixed(1)}</b></div><div class="box"><small>Gain</small><b style="color:#30D158">+${gain.toFixed(1)}</b></div></div>
+      <div class="why" style="font-size:12px">${esc(c.fix)} · ${p.pos !== 'FWD' ? `CS ${c.cs}% · ` : ''}GF ${c.gf.toFixed(2)} · GA ${c.ga.toFixed(2)}${c.ko ? ` · ${esc(c.ko)}` : ''}${X.caution.length ? ` · <span style="color:${BADGE}">${esc(X.caution.join(' · '))}</span>` : ''}</div>
+      ${swapLine(`Would replace <b>${esc(w.name)}</b>&nbsp;for GW${L.gw} only`)}
     </div></div>`;
-    }).join('') || `<p class="why" style="padding:0 4px">No free agents on the shortlist for this position.</p>`;
+    }).join('') || `<p class="why" style="padding:0 4px">Nobody beats our weakest starter by a full point this week. Hold.${near ? ` Closest: ${esc(near.p.name)} ${near.X.x.toFixed(1)} v ${esc(near.w.name)} ${near.w.X.x.toFixed(1)} (${near.gain >= 0 ? '+' : '−'}${Math.abs(near.gain).toFixed(1)}).` : ''}</p>`;
+    const eCards = E.map(({ p, badges, rc, w, gap, cls }) => {
+      const run = rc ? `<div class="run">${rc.fx.map(f => `<span>${f.home ? 'v' : '@'} ${esc(f.opp)}</span>`).join('')}</div>` : '';
+      return `<div class="card"><div class="edge" style="background:${color(p.club)}"></div><div class="body">
+      ${cardHead(p, cls)}
+      <div class="boxes"><div class="box"><small>Base avg</small><b>${p.base.toFixed(1)}${p.baseR != null ? `<span style="font-size:13px;color:var(--muted)"> → ${p.baseR.toFixed(1)}</span>` : ''}</b></div><div class="box"><small>Avg · last 3</small><b>${p.avg.toFixed(1)}<span style="font-size:13px;color:var(--muted)"> · ${p.avg3.toFixed(1)}</span></b></div><div class="box"><small>Mins / game</small><b>${p.mpg}</b></div></div>
+      <div class="tags">${badges.map(b => `<span class="tag" style="color:var(--text);background:#2C2C2E">${esc(b)}</span>`).join('')}</div>
+      ${run}
+      ${swapLine(`Would replace <b>${esc(w.name)}</b>&nbsp;<span>(${gap >= 0 ? '+' : '−'}${Math.abs(gap).toFixed(1)} avg)</span>`)}
+    </div></div>`;
+    }).join('') || `<p class="why" style="padding:0 4px">No free agent is trending up on these numbers right now.</p>`;
     const btns = ['All', 'DEF', 'MID', 'FWD'].map(f => `<button type="button" data-f="${f}" class="${f === filter ? 'on' : ''}" aria-pressed="${f === filter}">${f}</button>`).join('');
-    return header('Players to watch', `${list.length} free agents · GW${L.gw} shortlist`) + staleBanner() +
-      `<div class="filters">${btns}</div><div class="cards">${cards}</div>`;
+    const runNote = L.run ? 'Fixture run = next 5 GWs, rated from each club\'s season goals for and against.' : 'Fixture run appears after the next 4-hourly update.';
+    return header('Players to watch', `${D.fa.length} free agents checked · GW${L.gw}`) + staleBanner() +
+      `<div class="filters">${btns}</div>
+      <div class="section"><div class="label">THIS WEEK</div><p class="why" style="padding:0 4px 8px;font-size:12px">GW${L.gw} only: free agents who beat our weakest starter in their position by 1+ xSC.</p></div><div class="cards" style="padding-top:0">${sCards}</div>
+      <div class="section" style="padding-top:28px"><div class="label">EMERGING</div><p class="why" style="padding:0 4px 8px;font-size:12px">Rising average, base or minutes, or a strong fixture run. Compared with our weakest player in that position on season and last-5 average. ${runNote}</p></div><div class="cards" style="padding-top:0">${eCards}</div>`;
   }
 
   const views = { lineup, opponent, watch };

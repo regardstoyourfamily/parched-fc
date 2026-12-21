@@ -143,8 +143,17 @@ def parse_fpl(gw):
                 for side in ("team_h", "team_a"):
                     ko.setdefault(teams[f[side]], k)  # first fixture if a double gameweek
     # Historical team baselines from finished results (facts only, no FPL scoring or projections).
-    base = {}
-    for f in json.loads(get(FPL_URL + "fixtures/")):
+    base, run = {}, {}
+    allfx = json.loads(get(FPL_URL + "fixtures/"))
+    # Each club's fixtures for the next five gameweeks (opponent and venue only)
+    if gw:
+        for f in sorted(allfx, key=lambda f: (f.get("event") or 99, f.get("kickoff_time") or "")):
+            ev = f.get("event")
+            if ev and gw <= ev < gw + 5:
+                h, a = teams[f["team_h"]], teams[f["team_a"]]
+                run.setdefault(h, []).append([ev, a, 1])
+                run.setdefault(a, []).append([ev, h, 0])
+    for f in allfx:
         if not f.get("finished") or f.get("team_h_score") is None:
             continue
         for side, other, venue in (("team_h", "team_a", "home"), ("team_a", "team_h", "away")):
@@ -163,7 +172,7 @@ def parse_fpl(gw):
                             "xg": e.get("expected_goals"), "xa": e.get("expected_assists")})
     now = datetime.now(MEL)
     return {"gw": gw, "fetched": now.strftime("%d %b ") + now.strftime("%I:%M%p").lstrip("0").lower(),
-            "kickoffs": ko, "players": players, "teams": base}
+            "kickoffs": ko, "players": players, "teams": base, "run": run}
 
 
 def write(name, data):

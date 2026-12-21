@@ -33,3 +33,8 @@ to `data.js` if they aren't there. The suggested XI is worked out in the app fro
 ## League file
 
 `python scripts/league.py <ladder.json>` writes `league.js` from the SuperCoach ladder-and-fixtures response: team names, managers' first names, ladder and that round's draw. Personal account details in the response are never written. When the file's round matches the planning gameweek, the Opponent tab opens on that week's opponent automatically.
+
+## Watch tab
+
+- **This week:** every free agent's GW xSC against our weakest starter in his position; shows up to 3 who gain 1.0+ xSC.
+- **Emerging:** top 8 free agents with at least one signal: average up (L3 and L5 above season), base rising and minutes up (from `history/sc-NN.json` snapshots, needs a snapshot 2–3 rounds back), or a top-5 fixture run over the next 5 GWs (`run` in `live/fpl.json`). Classed STRONG ADD / SPECULATIVE ADD / WATCHLIST against our weakest squad player in that position.
