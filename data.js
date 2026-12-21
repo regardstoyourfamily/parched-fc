@@ -80,7 +80,7 @@ window.PFC_DATA = {
     ]
   },
 
-  // Free agents: top 6 per outfield position and 2 keepers by form (season and last-3 average), min 45 mins a game.
+  // Free agents: top 6 per outfield position by form (season and last-3 average), min 45 mins a game.
   // d17 from Solio club odds, d18 from SuperCoach opponent ranking for the position. xg/xa from FPL where pulled.
   watch: [
     {"name": "Acheampong", "club": "CHE", "pos": "DEF", "b90": "2.6", "avg": "6.2 · 10.3", "mpg": "73", "gw17": "@ COV", "d17": "Medium", "gw18": "IPS", "d18": "Medium", "swap": "Kerkez"},
@@ -100,8 +100,6 @@ window.PFC_DATA = {
     {"name": "Ndoye", "club": "NFO", "pos": "FWD", "b90": "1.0", "avg": "4.8 · 8.3", "mpg": "58", "gw17": "@ MUN", "d17": "Hard", "gw18": "NEW", "d18": "Medium", "swap": "Kroupi"},
     {"name": "Elanga", "club": "NEW", "pos": "FWD", "b90": "1.8", "avg": "5.9 · 7.0", "mpg": "63", "gw17": "v MCI", "d17": "Hard", "gw18": "NFO", "d18": "Medium", "swap": "Kroupi"},
     {"name": "Rashford", "club": "MUN", "pos": "FWD", "b90": "3.4", "avg": "6.3 · 6.3", "mpg": "57", "gw17": "v NFO", "d17": "Medium", "gw18": "SUN", "d18": "Medium", "swap": "Kroupi"},
-    {"name": "Isidor", "club": "SUN", "pos": "FWD", "b90": "0.7", "avg": "4.2 · 8.0", "mpg": "49", "gw17": "@ EVE", "d17": "Hard", "gw18": "MUN", "d18": "Easy", "swap": "Kroupi"},
-    {"name": "Hornícek", "club": "NEW", "pos": "GK", "b90": "0.1", "avg": "6.3 · 6.7", "mpg": "90", "gw17": "v MCI", "d17": "Hard", "gw18": "NFO", "d18": "Easy", "swap": "Verbruggen"},
-    {"name": "Roefs", "club": "SUN", "pos": "GK", "b90": "0.1", "avg": "5.8 · 7.0", "mpg": "90", "gw17": "@ EVE", "d17": "Hard", "gw18": "MUN", "d18": "Easy", "swap": "Verbruggen"}
+    {"name": "Isidor", "club": "SUN", "pos": "FWD", "b90": "0.7", "avg": "4.2 · 8.0", "mpg": "49", "gw17": "@ EVE", "d17": "Hard", "gw18": "MUN", "d18": "Easy", "swap": "Kroupi"}
   ]
 };

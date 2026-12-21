@@ -174,9 +174,9 @@
       <div class="boxes"><div class="box"><small>Base / 90</small><b>${p.b90}</b></div><div class="box"><small>Avg · last 3</small><b>${p.avg}</b></div><div class="box"><small>Mins / game</small><b>${p.mpg}</b></div></div>
       ${p.xg ? `<div class="why" style="font-size:12px">Season xG ${p.xg} · xA ${p.xa} (FPL)</div>` : ''}
       <div class="gws">${gw(D.gw, p.gw17, p.d17)}${gw(D.gw + 1, p.gw18, p.d18)}</div>
-      <div class="swap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#98989F" stroke-width="2" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>${p.pos === 'GK' ? 'Back-up for' : 'Would replace'} <b>${esc(p.swap)}</b></div>
+      <div class="swap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#98989F" stroke-width="2" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Would replace <b>${esc(p.swap)}</b></div>
     </div></div>`).join('') || `<p class="why" style="padding:0 4px">No free agents on the shortlist for this position.</p>`;
-    const btns = ['All', 'DEF', 'MID', 'FWD', 'GK'].map(f => `<button type="button" data-f="${f}" class="${f === filter ? 'on' : ''}" aria-pressed="${f === filter}">${f}</button>`).join('');
+    const btns = ['All', 'DEF', 'MID', 'FWD'].map(f => `<button type="button" data-f="${f}" class="${f === filter ? 'on' : ''}" aria-pressed="${f === filter}">${f}</button>`).join('');
     return header('Players to watch', `${list.length} free agents · GW${D.gw} shortlist`) +
       `<div class="filters">${btns}</div><div class="cards">${cards}</div>`;
   }
