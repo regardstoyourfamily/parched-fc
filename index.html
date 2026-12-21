@@ -515,7 +515,7 @@
       const form = badges.filter(b => !b.startsWith('Fixture')).length;
       const score = 0.4 * p.avg5 + 0.35 * p.avg + 0.25 * (p.baseR != null ? p.baseR : p.base) + 0.5 * form + (rank ? (rank <= 5 ? 1 : rank <= 10 ? 0.4 : 0) : 0);
       const w = weakest[p.pos], gap = val(p) - val(w);
-      const cls = badges.length >= 2 && gap >= 0 && p.mpg >= 60 ? 'STRONG ADD' : gap >= -1.5 ? 'SPECULATIVE ADD' : 'WATCHLIST';
+      const cls = badges.length >= 2 && gap >= 0.5 && p.mpg >= 60 ? 'STRONG ADD' : gap >= -1.5 ? 'SPECULATIVE ADD' : 'WATCHLIST';
       return { p, badges, score, rank, rc, w, gap, cls };
     }).filter(r => r.badges.length).sort((a, b) => b.score - a.score).slice(0, 8);
   }
