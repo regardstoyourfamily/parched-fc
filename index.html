@@ -348,8 +348,8 @@
       return `<div class="card"><div class="edge" style="background:${color(p.club)}"></div><div class="body">
       <div class="top" style="flex-wrap:wrap"><span class="name" style="font-size:17px;font-weight:700">${esc(p.name)}</span><span class="club">${p.club} · ${p.pos}</span>
         ${inj ? `<span class="tag inj">${esc(inj.text)}</span>` : ''}<span class="grow"></span>${tags.map(t => `<span class="tag solio">${esc(t)}</span>`).join('')}</div>
-      <div class="boxes"><div class="box"><small>Base / 90</small><b>${p.b90}</b></div><div class="box"><small>Avg · last 3</small><b>${p.avg}</b></div><div class="box"><small>Mins / game</small><b>${p.mpg}</b></div></div>
-      ${xg ? `<div class="why" style="font-size:12px">Season xG ${esc(xg)} · xA ${esc(xa)} (FPL)</div>` : ''}
+      <div class="boxes"><div class="box"><small>Base avg</small><b>${p.base}</b></div><div class="box"><small>Avg · last 3</small><b>${p.avg}</b></div><div class="box"><small>Mins / game</small><b>${p.mpg}</b></div></div>
+      <div class="why" style="font-size:12px">60+ min games ${esc(p.full)}${xg ? ` · season xG ${esc(xg)} · xA ${esc(xa)} (FPL)` : ''}</div>
       <div class="gws">${gw(L.gw, f1, d1)}${L.gw === D.gw ? gw(D.gw + 1, p.gw18, p.d18) : ''}</div>
       <div class="swap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#98989F" stroke-width="2" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Would replace <b>${esc(p.swap)}</b></div>
     </div></div>`;
