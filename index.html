@@ -260,31 +260,72 @@
     return header('Squad', `Season to date · SuperCoach data to GW${D.statsThrough}`) + sections;
   }
 
-  // ---------- Lineup: suggested XI with this week's fixture numbers ----------
+  // ---------- Lineup: recommended XI (my pick when I've made one), with the statistical XI compared ----------
+  const CS_PTS = { GK: 8, DEF: 6, MID: 2, FWD: 0 };
+  const ORDER = { GK: 0, DEF: 1, MID: 2, FWD: 3 };
+  function shape(xi) {
+    const n = pos => xi.filter(p => p.pos === pos).length;
+    return `${n('DEF')}-${n('MID')}-${n('FWD')}`;
+  }
+  function compareCard(numP, myP) {
+    const cN = L.clubs[numP.club] || {}, cM = L.clubs[myP.club] || {};
+    const rows = [];
+    if (CS_PTS[numP.pos] && cN.cs != null && cM.cs != null) {
+      const diff = (cN.cs - cM.cs) / 100 * CS_PTS[numP.pos];
+      const who = diff >= 0 ? numP.name : myP.name;
+      rows.push(['Clean sheet', `${cN.cs}%`, `${cM.cs}%`, `≈${Math.abs(diff).toFixed(2)} pts to ${who}`]);
+    }
+    if (numP.pos !== 'GK' && numP.pos !== 'DEF' && cN.gf != null) rows.push(['Goals for', cN.gf.toFixed(2), cM.gf.toFixed(2), '']);
+    rows.push(['Base avg', (+numP.base).toFixed(1), (+myP.base).toFixed(1), `${Math.abs(numP.base - myP.base).toFixed(1)} to ${numP.base >= myP.base ? numP.name : myP.name}`]);
+    rows.push(['Season avg', (+numP.avg).toFixed(1), (+myP.avg).toFixed(1), '']);
+    rows.push(['Mins / game', numP.mpg, myP.mpg, '']);
+    const cell = (t, extra) => `<div style="padding:5px 0;border-top:.5px solid #5C2E0E;${extra || ''}">${t}</div>`;
+    return `<div style="display:grid;grid-template-columns:1.1fr .8fr .8fr 1.6fr;column-gap:8px;font-size:13px;margin-top:8px">
+      ${cell('', 'border-top:0')}${cell(`<b style="color:var(--text)">${esc(numP.name)}</b>`, 'border-top:0')}${cell(`<b style="color:var(--text)">${esc(myP.name)}</b>`, 'border-top:0')}${cell('', 'border-top:0')}
+      ${rows.map(r => cell(`<span style="color:var(--muted)">${r[0]}</span>`) + cell(esc(r[1])) + cell(esc(r[2])) + cell(`<span style="color:var(--muted)">${esc(r[3])}</span>`)).join('')}
+    </div>`;
+  }
   function lineup() {
     const A = autoLineup();
     const N = D.notes;
-    let callout = '';
+    const byName = Object.fromEntries(D.squad.map(p => [p.name, Object.assign({}, p, { proj: project(p) })]));
+    let rec = A.xi, source = 'numbers', card = '';
     if (N && N.gw === L.gw) {
-      const mine = new Set(N.xi), auto = new Set(A.xi.map(p => p.name));
-      const ins = A.xi.filter(p => !mine.has(p.name)).map(p => p.name);
-      const outs = N.xi.filter(n => !auto.has(n));
-      callout = ins.length
-        ? `<div class="callout"><b>The numbers v my pick</b><p>The numbers favour ${esc(ins.join(', '))}. I'd start ${esc(outs.join(', '))}. ${esc(N.closeCall)}</p></div>`
-        : `<div class="callout"><b>Close call</b><p>${esc(N.closeCall)}</p></div>`;
+      const mine = N.xi.map(n => byName[n]).filter(Boolean);
+      const out = mine.filter(p => { const i = injury(p); return i && i.chance === 0; });
+      if (mine.length === 11 && !out.length) { rec = mine; source = 'mine'; }
+      const recSet = new Set(rec.map(p => p.name)), autoSet = new Set(A.xi.map(p => p.name));
+      const numOnly = A.xi.filter(p => !recSet.has(p.name)), myOnly = rec.filter(p => !autoSet.has(p.name));
+      if (out.length) {
+        card = `<div class="callout"><b>My pick needs updating</b><p>${esc(out.map(p => p.name).join(', '))} now flagged out, so the XI below is the statistical one until I revise it.</p></div>`;
+      } else if (numOnly.length) {
+        const pairs = numOnly.map(np => [np, myOnly.find(m => m.pos === np.pos) || myOnly[0]]).filter(x => x[1]);
+        card = `<div class="callout"><b>The numbers v my pick</b>
+          <p>The statistical XI starts ${esc(numOnly.map(p => p.name).join(', '))}. I'm starting ${esc(myOnly.map(p => p.name).join(', '))}.</p>
+          ${pairs.map(([np, mp]) => compareCard(np, mp)).join('')}
+          <p style="margin-top:10px">${esc(N.closeCall)}</p>
+          <p style="margin-top:6px;font-size:12px;color:var(--muted)">Clean-sheet points assume both play 60+ minutes.</p></div>`;
+      } else {
+        card = `<div class="callout"><b>Close call</b><p>${esc(N.closeCall)}</p><p style="margin-top:6px;font-size:12px;color:var(--muted)">The numbers agree with my pick.</p></div>`;
+      }
     } else if (A.tight) {
-      callout = `<div class="callout"><b>Tightest call</b><p>${esc(A.tight.s.name)} just edges ${esc(A.tight.b.name)} for the last ${A.tight.s.pos} spot.</p></div>`;
+      card = `<div class="callout"><b>Tightest call</b><p>${esc(A.tight.s.name)} just edges ${esc(A.tight.b.name)} for the last ${A.tight.s.pos} spot.</p></div>`;
     }
+    const recSet = new Set(rec.map(p => p.name));
+    const bench = D.squad.filter(p => !recSet.has(p.name)).sort((a, b) => ORDER[a.pos] - ORDER[b.pos]);
     const counts = { easy: 0, tags: 0, flags: 0 };
     const xiHtml = GROUPS.map(([label, pos]) => {
-      const ps = A.xi.filter(p => p.pos === pos);
+      const ps = rec.filter(p => p.pos === pos);
       return ps.length ? `<div class="section"><div class="label">${label}</div><div class="list">${ps.map(p => fixtureRow(p, counts)).join('')}</div></div>` : '';
     }).join('');
-    const benchHtml = `<div class="section" style="padding-top:24px"><div class="label">BENCH</div><div class="list">${A.bench.map(p => fixtureRow(p, counts)).join('')}</div></div>`;
+    const benchHtml = `<div class="section" style="padding-top:24px"><div class="label">BENCH</div><div class="list">${bench.map(p => fixtureRow(p, counts)).join('')}</div></div>`;
     const tiles = `<div class="tiles"><div class="tile"><small>Easy fixtures</small><b style="color:#30D158">${counts.easy}</b></div>
        <div class="tile"><small>Solio tags</small><b style="color:var(--orange)">${counts.tags}</b></div>
        <div class="tile"><small>Flagged</small><b style="color:${counts.flags ? '#FF6961' : 'var(--text)'}">${counts.flags}</b></div></div>`;
-    return header('Lineup', `GW${L.gw} · Suggested XI · ${A.f}`, updatedLine()) + staleBanner() + tiles + callout + xiHtml + benchHtml;
+    const badge = source === 'mine'
+      ? `<span class="tag solio" style="margin-left:6px">My pick</span>`
+      : `<span class="tag sp" style="margin-left:6px">Statistical</span>`;
+    return header('Lineup', `GW${L.gw} · Recommended XI · ${shape(rec)} ${badge}`, updatedLine()) + staleBanner() + tiles + card + xiHtml + benchHtml;
   }
 
   // ---------- Players to watch ----------
