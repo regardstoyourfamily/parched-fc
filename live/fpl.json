@@ -1,5 +1,5 @@
 {
- "fetched": "22 Dec 4:00am",
+ "fetched": "22 Dec 7:56am",
  "gw": 17,
  "kickoffs": {
   "ARS": "Mon 6:00am",
@@ -476,7 +476,7 @@
    "second": "Maatsen",
    "status": "a",
    "team": "AVL",
-   "xa": "0.82",
+   "xa": "0.86",
    "xg": "0.56"
   },
   {
@@ -554,7 +554,7 @@
    "second": "McGinn",
    "status": "a",
    "team": "AVL",
-   "xa": "2.36",
+   "xa": "2.37",
    "xg": "3.47"
   },
   {
@@ -633,7 +633,7 @@
    "status": "a",
    "team": "AVL",
    "xa": "0.21",
-   "xg": "1.69"
+   "xg": "2.64"
   },
   {
    "chance": 100,
@@ -645,8 +645,8 @@
    "second": "Manzambi",
    "status": "a",
    "team": "AVL",
-   "xa": "1.98",
-   "xg": "2.67"
+   "xa": "2.24",
+   "xg": "2.69"
   },
   {
    "chance": 100,
@@ -710,8 +710,8 @@
    "second": "Jackson",
    "status": "a",
    "team": "AVL",
-   "xa": "1.22",
-   "xg": "6.46"
+   "xa": "1.27",
+   "xg": "6.58"
   },
   {
    "chance": 100,
@@ -1906,8 +1906,8 @@
    "second": "Rogers",
    "status": "a",
    "team": "CHE",
-   "xa": "2.16",
-   "xg": "3.92"
+   "xa": "2.19",
+   "xg": "3.94"
   },
   {
    "chance": 100,
@@ -1997,8 +1997,8 @@
    "second": "Gusto",
    "status": "a",
    "team": "CHE",
-   "xa": "0.46",
-   "xg": "0.20"
+   "xa": "0.48",
+   "xg": "0.23"
   },
   {
    "chance": 100,
@@ -2050,7 +2050,7 @@
    "status": "a",
    "team": "CHE",
    "xa": "0.36",
-   "xg": "1.64"
+   "xg": "1.71"
   },
   {
    "chance": 0,
@@ -2114,8 +2114,8 @@
    "second": "Lomba Neto",
    "status": "a",
    "team": "CHE",
-   "xa": "2.59",
-   "xg": "2.03"
+   "xa": "2.74",
+   "xg": "2.09"
   },
   {
    "chance": null,
@@ -2127,8 +2127,21 @@
    "second": "Almeida de Oliveira Gonçalves",
    "status": "a",
    "team": "CHE",
-   "xa": "0.87",
-   "xg": "0.64"
+   "xa": "0.89",
+   "xg": "0.74"
+  },
+  {
+   "chance": 75,
+   "cor": null,
+   "dfk": null,
+   "name": "Gittens",
+   "news": "Unspecified injury - 75% chance of playing",
+   "pen": null,
+   "second": "Bynoe-Gittens",
+   "status": "d",
+   "team": "CHE",
+   "xa": "0.00",
+   "xg": "0.00"
   },
   {
    "chance": 100,
@@ -2140,7 +2153,7 @@
    "second": "Caicedo Corozo",
    "status": "a",
    "team": "CHE",
-   "xa": "0.66",
+   "xa": "0.68",
    "xg": "0.19"
   },
   {
@@ -2153,7 +2166,7 @@
    "second": "Lavia",
    "status": "a",
    "team": "CHE",
-   "xa": "0.26",
+   "xa": "0.28",
    "xg": "0.96"
   },
   {
@@ -2183,14 +2196,14 @@
    "xg": "0.13"
   },
   {
-   "chance": 75,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "name": "João Pedro",
-   "news": "Thigh injury - 75% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Junqueira de Jesus",
-   "status": "d",
+   "status": "a",
    "team": "CHE",
    "xa": "0.31",
    "xg": "3.05"
@@ -2283,8 +2296,8 @@
    "second": "Chavarría",
    "status": "a",
    "team": "CHE",
-   "xa": "0.62",
-   "xg": "0.10"
+   "xa": "0.70",
+   "xg": "0.14"
   },
   {
    "chance": null,
