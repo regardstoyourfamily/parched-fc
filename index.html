@@ -211,7 +211,7 @@
     const c = L.clubs[p.club], tb = c ? baseline(p.club, c.fix) : null, pa = SC.posAvg[p.pos];
     const inj = injury(p);
     const avail = inj ? (inj.chance == null ? 1 : inj.chance / 100) : 1;
-    const pApp = clamp(p.games / SC.rounds, 0, 1) * avail;
+    const pApp = p.games ? avail : 0;  // chance he plays = FPL availability (100% unless flagged); rotation risk sits in minutes per appearance and 60+ share
     const mpa = p.games ? p.mins / p.games : 0;
     const p60 = p.games ? p.n60 / p.games : 0;
     const xMins = pApp * mpa;
@@ -240,7 +240,7 @@
     if (p.pos !== 'GK' && p.pos !== 'DEF') delete parts['Goals conceded'];
     if (p.pos === 'FWD') delete parts['Clean sheet'];
     const x = Object.values(parts).reduce((a, b) => a + b, 0);
-    let conf = p.mins >= 900 && pApp >= 0.8 ? 'High' : p.mins >= 450 ? 'Medium' : 'Low';
+    let conf = p.mins >= 900 && p60 >= 0.7 ? 'High' : p.mins >= 450 ? 'Medium' : 'Low';
     if (!tb || !L.live || (inj && inj.chance != null && inj.chance < 100)) conf = conf === 'High' ? 'Medium' : 'Low';
     const r = { x, parts, xMins, pApp, p60, conf, m, hasBaseline: !!tb };
     xcache.set(key, r);
@@ -388,7 +388,7 @@
       return ps.length ? `<div class="section"><div class="label">${label}</div><div class="list">${ps.map(p => fixtureRow(p, counts)).join('')}</div></div>` : '';
     }).join('');
     const benchHtml = `<div class="section" style="padding-top:24px"><div class="label">BENCH</div><div class="list">${bench.map(p => fixtureRow(p, counts)).join('')}</div></div>
-      <p class="why" style="padding:16px 20px 0;font-size:12px">xSC = expected SuperCoach points, built from each player's season scoring components per 90 (steadied towards his position's average), his chance of playing and of reaching 60 minutes, Solio's clean-sheet chance and goals for and against, and a small form nudge. Interim model: season totals only until round-by-round data is available. Tap a player for the breakdown.</p>`;
+      <p class="why" style="padding:16px 20px 0;font-size:12px">xSC = expected SuperCoach points, built from each player's season scoring components per 90 (steadied towards his position's average), his availability (FPL injury news), minutes per appearance and share of games reaching 60 minutes, Solio's clean-sheet chance and goals for and against, and a small form nudge. Interim model: season totals only until round-by-round data is available. Tap a player for the breakdown.</p>`;
     const tiles = `<div class="tiles"><div class="tile"><small>Easy fixtures</small><b style="color:#30D158">${counts.easy}</b></div>
        <div class="tile"><small>Solio tags</small><b style="color:var(--orange)">${counts.tags}</b></div>
        <div class="tile"><small>Flagged</small><b style="color:${counts.flags ? '#FF6961' : 'var(--text)'}">${counts.flags}</b></div></div>`;
