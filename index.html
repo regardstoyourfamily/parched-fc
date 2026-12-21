@@ -305,7 +305,7 @@
       <div class="top"><span class="name">${esc(p.name)}</span><span class="club">${p.club}</span>
       ${inj ? `<span class="tag inj" title="${esc(inj.news || '')}">${esc(inj.text)}</span>` : ''}<span class="grow"></span>${pill(d, pillArrow)}</div>
       <div class="stats"><span class="fix">${esc(c.fix)}</span><span>${m.join(' · ')}</span></div>
-      <div class="stats" style="font-size:12px">${c.ko ? `<span>${esc(c.ko)}</span>` : ''}<span>${Math.round(X.xMins)} xMins</span><span style="color:${confColor}">${X.conf} confidence</span></div>
+      <div class="stats" style="font-size:12px">${c.ko ? `<span>${esc(c.ko)}</span>` : ''}<span style="color:${confColor}">${X.conf} confidence</span></div>
       ${tagHtml ? `<div class="tags">${tagHtml}</div>` : ''}
     </div><div class="xsc"><b>${X.x.toFixed(1)}</b><small>xSC</small></div></summary>
     <div class="bd">${bd}<span style="color:var(--text);font-weight:600">xSC</span><b>${X.x.toFixed(1)}</b>
@@ -352,7 +352,6 @@
       ${rows.map((r, i) => cell(`<span style="color:var(--muted)">${r[0]}</span>`, i === 0 ? 'font-weight:700' : '') + cell(r[1].toFixed(1), i === 0 ? 'font-weight:700' : '') + cell(r[2].toFixed(1), i === 0 ? 'font-weight:700' : '') + cell(`<span style="color:var(--muted)">${esc(diff(r[1], r[2]))}</span>`)).join('')}
       ${cell('<span style="color:var(--muted)">Clean sheet %</span>') + cell((ca.cs ?? '–') + '%') + cell((cb.cs ?? '–') + '%') + cell('')}
       ${cell('<span style="color:var(--muted)">Base avg</span>') + cell((+numP.base).toFixed(1)) + cell((+myP.base).toFixed(1)) + cell('')}
-      ${cell('<span style="color:var(--muted)">xMins</span>') + cell(Math.round(xa.xMins)) + cell(Math.round(xb.xMins)) + cell('')}
     </div>`;
   }
   function lineup() {
