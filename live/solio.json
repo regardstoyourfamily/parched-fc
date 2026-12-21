@@ -1,0 +1,403 @@
+{
+ "assists": [
+  {
+   "player": "B.Fernandes",
+   "pos": "MID",
+   "rank": 1,
+   "team": "MUN"
+  },
+  {
+   "player": "Ødegaard",
+   "pos": "MID",
+   "rank": 2,
+   "team": "ARS"
+  },
+  {
+   "player": "Neto",
+   "pos": "MID",
+   "rank": 3,
+   "team": "CHE"
+  },
+  {
+   "player": "Rogers",
+   "pos": "MID",
+   "rank": 4,
+   "team": "CHE"
+  },
+  {
+   "player": "O.Dango",
+   "pos": "MID",
+   "rank": 5,
+   "team": "BRE"
+  },
+  {
+   "player": "Doku",
+   "pos": "MID",
+   "rank": 6,
+   "team": "MCI"
+  },
+  {
+   "player": "Groß",
+   "pos": "MID",
+   "rank": 7,
+   "team": "BHA"
+  },
+  {
+   "player": "Wirtz",
+   "pos": "MID",
+   "rank": 8,
+   "team": "LIV"
+  },
+  {
+   "player": "Grealish",
+   "pos": "MID",
+   "rank": 9,
+   "team": "EVE"
+  },
+  {
+   "player": "Palmer",
+   "pos": "MID",
+   "rank": 10,
+   "team": "CHE"
+  },
+  {
+   "player": "Gibbs-White",
+   "pos": "MID",
+   "rank": 11,
+   "team": "NFO"
+  },
+  {
+   "player": "Rice",
+   "pos": "MID",
+   "rank": 12,
+   "team": "ARS"
+  },
+  {
+   "player": "Dewsbury-Hall",
+   "pos": "MID",
+   "rank": 13,
+   "team": "EVE"
+  },
+  {
+   "player": "De Cuyper",
+   "pos": "DEF",
+   "rank": 14,
+   "team": "BHA"
+  },
+  {
+   "player": "Szoboszlai",
+   "pos": "MID",
+   "rank": 15,
+   "team": "LIV"
+  }
+ ],
+ "clubs": {
+  "ARS": {
+   "cs": 39.0,
+   "fix": "@ CRY",
+   "ga": 0.94,
+   "gf": 2.16
+  },
+  "AVL": {
+   "cs": 29.0,
+   "fix": "v LEE",
+   "ga": 1.24,
+   "gf": 1.46
+  },
+  "BHA": {
+   "cs": 33.0,
+   "fix": "@ FUL",
+   "ga": 1.11,
+   "gf": 1.75
+  },
+  "BOU": {
+   "cs": 21,
+   "fix": "@ TOT",
+   "ga": 1.56,
+   "gf": 1.28
+  },
+  "BRE": {
+   "cs": 33.0,
+   "fix": "@ IPS",
+   "ga": 1.12,
+   "gf": 1.94
+  },
+  "CHE": {
+   "cs": 30.0,
+   "fix": "@ COV",
+   "ga": 1.2,
+   "gf": 1.99
+  },
+  "COV": {
+   "cs": 14,
+   "fix": "v CHE",
+   "ga": 1.99,
+   "gf": 1.2
+  },
+  "CRY": {
+   "cs": 12,
+   "fix": "v ARS",
+   "ga": 2.16,
+   "gf": 0.94
+  },
+  "EVE": {
+   "cs": 40.0,
+   "fix": "v SUN",
+   "ga": 0.91,
+   "gf": 1.54
+  },
+  "FUL": {
+   "cs": 17,
+   "fix": "v BHA",
+   "ga": 1.75,
+   "gf": 1.11
+  },
+  "HUL": {
+   "cs": 13,
+   "fix": "v LIV",
+   "ga": 2.07,
+   "gf": 1.0
+  },
+  "IPS": {
+   "cs": 14,
+   "fix": "v BRE",
+   "ga": 1.94,
+   "gf": 1.12
+  },
+  "LEE": {
+   "cs": 23,
+   "fix": "@ AVL",
+   "ga": 1.46,
+   "gf": 1.24
+  },
+  "LIV": {
+   "cs": 37.0,
+   "fix": "@ HUL",
+   "ga": 1.0,
+   "gf": 2.07
+  },
+  "MCI": {
+   "cs": 28.0,
+   "fix": "@ NEW",
+   "ga": 1.28,
+   "gf": 1.94
+  },
+  "MUN": {
+   "cs": 28.0,
+   "fix": "v NFO",
+   "ga": 1.27,
+   "gf": 1.58
+  },
+  "NEW": {
+   "cs": 14,
+   "fix": "v MCI",
+   "ga": 1.94,
+   "gf": 1.28
+  },
+  "NFO": {
+   "cs": 21,
+   "fix": "@ MUN",
+   "ga": 1.58,
+   "gf": 1.27
+  },
+  "SUN": {
+   "cs": 21,
+   "fix": "@ EVE",
+   "ga": 1.54,
+   "gf": 0.91
+  },
+  "TOT": {
+   "cs": 28.0,
+   "fix": "v BOU",
+   "ga": 1.28,
+   "gf": 1.56
+  }
+ },
+ "deadline": "2026-12-26T11:00:00.000Z",
+ "defcon": [
+  {
+   "player": "Hill",
+   "pos": "DEF",
+   "rank": 1,
+   "team": "BOU"
+  },
+  {
+   "player": "Silva",
+   "pos": "DEF",
+   "rank": 2,
+   "team": "BOU"
+  },
+  {
+   "player": "Mukiele",
+   "pos": "DEF",
+   "rank": 3,
+   "team": "SUN"
+  },
+  {
+   "player": "Mendy",
+   "pos": "DEF",
+   "rank": 4,
+   "team": "HUL"
+  },
+  {
+   "player": "Richards",
+   "pos": "DEF",
+   "rank": 5,
+   "team": "CRY"
+  },
+  {
+   "player": "Muharemović",
+   "pos": "DEF",
+   "rank": 6,
+   "team": "LEE"
+  },
+  {
+   "player": "Thomas",
+   "pos": "DEF",
+   "rank": 7,
+   "team": "COV"
+  },
+  {
+   "player": "O'Shea",
+   "pos": "DEF",
+   "rank": 8,
+   "team": "IPS"
+  },
+  {
+   "player": "Murillo",
+   "pos": "DEF",
+   "rank": 9,
+   "team": "NFO"
+  },
+  {
+   "player": "Pinnock",
+   "pos": "DEF",
+   "rank": 10,
+   "team": "COV"
+  },
+  {
+   "player": "Affengruber",
+   "pos": "DEF",
+   "rank": 11,
+   "team": "FUL"
+  },
+  {
+   "player": "Canvot",
+   "pos": "DEF",
+   "rank": 12,
+   "team": "CRY"
+  },
+  {
+   "player": "O'Nien",
+   "pos": "DEF",
+   "rank": 13,
+   "team": "SUN"
+  },
+  {
+   "player": "Scott",
+   "pos": "MID",
+   "rank": 14,
+   "team": "BOU"
+  },
+  {
+   "player": "Ajer",
+   "pos": "DEF",
+   "rank": 15,
+   "team": "BRE"
+  }
+ ],
+ "generated": "2026-12-21T07:00:18.468Z",
+ "goals": [
+  {
+   "player": "Haaland",
+   "pos": "FWD",
+   "rank": 1,
+   "team": "MCI"
+  },
+  {
+   "player": "Thiago",
+   "pos": "FWD",
+   "rank": 2,
+   "team": "BRE"
+  },
+  {
+   "player": "Barry",
+   "pos": "FWD",
+   "rank": 3,
+   "team": "EVE"
+  },
+  {
+   "player": "Isak",
+   "pos": "FWD",
+   "rank": 4,
+   "team": "LIV"
+  },
+  {
+   "player": "João Pedro",
+   "pos": "FWD",
+   "rank": 5,
+   "team": "CHE"
+  },
+  {
+   "player": "Havertz",
+   "pos": "FWD",
+   "rank": 6,
+   "team": "ARS"
+  },
+  {
+   "player": "Calvert-Lewin",
+   "pos": "FWD",
+   "rank": 7,
+   "team": "LEE"
+  },
+  {
+   "player": "Palmer",
+   "pos": "MID",
+   "rank": 8,
+   "team": "CHE"
+  },
+  {
+   "player": "N.Jackson",
+   "pos": "FWD",
+   "rank": 9,
+   "team": "AVL"
+  },
+  {
+   "player": "Solanke",
+   "pos": "FWD",
+   "rank": 10,
+   "team": "TOT"
+  },
+  {
+   "player": "Mateta",
+   "pos": "FWD",
+   "rank": 11,
+   "team": "CRY"
+  },
+  {
+   "player": "Rogers",
+   "pos": "MID",
+   "rank": 12,
+   "team": "CHE"
+  },
+  {
+   "player": "Delap",
+   "pos": "FWD",
+   "rank": 13,
+   "team": "NFO"
+  },
+  {
+   "player": "Fernandez-Pardo",
+   "pos": "FWD",
+   "rank": 14,
+   "team": "NEW"
+  },
+  {
+   "player": "Thomas-Asante",
+   "pos": "FWD",
+   "rank": 15,
+   "team": "COV"
+  }
+ ],
+ "gw": 17
+}
