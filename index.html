@@ -276,6 +276,11 @@
       rows.push(['Clean sheet', `${cN.cs}%`, `${cM.cs}%`, `≈${Math.abs(diff).toFixed(2)} pts to ${who}`]);
     }
     if (numP.pos !== 'GK' && numP.pos !== 'DEF' && cN.gf != null) rows.push(['Goals for', cN.gf.toFixed(2), cM.gf.toFixed(2), '']);
+    if ((numP.pos === 'GK' || numP.pos === 'DEF') && cN.ga != null && cM.ga != null) {
+      const ded = ga => -2 * (ga - 1 + Math.exp(-ga)); // -2 per goal conceded from the second
+      const dn = ded(cN.ga), dm = ded(cM.ga);
+      rows.push(['Conceded', dn.toFixed(2), dm.toFixed(2), `≈${Math.abs(dn - dm).toFixed(2)} pts to ${dn >= dm ? numP.name : myP.name}`]);
+    }
     rows.push(['Base avg', (+numP.base).toFixed(1), (+myP.base).toFixed(1), `${Math.abs(numP.base - myP.base).toFixed(1)} to ${numP.base >= myP.base ? numP.name : myP.name}`]);
     rows.push(['Season avg', (+numP.avg).toFixed(1), (+myP.avg).toFixed(1), '']);
     rows.push(['Mins / game', numP.mpg, myP.mpg, '']);
@@ -304,9 +309,9 @@
           <p>The statistical XI starts ${esc(numOnly.map(p => p.name).join(', '))}. I'm starting ${esc(myOnly.map(p => p.name).join(', '))}.</p>
           ${pairs.map(([np, mp]) => compareCard(np, mp)).join('')}
           <p style="margin-top:10px">${esc(N.closeCall)}</p>
-          <p style="margin-top:6px;font-size:12px;color:var(--muted)">Clean-sheet points assume both play 60+ minutes.</p></div>`;
+          <p style="margin-top:6px;font-size:12px;color:var(--muted)">Clean-sheet and conceded points assume both play the full match.</p></div>`;
       } else {
-        card = `<div class="callout"><b>Close call</b><p>${esc(N.closeCall)}</p><p style="margin-top:6px;font-size:12px;color:var(--muted)">The numbers agree with my pick.</p></div>`;
+        card = `<div class="callout"><b>Close call · the numbers agree</b>${A.tight ? compareCard(A.tight.s, A.tight.b) : ''}<p style="margin-top:10px">${esc(N.closeCall)}</p><p style="margin-top:6px;font-size:12px;color:var(--muted)">Clean-sheet and conceded points assume both play the full match.</p></div>`;
       }
     } else if (A.tight) {
       card = `<div class="callout"><b>Tightest call</b><p>${esc(A.tight.s.name)} just edges ${esc(A.tight.b.name)} for the last ${A.tight.s.pos} spot.</p></div>`;

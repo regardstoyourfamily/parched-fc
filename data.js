@@ -61,8 +61,8 @@ window.PFC_DATA = {
   // Claude's notes from the weekly update. Shown only while the live data is for this gameweek.
   notes: {
     gw: 17,
-    xi: ['Verbruggen', 'Van Hecke', 'Vuskovic', 'Gudmundsson', 'Truffert', 'Palmer', 'Caicedo', 'Anderson', 'Ahoka', 'Anthony', 'Mbeumo'],
-    closeCall: 'Kerkez has the better fixture (37% clean sheet chance at Hull against 21% at Spurs), but Truffert has played every minute and his base points don\u2019t rely on clean sheets.'
+    xi: ['Verbruggen', 'Van Hecke', 'Vuskovic', 'Gudmundsson', 'Kerkez', 'Palmer', 'Caicedo', 'Anderson', 'Ahoka', 'Anthony', 'Mbeumo'],
+    closeCall: 'Kerkez over Truffert. Kerkez\u2019s fixture is worth about 1.8 points more: roughly 0.96 from the higher clean-sheet chance and 0.8 from fewer goals conceded. That outweighs Truffert\u2019s 0.6 higher base average and his extra 9 minutes a game.'
   },
 
   // Free agents: top 6 per outfield position by form (season and last-3 average), min 45 mins a game.
