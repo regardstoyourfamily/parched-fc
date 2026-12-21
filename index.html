@@ -88,13 +88,13 @@
 </head>
 <body>
 <div class="wrap">
-  <main id="squad"></main>
-  <main id="lineup" hidden></main>
+  <main id="lineup"></main>
+  <main id="opponent" hidden></main>
   <main id="watch" hidden></main>
 </div>
 <nav aria-label="Tabs"><div class="wrap">
-  <a href="#squad" data-tab="squad"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.5 3.5 5.2"/></svg>Squad</a>
   <a href="#lineup" data-tab="lineup"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12h18"/><circle cx="12" cy="12" r="3"/></svg>Lineup</a>
+  <a href="#opponent" data-tab="opponent"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="m5 14 4 4M7 17l-3 3M3 19l2 2"/></svg>Opponent</a>
   <a href="#watch" data-tab="watch"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Watch</a>
 </div></nav>
 
@@ -206,7 +206,7 @@
   }
   const xcache = new Map();
   function xsc(p) {
-    const key = p.name + '|' + L.gw + '|' + (L.updated || '');
+    const key = (p.id || p.name) + '|' + L.gw + '|' + (L.updated || '');
     if (xcache.has(key)) return xcache.get(key);
     const c = L.clubs[p.club], tb = c ? baseline(p.club, c.fix) : null, pa = SC.posAvg[p.pos];
     const inj = injury(p);
@@ -246,8 +246,8 @@
     xcache.set(key, r);
     return r;
   }
-  function autoLineup() {
-    const sq = D.squad.map(p => Object.assign({}, p, { X: xsc(p) }));
+  function autoLineup(squadList) {
+    const sq = (squadList || D.squad).map(p => Object.assign({}, p, { X: xsc(p) }));
     const by = pos => sq.filter(p => p.pos === pos).sort((a, b) => b.X.x - a.X.x);
     let best = null;
     for (const f of D.formations) {
@@ -295,7 +295,7 @@
     if (p.pos !== 'FWD') m.push(metric('CS ' + c.cs + '%', c.cs, pr.cs, 2, true));
     m.push(metric('GF ' + c.gf.toFixed(2), c.gf, pr.gf, 0.05, true));
     m.push(metric('GA ' + c.ga.toFixed(2), c.ga, pr.ga, 0.05, false));
-    const tagHtml = st.map(t => `<span class="tag solio">${esc(t)}</span>`).join('');
+    const tagHtml = st.map(t => `<span class="tag solio">${esc(t)}</span>`).concat(setPieces(p).map(t => `<span class="tag sp">${esc(t)}</span>`)).join('');
     const confColor = { High: '#30D158', Medium: '#FFD60A', Low: '#FF6961' }[X.conf];
     const bd = Object.entries(X.parts).map(([k, v]) => `<span>${k}</span><b>${v >= 0 ? '' : '−'}${Math.abs(v).toFixed(1)}</b>`).join('');
     const mult = X.hasBaseline
@@ -313,24 +313,6 @@
   }
   const updatedLine = () => `<div class="updated"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2.2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>${esc(L.updated)}</div>`;
   const GROUPS = [['GOALKEEPER', 'GK'], ['DEFENDERS', 'DEF'], ['MIDFIELDERS', 'MID'], ['FORWARDS', 'FWD']];
-
-  // ---------- Squad: season numbers and roles ----------
-  function squad() {
-    const sections = GROUPS.map(([label, pos]) => {
-      const rows = D.squad.filter(p => p.pos === pos).map(p => {
-        const sp = setPieces(p), inj = injury(p);
-        const line = [`Total ${p.total}`, `Avg ${(+p.avg).toFixed(1)}`, `Base ${(+p.base).toFixed(1)}`, `${p.mpg} mins`].join(' · ');
-        return `<div class="row"><div class="edge" style="background:${color(p.club)}"></div><div class="body">
-          <div class="top"><span class="name">${esc(p.name)}</span><span class="club">${p.club}</span>
-          ${inj ? `<span class="tag inj" title="${esc(inj.news || '')}">${esc(inj.text)}</span>` : ''}</div>
-          <div class="stats"><span>${line}</span></div>
-          ${sp.length ? `<div class="tags">${sp.map(t => `<span class="tag sp">${esc(t)}</span>`).join('')}</div>` : ''}
-        </div></div>`;
-      }).join('');
-      return `<div class="section"><div class="label">${label}</div><div class="list">${rows}</div></div>`;
-    }).join('');
-    return header('Squad', `Season to date · SuperCoach data to GW${D.statsThrough}`) + sections;
-  }
 
   // ---------- Lineup: recommended XI (my pick when I've made one), with the statistical XI compared ----------
   const CS_PTS = { GK: 8, DEF: 6, MID: 2, FWD: 0 };
@@ -399,6 +381,39 @@
     return header('Lineup', `GW${L.gw} · ${shape(rec)} · ${total.toFixed(1)} xSC ${badge}`, updatedLine()) + staleBanner() + tiles + card + xiHtml + benchHtml;
   }
 
+  // ---------- Opponent: their best XI on the same xSC numbers ----------
+  const rivals = () => Object.keys(SC.teams).filter(id => id !== SC.myTeam);
+  const teamName = id => (D.teamNames && D.teamNames[id]) || (() => {
+    const top = (SC.teams[id] || []).slice().sort((a, b) => b.avg - a.avg)[0];
+    return top ? `${top.name}'s team` : `Team ${id}`;
+  })();
+  let oppSel = null;
+  try { oppSel = localStorage.getItem('pfc-opp'); } catch (e) { /* storage unavailable */ }
+  function myRecTotal() {
+    const N = D.notes, byName = Object.fromEntries(D.squad.map(p => [p.name, p]));
+    if (N && N.gw === L.gw && N.xi.every(n => byName[n])) return N.xi.reduce((t, n) => t + xsc(byName[n]).x, 0);
+    return autoLineup().total;
+  }
+  function opponent() {
+    const ids = rivals();
+    const id = D.opponent && SC.teams[D.opponent] ? String(D.opponent) : (oppSel && SC.teams[oppSel] ? oppSel : ids[0]);
+    const A = autoLineup(SC.teams[id]);
+    const mine = myRecTotal(), margin = mine - A.total;
+    const counts = { easy: 0, tags: 0, flags: 0 };
+    const xiHtml = GROUPS.map(([label, pos]) => {
+      const ps = A.xi.filter(p => p.pos === pos);
+      return ps.length ? `<div class="section"><div class="label">${label}</div><div class="list">${ps.map(p => fixtureRow(p, counts)).join('')}</div></div>` : '';
+    }).join('');
+    const benchHtml = `<div class="section" style="padding-top:24px"><div class="label">BENCH</div><div class="list">${A.bench.map(p => fixtureRow(p, counts)).join('')}</div></div>`;
+    const danger = A.xi.slice().sort((a, b) => b.X.x - a.X.x).slice(0, 3).map(p => `${p.name} ${p.X.x.toFixed(1)}`).join(' · ');
+    const picker = D.opponent ? '' : `<div class="filters">${ids.map(t => `<button type="button" data-opp="${t}" class="${t === id ? 'on' : ''}" aria-pressed="${t === id}">${esc(teamName(t))}</button>`).join('')}</div>`;
+    const tiles = `<div class="tiles"><div class="tile"><small>Parched FC</small><b>${mine.toFixed(1)}</b></div>
+       <div class="tile"><small>${esc(teamName(id))}</small><b>${A.total.toFixed(1)}</b></div>
+       <div class="tile"><small>Margin</small><b style="color:${margin >= 0 ? '#30D158' : '#FF6961'}">${margin >= 0 ? '+' : '−'}${Math.abs(margin).toFixed(1)}</b></div></div>`;
+    return header('Opponent', `GW${L.gw} · ${esc(teamName(id))} · ${A.f} · ${A.total.toFixed(1)} xSC`, updatedLine()) + staleBanner() + picker + tiles +
+      `<div class="callout"><b>Their danger men</b><p>${esc(danger)}</p><p style="margin-top:6px;font-size:12px;color:var(--muted)">Their best XI on our xSC model. Their real picks may differ.</p></div>` + xiHtml + benchHtml;
+  }
+
   // ---------- Players to watch ----------
   let filter = 'All';
   function watch() {
@@ -425,10 +440,10 @@
       `<div class="filters">${btns}</div><div class="cards">${cards}</div>`;
   }
 
-  const views = { squad, lineup, watch };
+  const views = { lineup, opponent, watch };
   function show(keepScroll) {
-    const tab = (location.hash || '#squad').slice(1);
-    const t = views[tab] ? tab : 'squad';
+    const tab = (location.hash || '#lineup').slice(1);
+    const t = views[tab] ? tab : 'lineup';
     for (const k in views) {
       const el = document.getElementById(k);
       el.hidden = k !== t;
@@ -446,6 +461,13 @@
     if (!b) return;
     filter = b.dataset.f;
     document.getElementById('watch').innerHTML = watch();
+  });
+  document.getElementById('opponent').addEventListener('click', e => {
+    const b = e.target.closest('button[data-opp]');
+    if (!b) return;
+    oppSel = b.dataset.opp;
+    try { localStorage.setItem('pfc-opp', oppSel); } catch (err) { /* storage unavailable */ }
+    document.getElementById('opponent').innerHTML = opponent();
   });
   window.addEventListener('hashchange', () => show(false));
   // Draw straight away from the weekly file, then redraw when the live data arrives.
