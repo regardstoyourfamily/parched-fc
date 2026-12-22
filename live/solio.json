@@ -102,7 +102,7 @@
    "cs": 30.0,
    "fix": "v LEE",
    "ga": 1.22,
-   "gf": 1.48
+   "gf": 1.46
   },
   "BHA": {
    "cs": 33.0,
@@ -123,16 +123,16 @@
    "gf": 1.97
   },
   "CHE": {
-   "cs": 32.0,
+   "cs": 31.0,
    "fix": "@ COV",
-   "ga": 1.15,
+   "ga": 1.16,
    "gf": 2.07
   },
   "COV": {
    "cs": 13,
    "fix": "v CHE",
    "ga": 2.07,
-   "gf": 1.15
+   "gf": 1.16
   },
   "CRY": {
    "cs": 11,
@@ -167,7 +167,7 @@
   "LEE": {
    "cs": 23,
    "fix": "@ AVL",
-   "ga": 1.48,
+   "ga": 1.46,
    "gf": 1.22
   },
   "LIV": {
@@ -300,13 +300,13 @@
    "team": "SUN"
   },
   {
-   "player": "Ajer",
+   "player": "Branthwaite",
    "pos": "DEF",
    "rank": 15,
-   "team": "BRE"
+   "team": "EVE"
   }
  ],
- "generated": "2026-12-22T08:19:22.742Z",
+ "generated": "2026-12-22T10:07:09.685Z",
  "goals": [
   {
    "player": "Haaland",
@@ -387,16 +387,16 @@
    "team": "NEW"
   },
   {
-   "player": "Gibbs-White",
-   "pos": "MID",
-   "rank": 14,
-   "team": "NFO"
-  },
-  {
    "player": "Thomas-Asante",
    "pos": "FWD",
-   "rank": 15,
+   "rank": 14,
    "team": "COV"
+  },
+  {
+   "player": "Gibbs-White",
+   "pos": "MID",
+   "rank": 15,
+   "team": "NFO"
   }
  ],
  "gw": 17,
@@ -410,38 +410,38 @@
   "AVL": {
    "cs": 30.0,
    "fix": "v LEE",
-   "ga": 1.21,
-   "gf": 1.51
+   "ga": 1.22,
+   "gf": 1.48
   },
   "BHA": {
    "cs": 33.0,
    "fix": "@ FUL",
-   "ga": 1.11,
-   "gf": 1.73
+   "ga": 1.1,
+   "gf": 1.7
   },
   "BOU": {
    "cs": 21,
    "fix": "@ TOT",
-   "ga": 1.55,
+   "ga": 1.56,
    "gf": 1.27
   },
   "BRE": {
-   "cs": 34.0,
+   "cs": 33.0,
    "fix": "@ IPS",
-   "ga": 1.09,
+   "ga": 1.1,
    "gf": 1.97
   },
   "CHE": {
    "cs": 32.0,
    "fix": "@ COV",
-   "ga": 1.14,
-   "gf": 2.09
+   "ga": 1.15,
+   "gf": 2.07
   },
   "COV": {
-   "cs": 12,
+   "cs": 13,
    "fix": "v CHE",
-   "ga": 2.09,
-   "gf": 1.14
+   "ga": 2.07,
+   "gf": 1.15
   },
   "CRY": {
    "cs": 11,
@@ -458,55 +458,55 @@
   "FUL": {
    "cs": 18,
    "fix": "v BHA",
-   "ga": 1.73,
-   "gf": 1.11
+   "ga": 1.7,
+   "gf": 1.1
   },
   "HUL": {
    "cs": 12,
    "fix": "v LIV",
-   "ga": 2.13,
+   "ga": 2.11,
    "gf": 0.99
   },
   "IPS": {
    "cs": 14,
    "fix": "v BRE",
    "ga": 1.97,
-   "gf": 1.09
+   "gf": 1.1
   },
   "LEE": {
-   "cs": 22,
+   "cs": 23,
    "fix": "@ AVL",
-   "ga": 1.51,
-   "gf": 1.21
+   "ga": 1.48,
+   "gf": 1.22
   },
   "LIV": {
    "cs": 37.0,
    "fix": "@ HUL",
    "ga": 0.99,
-   "gf": 2.13
+   "gf": 2.11
   },
   "MCI": {
    "cs": 28.0,
    "fix": "@ NEW",
-   "ga": 1.29,
+   "ga": 1.28,
    "gf": 1.93
   },
   "MUN": {
    "cs": 27.0,
    "fix": "v NFO",
    "ga": 1.31,
-   "gf": 1.65
+   "gf": 1.63
   },
   "NEW": {
    "cs": 15,
    "fix": "v MCI",
    "ga": 1.93,
-   "gf": 1.29
+   "gf": 1.28
   },
   "NFO": {
-   "cs": 19,
+   "cs": 20,
    "fix": "@ MUN",
-   "ga": 1.65,
+   "ga": 1.63,
    "gf": 1.31
   },
   "SUN": {
@@ -519,8 +519,8 @@
    "cs": 28.0,
    "fix": "v BOU",
    "ga": 1.27,
-   "gf": 1.55
+   "gf": 1.56
   }
  },
- "prevGenerated": "2026-12-22T02:01:18.727Z"
+ "prevGenerated": "2026-12-22T08:19:22.742Z"
 }
