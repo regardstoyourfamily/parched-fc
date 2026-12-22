@@ -280,6 +280,21 @@
     return diffs.slice(0, 2).map(([k, v]) => `${k.toLowerCase()} (${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)} to ${v >= 0 ? a.name : b.name})`).join(' and ');
   }
 
+  // Plain-English summary of a comparison, built from the same numbers as the card
+  function explain(a, b) {
+    const gap = a.X.x - b.X.x, win = gap >= 0 ? a : b, lose = gap >= 0 ? b : a, sign = gap >= 0 ? 1 : -1;
+    const diffs = Object.keys(a.X.parts).map(k => [k.toLowerCase(), sign * (a.X.parts[k] - (b.X.parts[k] || 0))]).filter(d => Math.abs(d[1]) >= 0.2).sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]));
+    const lab = k => (k === 'negative actions' || k === 'goals conceded' ? 'fewer ' : '') + k;
+    const fmt = ds => ds.map(([k, v]) => `${Math.abs(v).toFixed(1)} from ${lab(k)}`).join(', ');
+    const pro = diffs.filter(d => d[1] > 0), con = diffs.filter(d => d[1] < 0);
+    let t = `${win.name} over ${lose.name} by ${Math.abs(gap).toFixed(1)} xSC.`;
+    if (pro.length) t += ` ${win.name} gains ${fmt(pro)}.`;
+    if (con.length) t += ` ${lose.name} gets back ${fmt(con)}.`;
+    return t;
+  }
+  // My written note only counts if it is about the pair on show
+  const noteFits = (note, a, b) => !!note && [a, b].every(p => note.toLowerCase().includes(p.name.toLowerCase()));
+
   function metric(text, now, before, step, higherIsGood) {
     if (before == null || now == null || Math.abs(now - before) < step) return esc(text);
     const up = now > before, good = up === higherIsGood;
@@ -362,10 +377,13 @@
         card = `<div class="callout"><b>The numbers v my pick</b>
           <p>The statistical XI (${shape(A.xi)}, ${A.total.toFixed(1)} xSC) starts ${esc(numOnly.map(p => p.name).join(', '))}. I'm starting ${esc(myOnly.map(p => p.name).join(', '))}.</p>
           ${pairs.map(([np, mp]) => compareCard(np, mp)).join('')}
-          <p style="margin-top:10px"><b style="display:inline;color:var(--orange)">My reasoning:</b> ${esc(N.closeCall)}</p>
+          ${pairs.map(([np, mp]) => noteFits(N.closeCall, np, mp)
+            ? `<p style="margin-top:10px"><b style="display:inline;color:var(--orange)">My reasoning:</b> ${esc(N.closeCall)}</p>`
+            : `<p style="margin-top:10px">${esc(explain(np, mp))}</p>`).join('')}
           </div>`;
       } else {
-        card = `<div class="callout"><b>Close call · the numbers agree</b>${A.tight ? compareCard(A.tight.s, A.tight.b) : ''}<p style="margin-top:10px">${esc(N.closeCall)}</p></div>`;
+        const t = A.tight, txt = !t ? N.closeCall : noteFits(N.closeCall, t.s, t.b) ? N.closeCall : explain(t.s, t.b);
+        card = `<div class="callout"><b>Close call · the numbers agree</b>${t ? compareCard(t.s, t.b) : ''}${txt ? `<p style="margin-top:10px">${esc(txt)}</p>` : ''}</div>`;
       }
     } else if (A.tight) {
       card = `<div class="callout"><b>Tightest call</b><p>${esc(A.tight.s.name)} edges ${esc(A.tight.b.name)} by ${A.tight.gap.toFixed(1)} xSC for the last ${A.tight.s.pos} spot, mainly on ${esc(drivers(A.tight.s, A.tight.b))}.</p>${compareCard(A.tight.s, A.tight.b)}</div>`;
