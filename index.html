@@ -187,6 +187,36 @@
     return { text: out ? (f.status === 's' ? 'Suspended' : 'Out') : `${f.chance}%`, chance: out ? 0 : f.chance, news: f.news };
   }
 
+  // ---------- FPL Cat start chances (on trial: shown, never used in xSC) ----------
+  // Fetched straight from FPL Cat, not copied into our repo. Their terms: credit with a link, poll no faster than every 5 minutes.
+  const CAT_URL = 'https://fplcat.com/api/v1/projections', CAT_DOUBT = 0.75;
+  let CAT = null, catAt = 0;
+  async function loadCat() {
+    if (Date.now() - catAt < 5 * 60 * 1000) return false;
+    catAt = Date.now();
+    try {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 8000);
+      const r = await fetch(CAT_URL, { signal: ctl.signal });
+      const j = r.ok ? await r.json() : null; clearTimeout(t);
+      if (!j || !Array.isArray(j.players)) return false;
+      CAT = { gw: j.gameweek, byId: new Map(j.players.map(x => [x.id, x])) };
+      return true;
+    } catch (e) { return false; }  // no start chances today; everything else still works
+  }
+  function catFor(p) {
+    if (!CAT || CAT.gw !== L.gw) return null;
+    const f = fplFor(p), hit = f && f.id != null ? CAT.byId.get(f.id) : null;
+    return hit && hit.team === p.club && typeof hit.start_chance === 'number' ? hit : null;
+  }
+  const pct = x => Math.round(Math.min(1, x) * 100);
+  // Everything worth a yellow note on a player: a doubtful start first, then the model's own cautions
+  function cautions(p, X) {
+    const k = catFor(p), i = injury(p), out = i && i.chance === 0;
+    return (k && !out && k.start_chance < CAT_DOUBT ? [`Start ${pct(k.start_chance)}%`] : []).concat(X.caution);
+  }
+  const catCredit = () => CAT && CAT.gw === L.gw
+    ? `<p class="why" style="padding:12px 20px 0;font-size:12px"><a href="https://fplcat.com" target="_blank" rel="noopener" style="color:var(--muted)">Projections: FPL Cat model</a>. Start chances only, on trial and not used in xSC. Shown when under ${pct(CAT_DOUBT)}%.</p>` : '';
+
   // ---------- xSC: expected SuperCoach points (interim model on season component totals) ----------
   // Every weight, exponent and cap lives here so it can be tuned after backtesting.
   const XSC = {
@@ -313,8 +343,8 @@
     const d = level(p.pos, c);
     const dPrev = L.prev[p.club] ? level(p.pos, L.prev[p.club]) : null;
     const pillArrow = dPrev && dPrev !== d ? `<span class="arrow" style="opacity:.8">${RANK[d] > RANK[dPrev] ? '▲' : '▼'}</span>` : '';
-    const st = solioTags(p), inj = injury(p);
-    if (counts) { if (X.caution.length) counts.easy++; counts.tags += st.length; if (inj) counts.flags++; }
+    const st = solioTags(p), inj = injury(p), warn = cautions(p, X), cat = catFor(p);
+    if (counts) { if (warn.length) counts.easy++; counts.tags += st.length; if (inj) counts.flags++; }
     const m = [];
     if (p.pos !== 'FWD') m.push(metric('CS ' + c.cs + '%', c.cs, pr.cs, 2, true));
     m.push(metric('GF ' + c.gf.toFixed(2), c.gf, pr.gf, 0.05, true));
@@ -328,10 +358,11 @@
       <div class="top"><span class="name">${esc(p.name)}</span><span class="club">${p.club}</span>
       ${inj ? `<span class="tag inj" title="${esc(inj.news || '')}">${esc(inj.text)}</span>` : ''}<span class="grow"></span></div>
       <div class="stats"><span class="fix">${esc(c.fix)}</span><span>${m.join(' · ')}</span></div>
-      <div class="stats" style="font-size:12px">${c.ko ? `<span>${esc(c.ko)}</span>` : ''}${X.caution.map(t => `<span style="color:#FFD60A">${esc(t)}</span>`).join('')}</div>
+      <div class="stats" style="font-size:12px">${c.ko ? `<span>${esc(c.ko)}</span>` : ''}${warn.map(t => `<span style="color:#FFD60A">${esc(t)}</span>`).join('')}</div>
       ${tagHtml ? `<div class="tags">${tagHtml}</div>` : ''}
     </div><div class="xsc"><b>${X.x.toFixed(1)}</b><small>xSC</small></div></summary>
     <div class="bd">${bd}<span style="color:var(--text);font-weight:600">xSC</span><b>${X.x.toFixed(1)}</b>
+      ${cat ? `<span class="note">FPL Cat: ${pct(cat.start_chance)}% to start · ${Math.round(cat.expected_minutes)} expected mins (on trial, not in xSC).</span>` : ''}
       <span class="note">${Math.round(X.pApp * 100)}% chance he plays · ${Math.round(X.p60 * 100)}% of his games go 60+ mins. ${mult}</span></div></details>`;
   }
   const updatedLine = () => `<div class="updated"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2.2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>${esc(L.updated)}</div>`;
@@ -404,7 +435,7 @@
       ? `<span class="tag solio" style="margin-left:6px">My pick</span>`
       : `<span class="tag sp" style="margin-left:6px">Statistical</span>`;
     const total = rec.reduce((t, p) => t + xsc(p).x, 0);
-    return header('Lineup', `GW${L.gw} · ${shape(rec)} · ${total.toFixed(1)} xSC ${badge}`, updatedLine()) + staleBanner() + tiles + card + xiHtml + benchHtml;
+    return header('Lineup', `GW${L.gw} · ${shape(rec)} · ${total.toFixed(1)} xSC ${badge}`, updatedLine()) + staleBanner() + tiles + card + xiHtml + benchHtml + catCredit();
   }
 
   // ---------- Opponent: their best XI on the same xSC numbers ----------
@@ -454,7 +485,7 @@
        <div class="tile"><small>${esc(teamName(id))}</small><b>${A.total.toFixed(1)}</b>${LG ? `<small style="margin-top:4px">${esc(ladderLine(id))}</small>` : ''}</div>
        <div class="tile"><small>Margin</small><b style="color:${margin >= 0 ? '#30D158' : '#FF6961'}">${margin >= 0 ? '+' : '−'}${Math.abs(margin).toFixed(1)}</b></div></div>`;
     return header('Opponent', `GW${L.gw} · ${esc(teamName(id))} · ${A.f} · ${A.total.toFixed(1)} xSC`, updatedLine()) + staleBanner() + pickNote + picker + tiles +
-      `<div class="callout"><b>Their danger men</b><p>${esc(danger)}</p><p style="margin-top:6px;font-size:12px;color:var(--muted)">Their best XI on our xSC model. Their real picks may differ.</p></div>` + xiHtml + benchHtml;
+      `<div class="callout"><b>Their danger men</b><p>${esc(danger)}</p><p style="margin-top:6px;font-size:12px;color:var(--muted)">Their best XI on our xSC model. Their real picks may differ.</p></div>` + xiHtml + benchHtml + catCredit();
   }
 
   // ---------- Players to watch: this week's streamers, then emerging players ----------
@@ -564,16 +595,17 @@
       return `<div class="card"><div class="edge" style="background:${color(p.club)}"></div><div class="body">
       ${cardHead(p, 'STREAMER')}
       <div class="boxes"><div class="box"><small>GW${L.gw} xSC</small><b>${X.x.toFixed(1)}</b></div><div class="box"><small>${esc(w.name)}</small><b>${w.X.x.toFixed(1)}</b></div><div class="box"><small>Gain</small><b style="color:#30D158">+${gain.toFixed(1)}</b></div></div>
-      <div class="why" style="font-size:12px">${esc(c.fix)} · ${p.pos !== 'FWD' ? `CS ${c.cs}% · ` : ''}GF ${c.gf.toFixed(2)} · GA ${c.ga.toFixed(2)}${c.ko ? ` · ${esc(c.ko)}` : ''}${X.caution.length ? ` · <span style="color:${BADGE}">${esc(X.caution.join(' · '))}</span>` : ''}</div>
+      <div class="why" style="font-size:12px">${esc(c.fix)} · ${p.pos !== 'FWD' ? `CS ${c.cs}% · ` : ''}GF ${c.gf.toFixed(2)} · GA ${c.ga.toFixed(2)}${c.ko ? ` · ${esc(c.ko)}` : ''}${(w => w.length ? ` · <span style="color:${BADGE}">${esc(w.join(' · '))}</span>` : '')(cautions(p, X))}</div>
       ${swapLine(`Would replace <b>${esc(w.name)}</b>&nbsp;for GW${L.gw} only`)}
     </div></div>`;
     }).join('') || `<p class="why" style="padding:0 4px">Nobody beats our weakest starter by a full point this week. Hold.${near ? ` Closest: ${esc(near.p.name)} ${near.X.x.toFixed(1)} v ${esc(near.w.name)} ${near.w.X.x.toFixed(1)} (${near.gain >= 0 ? '+' : '−'}${Math.abs(near.gain).toFixed(1)}).` : ''}</p>`;
     const eCards = E.map(({ p, badges, rc, w, gap, cls }) => {
+      const k = catFor(p), doubt = k && k.start_chance < CAT_DOUBT ? `<span class="tag" style="color:${BADGE};background:#2C2C2E">Start ${pct(k.start_chance)}%</span>` : '';
       const run = rc ? `<div class="run">${rc.fx.map(f => `<span>${f.home ? 'v' : '@'} ${esc(f.opp)}</span>`).join('')}</div>` : '';
       return `<div class="card"><div class="edge" style="background:${color(p.club)}"></div><div class="body">
       ${cardHead(p, cls)}
       <div class="boxes"><div class="box"><small>Base avg</small><b>${p.base.toFixed(1)}${p.baseR != null ? `<span style="font-size:13px;color:var(--muted)"> → ${p.baseR.toFixed(1)}</span>` : ''}</b></div><div class="box"><small>Avg · last 3</small><b>${p.avg.toFixed(1)}<span style="font-size:13px;color:var(--muted)"> · ${p.avg3.toFixed(1)}</span></b></div><div class="box"><small>Mins / game</small><b>${p.mpg}</b></div></div>
-      <div class="tags">${badges.map(b => `<span class="tag" style="color:var(--text);background:#2C2C2E">${esc(b)}</span>`).join('')}</div>
+      <div class="tags">${doubt}${badges.map(b => `<span class="tag" style="color:var(--text);background:#2C2C2E">${esc(b)}</span>`).join('')}</div>
       ${run}
       ${swapLine(`Would replace <b>${esc(w.name)}</b>&nbsp;<span>(${gap >= 0 ? '+' : '−'}${Math.abs(gap).toFixed(1)} avg)</span>`)}
     </div></div>`;
@@ -583,7 +615,7 @@
     return header('Players to watch', `${D.fa.length} free agents checked · GW${L.gw}`) + staleBanner() +
       `<div class="filters">${btns}</div>
       <div class="section"><div class="label">THIS WEEK</div><p class="why" style="padding:0 4px 8px;font-size:12px">GW${L.gw} only: free agents who beat our weakest starter in their position by 1+ xSC.</p></div><div class="cards" style="padding-top:0">${sCards}</div>
-      <div class="section" style="padding-top:28px"><div class="label">EMERGING</div><p class="why" style="padding:0 4px 8px;font-size:12px">Rising average, base or minutes, or a strong fixture run. Compared with our weakest player in that position on season and last-5 average. ${runNote}</p></div><div class="cards" style="padding-top:0">${eCards}</div>`;
+      <div class="section" style="padding-top:28px"><div class="label">EMERGING</div><p class="why" style="padding:0 4px 8px;font-size:12px">Rising average, base or minutes, or a strong fixture run. Compared with our weakest player in that position on season and last-5 average. ${runNote}</p></div><div class="cards" style="padding-top:0">${eCards}</div>` + catCredit();
   }
 
   const views = { lineup, opponent, watch };
@@ -622,9 +654,12 @@
   Promise.all([getJSON('solio.json'), getJSON('fpl.json')]).then(([s, f]) => {
     if (s || f) { L = buildLive(s, f); show(true); }
   });
+  loadCat().then(ok => { if (ok) show(true); });
   // Reopening the app from the Home Screen refreshes the live data.
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') Promise.all([getJSON('solio.json'), getJSON('fpl.json')]).then(([s, f]) => { if (s || f) { L = buildLive(s, f); show(true); } });
+    if (document.visibilityState !== 'visible') return;
+    loadCat().then(ok => { if (ok) show(true); });
+    Promise.all([getJSON('solio.json'), getJSON('fpl.json')]).then(([s, f]) => { if (s || f) { L = buildLive(s, f); show(true); } });
   });
 })();
 </script>

@@ -38,3 +38,7 @@ to `data.js` if they aren't there. The suggested XI is worked out in the app fro
 
 - **This week:** every free agent's GW xSC against our weakest starter in his position; shows up to 3 who gain 1.0+ xSC.
 - **Emerging:** top 8 free agents with at least one signal: average up (L3 and L5 above season), base rising and minutes up (from `history/sc-NN.json` snapshots, needs a snapshot 2–3 rounds back), or a top-5 fixture run over the next 5 GWs (`run` in `live/fpl.json`). Classed STRONG ADD / SPECULATIVE ADD / WATCHLIST against our weakest squad player in that position.
+
+## FPL Cat start chances (trial)
+
+The app fetches https://fplcat.com/api/v1/projections in the browser and shows "Start NN%" when a player is under 75%. It is not used in xSC. FPL points fields are ignored. Terms: credit "Projections: FPL Cat model" with a link, poll no faster than every 5 minutes, don't republish the raw data. For that reason the repo holds only owned players' start chances (`live/cat/gwNN.json`, last saved before the FPL deadline). `live/cat/results.json` grades them against a simple yardstick (share of games started x FPL availability) by Brier score, lower is better.

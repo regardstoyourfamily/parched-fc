@@ -2,6 +2,7 @@
 
 Runs on GitHub Actions every 4 hours. Writes:
   live/solio.json  club odds for the next gameweek, top-15 player lists, and the previous update for change arrows
+  live/cat/        FPL Cat trial: start chances for owned players saved before the deadline, then graded
   live/fpl.json    kick-off times, injury news and set-piece orders (skipped quietly if the FPL feed is unreachable)
 """
 import json
@@ -9,8 +10,9 @@ import math
 import os
 import re
 import sys
+import unicodedata
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 SOLIO_URL = "https://fpl.solioanalytics.com/api/data/latest.md"
@@ -132,8 +134,7 @@ def ko_text(iso):
     return dt.strftime("%a ") + dt.strftime("%I:%M%p").lstrip("0").lower()
 
 
-def parse_fpl(gw):
-    boot = json.loads(get(FPL_URL + "bootstrap-static/"))
+def parse_fpl(gw, boot):
     teams = {t["id"]: t["short_name"] for t in boot["teams"]}
     ko = {}
     if gw:
@@ -166,7 +167,7 @@ def parse_fpl(gw):
     for e in boot["elements"]:
         orders = {"pen": e.get("penalties_order"), "cor": e.get("corners_and_indirect_freekicks_order"), "dfk": e.get("direct_freekicks_order")}
         if e.get("minutes", 0) > 0 or e.get("status") != "a":
-            players.append({"name": e["web_name"], "second": e.get("second_name", ""), "team": teams[e["team"]],
+            players.append({"id": e["id"], "name": e["web_name"], "second": e.get("second_name", ""), "team": teams[e["team"]],
                             "status": e.get("status"), "chance": e.get("chance_of_playing_next_round"),
                             "news": e.get("news", ""), **orders,
                             "xg": e.get("expected_goals"), "xa": e.get("expected_assists")})
@@ -180,6 +181,77 @@ def write(name, data):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
         json.dump(data, f, ensure_ascii=False, indent=1, sort_keys=True)
+
+
+CAT_URL = "https://fplcat.com/api/v1/projections"
+CAT_NOTE = "Projections: FPL Cat model, https://fplcat.com. Trial record for our league's owned players only."
+
+
+def norm(s):
+    s = unicodedata.normalize("NFD", s or "").lower()
+    return "".join(c for c in s if "a" <= c <= "z")
+
+
+def owned_players():
+    """(name, club) for every player owned in our league, from the weekly SuperCoach file."""
+    text = open(os.path.join(os.path.dirname(__file__), "..", "sc.js"), encoding="utf-8").read()
+    sc = json.loads(text[text.index("{"):text.rindex("}") + 1])
+    return [(r["name"], r["club"]) for rows in sc["teams"].values() for r in rows]
+
+
+def save_cat(boot):
+    """Before the deadline, save each owned player's start chance beside a simple yardstick.
+
+    base = share of his club's games started so far x FPL availability. FPL Cat must beat it to earn a place in xSC.
+    """
+    cat = json.loads(get(CAT_URL))
+    if datetime.now(timezone.utc) >= datetime.fromisoformat(cat["deadline"].replace("Z", "+00:00")):
+        return "deadline passed, kept the saved numbers"
+    start = {p["id"]: p.get("start_chance") for p in cat["players"]}
+    teams = {t["id"]: t["short_name"] for t in boot["teams"]}
+    done = max(1, sum(1 for e in boot["events"] if e["finished"]))
+    rows, missed = [], []
+    for name, club in owned_players():
+        n = norm(name)
+        hits = [e for e in boot["elements"] if teams[e["team"]] == club
+                and n in (norm(e["web_name"]), norm(e["second_name"]), norm(e["web_name"].split(".")[-1]))]
+        if len(hits) != 1:
+            last = norm(re.split(r"[\s.]+", name)[-1])
+            hits = [e for e in boot["elements"] if teams[e["team"]] == club
+                    and last in (norm(e["web_name"]), norm(re.split(r"[\s.]+", e["web_name"])[-1]), norm(e["second_name"].split(" ")[-1]))]
+        if len(hits) != 1 or start.get(hits[0]["id"]) is None:
+            missed.append(name)
+            continue
+        e = hits[0]
+        chance = e.get("chance_of_playing_next_round")
+        avail = chance / 100 if chance is not None else (1 if e["status"] == "a" else 0)
+        rows.append({"id": e["id"], "name": name, "club": club, "cat": round(start[e["id"]], 2),
+                     "base": round(min(1, e.get("starts", 0) / done) * avail, 2)})
+    write(os.path.join("cat", "gw%02d.json" % cat["gameweek"]),
+          {"credit": CAT_NOTE, "gw": cat["gameweek"], "computed_at": cat.get("computed_at"), "players": rows, "missed": missed})
+    return "GW%d saved, %d players, %d unmatched" % (cat["gameweek"], len(rows), len(missed))
+
+
+def grade_cat(boot):
+    """Once a gameweek is finished, compare both forecasts with who actually started (Brier score, lower is better)."""
+    folder = os.path.join(OUT, "cat")
+    path = os.path.join(folder, "results.json")
+    res = json.load(open(path)) if os.path.exists(path) else {"credit": CAT_NOTE, "gws": {}}
+    for ev in boot["events"]:
+        gw, src = str(ev["id"]), os.path.join(folder, "gw%02d.json" % ev["id"])
+        if gw in res["gws"] or not os.path.exists(src) or not (ev["finished"] and ev["data_checked"]):
+            continue
+        live = json.loads(get(FPL_URL + "event/%s/live/" % gw))
+        began = {e["id"]: 1 if e["stats"].get("starts") else 0 for e in live["elements"]}
+        ps = [p for p in json.load(open(src))["players"] if p["id"] in began]
+        if not ps:
+            continue
+        score = lambda k, rows: round(sum((p[k] - began[p["id"]]) ** 2 for p in rows) / len(rows), 4)
+        doubt = [p for p in ps if p["cat"] < 0.75]
+        res["gws"][gw] = {"n": len(ps), "cat": score("cat", ps), "base": score("base", ps), "doubtful": len(doubt),
+                          "doubtful_started": sum(began[p["id"]] for p in doubt)}
+        write(os.path.join("cat", "results.json"), res)
+    return "graded %d gameweeks" % len(res["gws"])
 
 
 def main():
@@ -199,8 +271,14 @@ def main():
             write(os.path.join("history", "solio-%s.json" % stamp), new)  # kept for backtesting
         print("solio.json updated:", new["gw"], new["generated"])
     try:
-        write("fpl.json", parse_fpl(new["gw"]))
+        boot = json.loads(get(FPL_URL + "bootstrap-static/"))
+        write("fpl.json", parse_fpl(new["gw"], boot))
         print("fpl.json updated")
+        for step in (save_cat, grade_cat):  # trial only: a failure here never affects the app
+            try:
+                print("FPL Cat:", step(boot))
+            except Exception as exc:
+                print("FPL Cat skipped:", step.__name__, exc)
     except Exception as exc:  # FPL sometimes blocks cloud servers; the app falls back to the weekly data
         print("FPL feed skipped:", exc)
 
