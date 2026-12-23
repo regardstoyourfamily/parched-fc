@@ -1,5 +1,5 @@
 {
- "computed_at": "2026-12-23T16:30:11.073Z",
+ "computed_at": "2026-12-23T19:25:08.943Z",
  "credit": "Projections: FPL Cat model, https://fplcat.com. Trial record for our league's owned players only.",
  "gw": 17,
  "missed": [
@@ -39,7 +39,7 @@
   },
   {
    "base": 0.81,
-   "cat": 0.9,
+   "cat": 0.89,
    "club": "NFO",
    "id": 201,
    "name": "Muñoz"
@@ -67,7 +67,7 @@
   },
   {
    "base": 0.56,
-   "cat": 0.75,
+   "cat": 0.74,
    "club": "BOU",
    "id": 69,
    "name": "Scott"
@@ -116,7 +116,7 @@
   },
   {
    "base": 0.62,
-   "cat": 0.73,
+   "cat": 0.74,
    "club": "ARS",
    "id": 10,
    "name": "White"
@@ -228,7 +228,7 @@
   },
   {
    "base": 0.94,
-   "cat": 0.88,
+   "cat": 0.87,
    "club": "NFO",
    "id": 472,
    "name": "Murillo"
@@ -242,7 +242,7 @@
   },
   {
    "base": 1,
-   "cat": 0.93,
+   "cat": 0.95,
    "club": "CRY",
    "id": 214,
    "name": "Kamada"
@@ -424,7 +424,7 @@
   },
   {
    "base": 0.88,
-   "cat": 0.88,
+   "cat": 0.87,
    "club": "NFO",
    "id": 474,
    "name": "Cunha"
@@ -501,7 +501,7 @@
   },
   {
    "base": 0.94,
-   "cat": 0.7,
+   "cat": 0.69,
    "club": "NFO",
    "id": 469,
    "name": "Williams"
@@ -662,7 +662,7 @@
   },
   {
    "base": 0.56,
-   "cat": 0.42,
+   "cat": 0.54,
    "club": "CRY",
    "id": 588,
    "name": "Khalaili"
@@ -851,7 +851,7 @@
   },
   {
    "base": 0.94,
-   "cat": 0.63,
+   "cat": 0.62,
    "club": "BOU",
    "id": 67,
    "name": "Rayan"

@@ -1,6 +1,6 @@
 {
- "fetched": "24 Dec 4:03am",
- "fetched_utc": "2026-12-23T17:03:07Z",
+ "fetched": "24 Dec 7:56am",
+ "fetched_utc": "2026-12-23T20:56:28Z",
  "gw": 17,
  "kickoffs": {
   "ARS": "Mon 6:00am",
@@ -986,20 +986,6 @@
    "xg": "0.72"
   },
   {
-   "chance": 0,
-   "cor": null,
-   "dfk": null,
-   "id": 65,
-   "name": "J.Araujo",
-   "news": "Thigh injury - Unknown return date",
-   "pen": null,
-   "second": "Araujo Zúñiga",
-   "status": "i",
-   "team": "BOU",
-   "xa": "0.00",
-   "xg": "0.00"
-  },
-  {
    "chance": 100,
    "cor": null,
    "dfk": null,
@@ -1532,15 +1518,15 @@
    "xg": "6.27"
   },
   {
-   "chance": 0,
+   "chance": 75,
    "cor": null,
    "dfk": null,
    "id": 107,
    "name": "Furo",
-   "news": "Foot injury - Expected back 26 Dec",
+   "news": "Foot injury - 75% chance of playing",
    "pen": null,
    "second": "Furo",
-   "status": "i",
+   "status": "d",
    "team": "BRE",
    "xa": "0.00",
    "xg": "0.00"
@@ -3044,26 +3030,26 @@
    "xg": "0.26"
   },
   {
-   "chance": 75,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 203,
    "name": "Canvot",
-   "news": "Illness - 75% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Canvot",
-   "status": "d",
+   "status": "a",
    "team": "CRY",
    "xa": "0.17",
    "xg": "0.05"
   },
   {
-   "chance": 25,
+   "chance": 50,
    "cor": null,
    "dfk": null,
    "id": 204,
    "name": "Mitchell",
-   "news": "Knee injury - 25% chance of playing",
+   "news": "Knee injury - 50% chance of playing",
    "pen": null,
    "second": "Mitchell",
    "status": "d",
@@ -3282,29 +3268,29 @@
    "xg": "0.00"
   },
   {
-   "chance": 100,
+   "chance": 75,
    "cor": null,
    "dfk": null,
    "id": 222,
    "name": "Strand Larsen",
-   "news": "",
+   "news": "Ankle injury - 75% chance of playing",
    "pen": null,
    "second": "Strand Larsen",
-   "status": "a",
+   "status": "d",
    "team": "CRY",
    "xa": "0.57",
    "xg": "2.60"
   },
   {
-   "chance": 75,
+   "chance": 0,
    "cor": null,
    "dfk": null,
    "id": 223,
    "name": "Mateta",
-   "news": "Thigh injury - 75% chance of playing",
+   "news": "Hamstring injury - Unknown return date",
    "pen": 1,
    "second": "Mateta",
-   "status": "d",
+   "status": "i",
    "team": "CRY",
    "xa": "0.06",
    "xg": "4.92"
@@ -3408,15 +3394,15 @@
    "xg": "0.00"
   },
   {
-   "chance": 75,
+   "chance": 0,
    "cor": null,
    "dfk": null,
    "id": 643,
    "name": "Chilwell",
-   "news": "Leg injury - 75% chance of playing",
+   "news": "Calf injury - Unknown return date",
    "pen": null,
    "second": "Chilwell",
-   "status": "d",
+   "status": "i",
    "team": "CRY",
    "xa": "0.11",
    "xg": "0.27"
@@ -6754,15 +6740,15 @@
    "xg": "0.12"
   },
   {
-   "chance": 75,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 447,
    "name": "Botman",
-   "news": "Back injury - 75% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Botman",
-   "status": "d",
+   "status": "a",
    "team": "NEW",
    "xa": "0.22",
    "xg": "0.24"
