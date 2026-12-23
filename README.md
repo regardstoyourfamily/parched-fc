@@ -42,3 +42,7 @@ to `data.js` if they aren't there. The suggested XI is worked out in the app fro
 ## FPL Cat start chances (trial)
 
 The app fetches https://fplcat.com/api/v1/projections in the browser and shows "Start NN%" when a player is under 75%. It is not used in xSC. FPL points fields are ignored. Terms: credit "Projections: FPL Cat model" with a link, poll no faster than every 5 minutes, don't republish the raw data. For that reason the repo holds only owned players' start chances (`live/cat/gwNN.json`, last saved before the FPL deadline). `live/cat/results.json` grades them against a simple yardstick (share of games started x FPL availability) by Brier score, lower is better.
+
+## Lockout tab and times
+
+Every time in the app shows in the device's own time zone. Kick-offs are stored in UTC: `kickoffs_utc` in `live/fpl.json`, with `ko` in `data.js` as the fallback (use UTC ISO format at the weekly update). Team news = kick-off minus 75 minutes (`NEWS_MIN`).

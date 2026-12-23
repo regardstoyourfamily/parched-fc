@@ -136,13 +136,14 @@ def ko_text(iso):
 
 def parse_fpl(gw, boot):
     teams = {t["id"]: t["short_name"] for t in boot["teams"]}
-    ko = {}
+    ko, ko_utc = {}, {}
     if gw:
         for f in json.loads(get(FPL_URL + "fixtures/?event=%d" % gw)):
             if f.get("kickoff_time"):
                 k = ko_text(f["kickoff_time"])
                 for side in ("team_h", "team_a"):
                     ko.setdefault(teams[f[side]], k)  # first fixture if a double gameweek
+                    ko_utc.setdefault(teams[f[side]], f["kickoff_time"])
     # Historical team baselines from finished results (facts only, no FPL scoring or projections).
     base, run = {}, {}
     allfx = json.loads(get(FPL_URL + "fixtures/"))
@@ -173,7 +174,7 @@ def parse_fpl(gw, boot):
                             "xg": e.get("expected_goals"), "xa": e.get("expected_assists")})
     now = datetime.now(MEL)
     return {"gw": gw, "fetched": now.strftime("%d %b ") + now.strftime("%I:%M%p").lstrip("0").lower(),
-            "kickoffs": ko, "players": players, "teams": base, "run": run}
+            "fetched_utc": now.astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ"), "kickoffs": ko, "kickoffs_utc": ko_utc, "players": players, "teams": base, "run": run}
 
 
 def write(name, data):

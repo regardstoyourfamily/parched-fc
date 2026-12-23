@@ -73,7 +73,7 @@
   nav { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(13,13,13,.92); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
     border-top: .5px solid var(--line); padding: 8px 0 env(safe-area-inset-bottom); }
   nav .wrap { display: flex; justify-content: space-around; }
-  nav a { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 80px; min-height: 48px; padding-top: 2px;
+  nav a { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 72px; min-height: 48px; padding-top: 2px;
     font-size: 11px; font-weight: 600; color: #8E8E93; text-decoration: none; }
   nav a.on { color: var(--orange); }
   details.row > summary { list-style: none; display: flex; cursor: pointer; }
@@ -85,6 +85,17 @@
   .bd { padding: 0 14px 12px 16px; font-size: 13px; color: var(--muted); display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; }
   .bd b { color: var(--text); font-weight: 600; text-align: right; }
   .bd .note { grid-column: 1 / -1; font-size: 12px; padding-top: 4px; }
+  .lks { background: var(--card); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+  .lkt { display: flex; align-items: center; gap: 22px; padding-bottom: 10px; border-bottom: .5px solid #3A3A3C; }
+  .lkt small { display: block; font-size: 12px; color: var(--muted); }
+  .lkt b { font-size: 17px; white-space: nowrap; }
+  .lkt .tag { margin-left: auto; }
+  .lkh { font-size: 12px; font-weight: 600; color: var(--muted); padding: 10px 0 2px; }
+  .lk { display: flex; align-items: center; gap: 8px; min-height: 30px; }
+  .lk i { width: 4px; height: 16px; border-radius: 2px; flex-shrink: 0; }
+  .lkn { font-size: 15px; font-weight: 600; }
+  .lkc { font-size: 13px; color: var(--muted); border-top: .5px solid #3A3A3C; margin-top: 8px; padding-top: 9px; }
+  .lkc b { color: var(--text); }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -92,11 +103,13 @@
 <div class="wrap">
   <main id="lineup"></main>
   <main id="opponent" hidden></main>
+  <main id="lockout" hidden></main>
   <main id="watch" hidden></main>
 </div>
 <nav aria-label="Tabs"><div class="wrap">
   <a href="#lineup" data-tab="lineup"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12h18"/><circle cx="12" cy="12" r="3"/></svg>Lineup</a>
   <a href="#opponent" data-tab="opponent"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="m5 14 4 4M7 17l-3 3M3 19l2 2"/></svg>Opponent</a>
+  <a href="#lockout" data-tab="lockout"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><path d="M12 15v2"/></svg>Lockout</a>
   <a href="#watch" data-tab="watch"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Watch</a>
 </div></nav>
 
@@ -120,12 +133,12 @@
   const color = club => D.colors[club] || '#636366';
   const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
   const surname = n => norm(String(n).split(/[\s.]+/).filter(Boolean).slice(-1)[0]);
-  const melTime = iso => {
-    if (!iso) return '';
-    const d = new Date(iso);
-    const f = o => new Intl.DateTimeFormat('en-AU', Object.assign({ timeZone: 'Australia/Melbourne' }, o)).format(d);
-    return `${f({ day: 'numeric', month: 'short' })} ${f({ hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\s/g, '').toLowerCase()}`;
-  };
+  // All times show in the device's own time zone
+  const fmtT = (iso, o) => new Intl.DateTimeFormat('en-AU', o).format(new Date(iso));
+  const clock = iso => fmtT(iso, { hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\s/g, '').toLowerCase();
+  const localTime = iso => iso ? `${fmtT(iso, { day: 'numeric', month: 'short' })} ${clock(iso)}` : '';
+  const dayTime = iso => iso ? `${fmtT(iso, { weekday: 'short' })} ${clock(iso)}` : '';
+  const zoneName = () => { const z = new Intl.DateTimeFormat().resolvedOptions().timeZone || ''; return z.split('/').pop().replace(/_/g, ' ') || 'device time'; };
 
   // ---------- Live data (refreshed every 4 hours by GitHub) with the weekly file as fallback ----------
   let L = null;
@@ -146,8 +159,8 @@
     const src = live ? solio.clubs : D.clubs;
     for (const k in src) {
       const c = src[k];
-      clubs[k] = { cs: c.cs, gf: c.gf, ga: c.ga, fix: c.fix,
-        ko: (fpl && fpl.gw === gw && fpl.kickoffs && fpl.kickoffs[k]) || (gw === D.gw && D.clubs[k] ? D.clubs[k].ko : '') };
+      const at = (fpl && fpl.gw === gw && fpl.kickoffs_utc && fpl.kickoffs_utc[k]) || (gw === D.gw && D.clubs[k] ? D.clubs[k].ko : '');
+      clubs[k] = { cs: c.cs, gf: c.gf, ga: c.ga, fix: c.fix, at, ko: dayTime(at) };
     }
     const prev = live ? (solio.prev || {}) : (D.prevClubs || {});
     const lists = live ? solio : { goals: [], assists: [], defcon: [] };
@@ -155,7 +168,7 @@
     const teams = fpl && fpl.teams ? fpl.teams : null;
     const run = fpl && fpl.run ? fpl.run : null;
     return { live, gw, clubs, prev, lists, fplPlayers, teams, run,
-      updated: live ? `Solio ${melTime(solio.generated)}${fpl ? ' · FPL ' + fpl.fetched : ''}` : `Solio ${D.updated.solio} · FPL ${D.updated.fpl}` };
+      updated: live ? `Solio ${localTime(solio.generated)}${fpl ? ' · FPL ' + (fpl.fetched_utc ? localTime(fpl.fetched_utc) : fpl.fetched) : ''}` : `Solio ${D.updated.solio} · FPL ${D.updated.fpl}` };
   }
   function solioTags(p) {
     const out = [];
@@ -466,10 +479,13 @@
     if (N && N.gw === L.gw && N.xi.every(n => byName[n])) return N.xi.reduce((t, n) => t + xsc(byName[n]).x, 0);
     return autoLineup().total;
   }
-  function opponent() {
+  function currentOpp() {
     const ids = rivals();
-    const fo = fixtureOpp(), fixed = fo || (D.opponent && SC.teams[D.opponent] ? String(D.opponent) : null);
-    const id = fixed ? fixed : (oppSel && SC.teams[oppSel] ? oppSel : ids[0]);
+    const fixed = fixtureOpp() || (D.opponent && SC.teams[D.opponent] ? String(D.opponent) : null);
+    return { ids, fixed, id: fixed ? fixed : (oppSel && SC.teams[oppSel] ? oppSel : ids[0]) };
+  }
+  function opponent() {
+    const { ids, fixed, id } = currentOpp();
     const A = autoLineup(SC.teams[id]);
     const mine = myRecTotal(), margin = mine - A.total;
     const counts = { easy: 0, tags: 0, flags: 0 };
@@ -487,6 +503,65 @@
     return header('Opponent', `GW${L.gw} · ${esc(teamName(id))} · ${A.f} · ${A.total.toFixed(1)} xSC`, updatedLine()) + staleBanner() + pickNote + picker + tiles +
       `<div class="callout"><b>Their danger men</b><p>${esc(danger)}</p><p style="margin-top:6px;font-size:12px;color:var(--muted)">Their best XI on our xSC model. Their real picks may differ.</p></div>` + xiHtml + benchHtml + catCredit();
   }
+
+  // ---------- Lockout: team news and lock times in order, for us and the opponent ----------
+  const NEWS_MIN = 75;  // team sheets land this many minutes before kick-off
+  const until = ms => {
+    const m = Math.max(0, Math.ceil(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60);
+    return d ? `${d}d ${h}h` : h ? `${h}h ${m % 60}m` : `${m}m`;
+  };
+  // Can this bench player legally come in for this starter?
+  function canCover(xi, s, b) {
+    if (s.pos === 'GK' || b.pos === 'GK') return s.pos === b.pos;
+    return D.formations.includes(shape(xi.filter(p => p.id !== s.id).concat(b)));
+  }
+  function lockout() {
+    const now = Date.now(), { id } = currentOpp();
+    const xi = recXI(), ids = new Set(xi.map(p => p.id));
+    const bench = D.squad.filter(p => !ids.has(p.id));
+    const O = autoLineup(SC.teams[id]);
+    const isOut = p => { const i = injury(p); return !!i && i.chance === 0; };
+    const at = p => (L.clubs[p.club] || {}).at || '';
+    const slots = new Map(), noTime = [];
+    const put = (p, side, on) => {
+      const k = at(p);
+      if (!k) { if (side === 'us') noTime.push(p.name); return; }
+      if (!slots.has(k)) slots.set(k, { us: [], them: [] });
+      slots.get(k)[side].push({ p, on });
+    };
+    xi.forEach(p => put(p, 'us', true)); bench.forEach(p => put(p, 'us', false));
+    O.xi.forEach(p => put(p, 'them', true)); O.bench.forEach(p => put(p, 'them', false));
+    const S = [...slots.entries()].map(([k, v]) => Object.assign(v, { k, ko: Date.parse(k), news: Date.parse(k) - NEWS_MIN * 60000 })).sort((a, b) => a.ko - b.ko);
+    const events = S.flatMap(s => [{ t: s.news, what: 'Team news', s }, { t: s.ko, what: 'Lock', s }]).filter(e => e.t > now).sort((a, b) => a.t - b.t);
+    const next = events[0];
+    const names = s => s.us.map(x => x.p.name).join(', ');
+    const top = next
+      ? `<div class="callout"><b>${next.what} in ${until(next.t - now)}</b><p>${esc(dayTime(next.t))}${names(next.s) ? ` · ${esc(names(next.s))}` : ' · Opponent players only'}</p></div>`
+      : S.length ? '<div class="callout"><b>Everyone is locked</b><p>No more changes this gameweek.</p></div>' : '<div class="callout"><b>No kick-off times yet</b><p>They appear after the next 4-hourly update.</p></div>';
+    const row = ({ p, on }) => {
+      const inj = injury(p), warn = cautions(p, xsc(p)).filter(t => t.startsWith('Start '));
+      return `<div class="lk"><i style="background:${color(p.club)}"></i><span class="lkn"${on ? '' : ' style="color:var(--muted);font-weight:500"'}>${esc(p.name)}</span><span class="club">${p.club} ${esc((L.clubs[p.club] || {}).fix || '')}</span><span class="grow"></span>
+        ${warn.map(t => `<span style="color:#FFD60A;font-size:12px;white-space:nowrap">${esc(t)}</span>`).join('')}${inj ? `<span class="tag inj">${esc(inj.text)}</span>` : ''}${on ? '' : '<span class="tag sp">Bench</span>'}</div>`;
+    };
+    const sorted = a => a.slice().sort((x, y) => (y.on - x.on) || ORDER[x.p.pos] - ORDER[y.p.pos]);
+    const cards = S.map(s => {
+      const locked = now >= s.ko, news = !locked && now >= s.news;
+      const mine = s.us.filter(x => x.on).map(x => x.p);
+      let cover = '';
+      if (mine.length && !locked) {
+        const t = Math.max(now, s.news);  // who is still unlocked when these team sheets land
+        const free = bench.filter(b => at(b) && Date.parse(at(b)) > t && !isOut(b) && mine.some(m => canCover(xi, m, b)));
+        cover = `<div class="lkc">${free.length ? `Bench cover at team news: <b>${esc(free.map(p => p.name).join(', '))}</b>` : '<span style="color:#FFD60A">No bench swap left by team news</span>'}</div>`;
+      }
+      const status = locked ? '<span class="tag sp">Locked</span>' : news ? '<span class="tag solio">Team news due</span>' : '';
+      const block = (label, list) => list.length ? `<div class="lkh">${esc(label)}</div>${sorted(list).map(row).join('')}` : '';
+      return `<div class="lks"${locked ? ' style="opacity:.45"' : ''}><div class="lkt"><div><small>Team news</small><b>${dayTime(s.news)}</b></div><div><small>Locks</small><b>${dayTime(s.ko)}</b></div>${status}</div>
+        ${block('Parched FC', s.us)}${block(teamName(id), s.them)}${cover}</div>`;
+    }).join('');
+    const foot = `<p class="why" style="padding:16px 20px 0;font-size:12px">Team news = ${NEWS_MIN} minutes before kick-off. Players lock at their own kick-off. The app doesn't pull the actual line-ups, so check them before you swap. The opponent's starters are their best XI on our model, not their confirmed pick. Bench cover counts legal swaps you can still make yourself, not the auto-emergency.${noTime.length ? ` No kick-off time: ${esc(noTime.join(', '))}.` : ''}</p>`;
+    return header('Lockout', `GW${L.gw} · Times in ${esc(zoneName())}`, updatedLine()) + staleBanner() + top + `<div class="section">${cards}</div>` + foot + catCredit();
+  }
+  setInterval(() => { if (location.hash === '#lockout' && document.visibilityState === 'visible') show(true); }, 30000);
 
   // ---------- Players to watch: this week's streamers, then emerging players ----------
   let filter = 'All';
@@ -618,7 +693,7 @@
       <div class="section" style="padding-top:28px"><div class="label">EMERGING</div><p class="why" style="padding:0 4px 8px;font-size:12px">Rising average, base or minutes, or a strong fixture run. Compared with our weakest player in that position on season and last-5 average. ${runNote}</p></div><div class="cards" style="padding-top:0">${eCards}</div>` + catCredit();
   }
 
-  const views = { lineup, opponent, watch };
+  const views = { lineup, opponent, lockout, watch };
   function show(keepScroll) {
     const tab = (location.hash || '#lineup').slice(1);
     const t = views[tab] ? tab : 'lineup';

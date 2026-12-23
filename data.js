@@ -16,18 +16,18 @@ window.PFC_DATA = {
 
   // Fallback club numbers (Solio) used until the live file loads. The live file replaces these every 4 hours.
   // This gameweek's club numbers from Solio (CS = clean sheet chance %, GF/GA = projected goals),
-  // plus Melbourne kick-off time from the FPL feed.
+  // plus kick-off time in UTC from the FPL feed (the app shows device time).
   clubs: {
-    ARS: { cs: 39, gf: 2.16, ga: 0.94, ko: 'Mon 6:00am', fix: '@ CRY' }, CRY: { cs: 12, gf: 0.94, ga: 2.16, ko: 'Mon 6:00am', fix: 'v ARS' },
-    LIV: { cs: 37, gf: 2.07, ga: 1.00, ko: 'Sun 4:30am', fix: '@ HUL' }, HUL: { cs: 13, gf: 1.00, ga: 2.07, ko: 'Sun 4:30am', fix: 'v LIV' },
-    BHA: { cs: 33, gf: 1.75, ga: 1.11, ko: 'Sun 2:00am', fix: '@ FUL' }, FUL: { cs: 17, gf: 1.11, ga: 1.75, ko: 'Sun 2:00am', fix: 'v BHA' },
-    BRE: { cs: 33, gf: 1.94, ga: 1.12, ko: 'Sun 2:00am', fix: '@ IPS' }, IPS: { cs: 14, gf: 1.12, ga: 1.94, ko: 'Sun 2:00am', fix: 'v BRE' },
-    CHE: { cs: 30, gf: 1.99, ga: 1.20, ko: 'Mon 1:00am', fix: '@ COV' }, COV: { cs: 14, gf: 1.20, ga: 1.99, ko: 'Mon 1:00am', fix: 'v CHE' },
-    AVL: { cs: 29, gf: 1.46, ga: 1.24, ko: 'Sat 11:30pm', fix: 'v LEE' }, LEE: { cs: 23, gf: 1.24, ga: 1.46, ko: 'Sat 11:30pm', fix: '@ AVL' },
-    MUN: { cs: 28, gf: 1.58, ga: 1.27, ko: 'Mon 3:30am', fix: 'v NFO' }, NFO: { cs: 21, gf: 1.27, ga: 1.58, ko: 'Mon 3:30am', fix: '@ MUN' },
-    MCI: { cs: 28, gf: 1.94, ga: 1.28, ko: 'Sun 7:00am', fix: '@ NEW' }, NEW: { cs: 14, gf: 1.28, ga: 1.94, ko: 'Sun 7:00am', fix: 'v MCI' },
-    TOT: { cs: 28, gf: 1.56, ga: 1.28, ko: 'Sun 2:00am', fix: 'v BOU' }, BOU: { cs: 21, gf: 1.28, ga: 1.56, ko: 'Sun 2:00am', fix: '@ TOT' },
-    EVE: { cs: 40, gf: 1.54, ga: 0.91, ko: 'Sun 2:00am', fix: 'v SUN' }, SUN: { cs: 21, gf: 0.91, ga: 1.54, ko: 'Sun 2:00am', fix: '@ EVE' }
+    ARS: { cs: 39, gf: 2.16, ga: 0.94, ko: '2026-12-27T19:00:00Z', fix: '@ CRY' }, CRY: { cs: 12, gf: 0.94, ga: 2.16, ko: '2026-12-27T19:00:00Z', fix: 'v ARS' },
+    LIV: { cs: 37, gf: 2.07, ga: 1.00, ko: '2026-12-26T17:30:00Z', fix: '@ HUL' }, HUL: { cs: 13, gf: 1.00, ga: 2.07, ko: '2026-12-26T17:30:00Z', fix: 'v LIV' },
+    BHA: { cs: 33, gf: 1.75, ga: 1.11, ko: '2026-12-26T15:00:00Z', fix: '@ FUL' }, FUL: { cs: 17, gf: 1.11, ga: 1.75, ko: '2026-12-26T15:00:00Z', fix: 'v BHA' },
+    BRE: { cs: 33, gf: 1.94, ga: 1.12, ko: '2026-12-26T15:00:00Z', fix: '@ IPS' }, IPS: { cs: 14, gf: 1.12, ga: 1.94, ko: '2026-12-26T15:00:00Z', fix: 'v BRE' },
+    CHE: { cs: 30, gf: 1.99, ga: 1.20, ko: '2026-12-27T14:00:00Z', fix: '@ COV' }, COV: { cs: 14, gf: 1.20, ga: 1.99, ko: '2026-12-27T14:00:00Z', fix: 'v CHE' },
+    AVL: { cs: 29, gf: 1.46, ga: 1.24, ko: '2026-12-26T12:30:00Z', fix: 'v LEE' }, LEE: { cs: 23, gf: 1.24, ga: 1.46, ko: '2026-12-26T12:30:00Z', fix: '@ AVL' },
+    MUN: { cs: 28, gf: 1.58, ga: 1.27, ko: '2026-12-27T16:30:00Z', fix: 'v NFO' }, NFO: { cs: 21, gf: 1.27, ga: 1.58, ko: '2026-12-27T16:30:00Z', fix: '@ MUN' },
+    MCI: { cs: 28, gf: 1.94, ga: 1.28, ko: '2026-12-26T20:00:00Z', fix: '@ NEW' }, NEW: { cs: 14, gf: 1.28, ga: 1.94, ko: '2026-12-26T20:00:00Z', fix: 'v MCI' },
+    TOT: { cs: 28, gf: 1.56, ga: 1.28, ko: '2026-12-26T15:00:00Z', fix: 'v BOU' }, BOU: { cs: 21, gf: 1.28, ga: 1.56, ko: '2026-12-26T15:00:00Z', fix: '@ TOT' },
+    EVE: { cs: 40, gf: 1.54, ga: 0.91, ko: '2026-12-26T15:00:00Z', fix: 'v SUN' }, SUN: { cs: 21, gf: 0.91, ga: 1.54, ko: '2026-12-26T15:00:00Z', fix: '@ EVE' }
   },
 
   // The previous Solio update's club numbers. The app compares against these to show ▲▼.
