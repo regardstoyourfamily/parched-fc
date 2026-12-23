@@ -104,7 +104,7 @@ def main():
     const tiles = `<div class="tiles">${{tile('Cautions', counts.easy, '#FFD60A')}}${{tile('Solio tags', counts.tags, 'var(--orange)')}}${{tile('Flagged', counts.flags, '#FF6961')}}</div>`;
     const pick = `<div class="pick"><select id="squad" aria-label="Choose a squad">${{IDS.map(i => `<option value="${{i}}"${{i === sel ? ' selected' : ''}}>${{esc(SC.teams[i].name)}}</option>`).join('')}}</select>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#98989F" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>`;
-    const card = t ? `<div class="callout"><b>Closest call</b>${{compareCard(t.s, t.b)}}<p style="margin-top:10px">${{esc(explain(t.s, t.b))}}</p></div>` : '';
+    const card = t ? `<div class="callout"><b>Closest call</b>${{compareCard(t.s, t.b)}}${{(x => x ? `<p style="margin-top:10px">${{esc(x)}}</p>` : '')(explain(t.s, t.b))}}</div>` : '';
     const foot = `<p class="why" style="padding:16px 20px 0;font-size:12px">The best XI on paper, not the manager's actual pick. xSC = expected SuperCoach points, from each player's season scoring, minutes and availability, plus Solio's clean-sheet chance and goals for and against. Tap a player for the breakdown. SuperCoach stats through GW${{SC.statsThrough}}. Squads can be out of date if someone has made a move since.</p>`;
     return header('Squads', `GW${{L.gw}} · ${{A.f}} · ${{A.total.toFixed(1)}} xSC`, updatedLine()) + staleBanner() + pick + tiles + card + xi + bench + foot + catCredit();
   }}
