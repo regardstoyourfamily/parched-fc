@@ -1,5 +1,5 @@
 {
- "computed_at": "2026-12-23T04:45:08.062Z",
+ "computed_at": "2026-12-23T12:25:09.838Z",
  "credit": "Projections: FPL Cat model, https://fplcat.com. Trial record for our league's owned players only.",
  "gw": 17,
  "missed": [
@@ -67,7 +67,7 @@
   },
   {
    "base": 0.42,
-   "cat": 0.47,
+   "cat": 0.46,
    "club": "BOU",
    "id": 69,
    "name": "Scott"
@@ -144,7 +144,7 @@
   },
   {
    "base": 1,
-   "cat": 0.92,
+   "cat": 0.93,
    "club": "ARS",
    "id": 15,
    "name": "Ødegaard"
@@ -452,14 +452,14 @@
   },
   {
    "base": 1,
-   "cat": 0.95,
+   "cat": 0.96,
    "club": "HUL",
    "id": 290,
    "name": "Slater"
   },
   {
    "base": 0.0,
-   "cat": 0.01,
+   "cat": 0.02,
    "club": "HUL",
    "id": 295,
    "name": "McBurnie"
@@ -564,7 +564,7 @@
   },
   {
    "base": 0.5,
-   "cat": 0.87,
+   "cat": 0.88,
    "club": "AVL",
    "id": 52,
    "name": "Alysson"
@@ -585,7 +585,7 @@
   },
   {
    "base": 1.0,
-   "cat": 0.94,
+   "cat": 0.96,
    "club": "HUL",
    "id": 279,
    "name": "Ajayi"
@@ -683,7 +683,7 @@
   },
   {
    "base": 0.81,
-   "cat": 0.94,
+   "cat": 0.95,
    "club": "HUL",
    "id": 586,
    "name": "Mendy"
@@ -739,7 +739,7 @@
   },
   {
    "base": 0.75,
-   "cat": 0.78,
+   "cat": 0.83,
    "club": "HUL",
    "id": 286,
    "name": "Belloumi"
@@ -879,14 +879,14 @@
   },
   {
    "base": 0.81,
-   "cat": 0.88,
+   "cat": 0.87,
    "club": "TOT",
    "id": 503,
    "name": "Van de Ven"
   },
   {
    "base": 0.56,
-   "cat": 0.81,
+   "cat": 0.8,
    "club": "TOT",
    "id": 499,
    "name": "Porro"
@@ -921,7 +921,7 @@
   },
   {
    "base": 0.44,
-   "cat": 0.8,
+   "cat": 0.78,
    "club": "TOT",
    "id": 515,
    "name": "Maddison"

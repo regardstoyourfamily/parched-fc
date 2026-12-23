@@ -1,6 +1,6 @@
 {
- "fetched": "23 Dec 8:04pm",
- "fetched_utc": "2026-12-23T09:04:37Z",
+ "fetched": "24 Dec 12:18am",
+ "fetched_utc": "2026-12-23T13:18:45Z",
  "gw": 17,
  "kickoffs": {
   "ARS": "Mon 6:00am",
@@ -4192,15 +4192,15 @@
    "xg": "1.11"
   },
   {
-   "chance": 100,
+   "chance": 0,
    "cor": null,
    "dfk": null,
    "id": 280,
    "name": "Coyle",
-   "news": "",
+   "news": "Concussion - Expected back 29 Dec",
    "pen": null,
    "second": "Coyle",
-   "status": "a",
+   "status": "i",
    "team": "HUL",
    "xa": "0.16",
    "xg": "0.33"
@@ -4220,15 +4220,15 @@
    "xg": "0.05"
   },
   {
-   "chance": 0,
+   "chance": 50,
    "cor": 4,
    "dfk": 3,
    "id": 282,
    "name": "Giles",
-   "news": "Calf injury - Expected back 26 Dec",
+   "news": "Calf injury - 50% chance of playing",
    "pen": null,
    "second": "Giles",
-   "status": "i",
+   "status": "d",
    "team": "HUL",
    "xa": "0.83",
    "xg": "0.02"
@@ -7473,7 +7473,7 @@
    "dfk": null,
    "id": 147,
    "name": "Tosin",
-   "news": "Calf injury - Unknown return date",
+   "news": "Calf injury - Expected back 6 Jan",
    "pen": null,
    "second": "Adarabioyo",
    "status": "i",
@@ -7930,15 +7930,15 @@
    "xg": "0.00"
   },
   {
-   "chance": 0,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 601,
    "name": "Williams-Barnett",
-   "news": "Fatigue - Expected back 26 Dec",
+   "news": "",
    "pen": null,
    "second": "Williams-Barnett",
-   "status": "i",
+   "status": "a",
    "team": "TOT",
    "xa": "0.66",
    "xg": "1.19"
