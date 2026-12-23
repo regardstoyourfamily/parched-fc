@@ -91,8 +91,9 @@
   .lkt b { font-size: 17px; white-space: nowrap; }
   .lkt .tag { margin-left: auto; }
   .lkh { font-size: 12px; font-weight: 600; color: var(--muted); padding: 10px 0 2px; }
-  .lk { display: flex; align-items: center; gap: 8px; min-height: 30px; }
+  .lk { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 30px; }
   .lk i { width: 4px; height: 16px; border-radius: 2px; flex-shrink: 0; }
+  .lkr { margin-left: auto; display: flex; align-items: center; gap: 6px; }
   .lkn { font-size: 15px; font-weight: 600; }
   .lkc { font-size: 13px; color: var(--muted); border-top: .5px solid #3A3A3C; margin-top: 8px; padding-top: 9px; }
   .lkc b { color: var(--text); }
@@ -223,9 +224,17 @@
   }
   const pct = x => Math.round(Math.min(1, x) * 100);
   // Everything worth a yellow note on a player: a doubtful start first, then the model's own cautions
+  // (a flagged player's start chance goes in his red tag instead, so it never shows twice)
   function cautions(p, X) {
-    const k = catFor(p), i = injury(p), out = i && i.chance === 0;
-    return (k && !out && k.start_chance < CAT_DOUBT ? [`Start ${pct(k.start_chance)}%`] : []).concat(X.caution);
+    const k = catFor(p);
+    return (k && !injury(p) && k.start_chance < CAT_DOUBT ? [`Start ${pct(k.start_chance)}%`] : []).concat(X.caution);
+  }
+  // One red tag per flagged player: Out, Suspended, or Doubtful with his start chance (FPL's own % if FPL Cat has none)
+  function flagTag(p) {
+    const i = injury(p), k = catFor(p);
+    if (!i) return '';
+    const text = i.chance === 0 ? i.text : `Doubtful${k ? ` · Start ${pct(k.start_chance)}%` : i.chance != null ? ` · ${i.chance}%` : ''}`;
+    return `<span class="tag inj" title="${esc(i.news || '')}">${esc(text)}</span>`;
   }
   const catCredit = () => CAT && CAT.gw === L.gw
     ? `<p class="why" style="padding:12px 20px 0;font-size:12px"><a href="https://fplcat.com" target="_blank" rel="noopener" style="color:var(--muted)">Projections: FPL Cat model</a>. Start chances only, on trial and not used in xSC. Shown when under ${pct(CAT_DOUBT)}%.</p>` : '';
@@ -368,10 +377,9 @@
       ? `Fixture v ${p.club}'s usual: goals ×${X.m.goals.toFixed(2)}, actions ×${X.m.acts.toFixed(2)}, defensive work ×${X.m.def.toFixed(2)}${p.pos === 'GK' ? `, saves ×${X.m.saves.toFixed(2)}` : ''}.`
       : 'No team baseline yet, so no fixture adjustment to actions.';
     return `<details class="row"><summary><div class="edge" style="background:${color(p.club)}"></div><div class="body">
-      <div class="top"><span class="name">${esc(p.name)}</span><span class="club">${p.club}</span>
-      ${inj ? `<span class="tag inj" title="${esc(inj.news || '')}">${esc(inj.text)}</span>` : ''}<span class="grow"></span></div>
+      <div class="top"><span class="name">${esc(p.name)}</span><span class="club">${p.club}</span></div>
       <div class="stats"><span class="fix">${esc(c.fix)}</span><span>${m.join(' · ')}</span></div>
-      <div class="stats" style="font-size:12px">${c.ko ? `<span>${esc(c.ko)}</span>` : ''}${warn.map(t => `<span style="color:#FFD60A">${esc(t)}</span>`).join('')}</div>
+      <div class="stats" style="font-size:12px;align-items:center">${c.ko ? `<span>${esc(c.ko)}</span>` : ''}${flagTag(p)}${warn.map(t => `<span style="color:#FFD60A">${esc(t)}</span>`).join('')}</div>
       ${tagHtml ? `<div class="tags">${tagHtml}</div>` : ''}
     </div><div class="xsc"><b>${X.x.toFixed(1)}</b><small>xSC</small></div></summary>
     <div class="bd">${bd}<span style="color:var(--text);font-weight:600">xSC</span><b>${X.x.toFixed(1)}</b>
@@ -539,9 +547,8 @@
       ? `<div class="callout"><b>${next.what} in ${until(next.t - now)}</b><p>${esc(dayTime(next.t))}${names(next.s) ? ` · ${esc(names(next.s))}` : ' · Opponent players only'}</p></div>`
       : S.length ? '<div class="callout"><b>Everyone is locked</b><p>No more changes this gameweek.</p></div>' : '<div class="callout"><b>No kick-off times yet</b><p>They appear after the next 4-hourly update.</p></div>';
     const row = ({ p, on }) => {
-      const inj = injury(p), warn = cautions(p, xsc(p)).filter(t => t.startsWith('Start '));
-      return `<div class="lk"><i style="background:${color(p.club)}"></i><span class="lkn"${on ? '' : ' style="color:var(--muted);font-weight:500"'}>${esc(p.name)}</span><span class="club">${p.club} ${esc((L.clubs[p.club] || {}).fix || '')}</span><span class="grow"></span>
-        ${warn.map(t => `<span style="color:#FFD60A;font-size:12px;white-space:nowrap">${esc(t)}</span>`).join('')}${inj ? `<span class="tag inj">${esc(inj.text)}</span>` : ''}${on ? '' : '<span class="tag sp">Bench</span>'}</div>`;
+      const warn = cautions(p, xsc(p)).filter(t => t.startsWith('Start '));
+      return `<div class="lk"><i style="background:${color(p.club)}"></i><span class="lkn"${on ? '' : ' style="color:var(--muted);font-weight:500"'}>${esc(p.name)}</span><span class="club">${p.club} ${esc((L.clubs[p.club] || {}).fix || '')}</span><span class="lkr">${warn.map(t => `<span style="color:#FFD60A;font-size:12px;white-space:nowrap">${esc(t)}</span>`).join('')}${flagTag(p)}${on ? '' : '<span class="tag sp">Bench</span>'}</span></div>`;
     };
     const sorted = a => a.slice().sort((x, y) => (y.on - x.on) || ORDER[x.p.pos] - ORDER[y.p.pos]);
     const cards = S.map(s => {
@@ -655,10 +662,9 @@
   const CLS_COL = { 'STREAMER': '#64D2FF', 'STRONG ADD': '#30D158', 'SPECULATIVE ADD': '#FFD60A', 'WATCHLIST': '#98989F' };
   const clsTag = c => `<span class="tag" style="color:${CLS_COL[c]};border:1px solid ${CLS_COL[c]}55">${c}</span>`;
   function cardHead(p, cls) {
-    const inj = injury(p);
     const tags = (L.live ? solioTags(p) : []).map(t => `<span class="tag solio">${esc(t)}</span>`).concat(setPieces(p).map(t => `<span class="tag sp">${esc(t)}</span>`)).join('');
     return `<div class="top" style="flex-wrap:wrap"><span class="name" style="font-size:17px;font-weight:700">${esc(p.name)}</span><span class="club">${p.club} · ${p.pos}</span>
-        ${inj ? `<span class="tag inj">${esc(inj.text)}</span>` : ''}<span class="grow"></span>${clsTag(cls)}</div>${tags ? `<div class="tags">${tags}</div>` : ''}`;
+        ${flagTag(p)}<span class="grow"></span>${clsTag(cls)}</div>${tags ? `<div class="tags">${tags}</div>` : ''}`;
   }
 
   function watch() {
@@ -675,7 +681,7 @@
     </div></div>`;
     }).join('') || `<p class="why" style="padding:0 4px">Nobody beats our weakest starter by a full point this week. Hold.${near ? ` Closest: ${esc(near.p.name)} ${near.X.x.toFixed(1)} v ${esc(near.w.name)} ${near.w.X.x.toFixed(1)} (${near.gain >= 0 ? '+' : '−'}${Math.abs(near.gain).toFixed(1)}).` : ''}</p>`;
     const eCards = E.map(({ p, badges, rc, w, gap, cls }) => {
-      const k = catFor(p), doubt = k && k.start_chance < CAT_DOUBT ? `<span class="tag" style="color:${BADGE};background:#2C2C2E">Start ${pct(k.start_chance)}%</span>` : '';
+      const k = catFor(p), doubt = k && !injury(p) && k.start_chance < CAT_DOUBT ? `<span class="tag" style="color:${BADGE};background:#2C2C2E">Start ${pct(k.start_chance)}%</span>` : '';
       const run = rc ? `<div class="run">${rc.fx.map(f => `<span>${f.home ? 'v' : '@'} ${esc(f.opp)}</span>`).join('')}</div>` : '';
       return `<div class="card"><div class="edge" style="background:${color(p.club)}"></div><div class="body">
       ${cardHead(p, cls)}
