@@ -1,5 +1,5 @@
 {
- "computed_at": "2026-12-24T04:45:07.939Z",
+ "computed_at": "2026-12-24T14:35:09.751Z",
  "credit": "Projections: FPL Cat model, https://fplcat.com. Trial record for our league's owned players only.",
  "gw": 17,
  "missed": [
@@ -284,7 +284,7 @@
   },
   {
    "base": 0.88,
-   "cat": 0.31,
+   "cat": 0.29,
    "club": "IPS",
    "id": 316,
    "name": "Emersonn"
@@ -445,7 +445,7 @@
   },
   {
    "base": 0.5,
-   "cat": 0.57,
+   "cat": 0.56,
    "club": "MCI",
    "id": 399,
    "name": "Cherki"
@@ -487,7 +487,7 @@
   },
   {
    "base": 0.81,
-   "cat": 0.4,
+   "cat": 0.39,
    "club": "ARS",
    "id": 8,
    "name": "Calafiori"
@@ -564,14 +564,14 @@
   },
   {
    "base": 0.5,
-   "cat": 0.88,
+   "cat": 0.89,
    "club": "AVL",
    "id": 52,
    "name": "Alysson"
   },
   {
    "base": 0.75,
-   "cat": 0.7,
+   "cat": 0.69,
    "club": "BHA",
    "id": 138,
    "name": "Kostoulas"
@@ -732,14 +732,14 @@
   },
   {
    "base": 1.0,
-   "cat": 0.94,
+   "cat": 0.93,
    "club": "IPS",
    "id": 591,
    "name": "Enciso"
   },
   {
    "base": 0.75,
-   "cat": 0.83,
+   "cat": 0.82,
    "club": "HUL",
    "id": 286,
    "name": "Belloumi"
@@ -851,7 +851,7 @@
   },
   {
    "base": 0.94,
-   "cat": 0.62,
+   "cat": 0.63,
    "club": "BOU",
    "id": 67,
    "name": "Rayan"
@@ -914,7 +914,7 @@
   },
   {
    "base": 0.94,
-   "cat": 0.91,
+   "cat": 0.9,
    "club": "BOU",
    "id": 68,
    "name": "Tavernier"
@@ -928,7 +928,7 @@
   },
   {
    "base": 0.38,
-   "cat": 0.84,
+   "cat": 0.85,
    "club": "CHE",
    "id": 165,
    "name": "Pedro"
@@ -956,7 +956,7 @@
   },
   {
    "base": 0.19,
-   "cat": 0.59,
+   "cat": 0.58,
    "club": "CHE",
    "id": 157,
    "name": "Estêvão"

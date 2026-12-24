@@ -1,6 +1,6 @@
 {
- "fetched": "25 Dec 12:18am",
- "fetched_utc": "2026-12-24T13:18:33Z",
+ "fetched": "25 Dec 4:00am",
+ "fetched_utc": "2026-12-24T17:00:39Z",
  "gw": 17,
  "kickoffs": {
   "ARS": "Mon 6:00am",
@@ -3884,15 +3884,15 @@
    "xg": "1.73"
   },
   {
-   "chance": 75,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 262,
    "name": "Smith Rowe",
-   "news": "Hip injury - 75% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Smith Rowe",
-   "status": "d",
+   "status": "a",
    "team": "FUL",
    "xa": "0.02",
    "xg": "0.06"
@@ -4066,15 +4066,15 @@
    "xg": "0.08"
   },
   {
-   "chance": 75,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 635,
    "name": "Larsson",
-   "news": "Muscular injury - 75% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Larsson",
-   "status": "d",
+   "status": "a",
    "team": "FUL",
    "xa": "0.32",
    "xg": "0.73"
@@ -4682,15 +4682,15 @@
    "xg": "0.54"
   },
   {
-   "chance": 75,
+   "chance": 100,
    "cor": 1,
    "dfk": 2,
    "id": 305,
    "name": "Davis",
-   "news": "Illness - 75% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Davis",
-   "status": "d",
+   "status": "a",
    "team": "IPS",
    "xa": "0.90",
    "xg": "1.94"
@@ -4850,15 +4850,15 @@
    "xg": "0.00"
   },
   {
-   "chance": 75,
+   "chance": 100,
    "cor": 6,
    "dfk": null,
    "id": 318,
    "name": "Philogene",
-   "news": "Illness - 75% chance of playing",
+   "news": "",
    "pen": 3,
    "second": "Philogene",
-   "status": "d",
+   "status": "a",
    "team": "IPS",
    "xa": "0.13",
    "xg": "0.25"
