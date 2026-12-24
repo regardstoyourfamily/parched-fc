@@ -1,5 +1,5 @@
 {
- "computed_at": "2026-12-23T19:25:08.943Z",
+ "computed_at": "2026-12-24T04:45:07.939Z",
  "credit": "Projections: FPL Cat model, https://fplcat.com. Trial record for our league's owned players only.",
  "gw": 17,
  "missed": [
@@ -949,7 +949,7 @@
   },
   {
    "base": 0.62,
-   "cat": 0.79,
+   "cat": 0.8,
    "club": "ARS",
    "id": 557,
    "name": "Tzolis"
