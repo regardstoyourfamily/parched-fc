@@ -1,5 +1,5 @@
 {
- "computed_at": "2026-12-24T14:35:09.751Z",
+ "computed_at": "2026-12-25T04:45:07.314Z",
  "credit": "Projections: FPL Cat model, https://fplcat.com. Trial record for our league's owned players only.",
  "gw": 17,
  "missed": [
@@ -60,14 +60,14 @@
   },
   {
    "base": 1,
-   "cat": 0.95,
+   "cat": 0.96,
    "club": "BHA",
    "id": 127,
    "name": "Gómez"
   },
   {
    "base": 0.56,
-   "cat": 0.74,
+   "cat": 0.75,
    "club": "BOU",
    "id": 69,
    "name": "Scott"
@@ -277,7 +277,7 @@
   },
   {
    "base": 0.62,
-   "cat": 0.44,
+   "cat": 0.43,
    "club": "MUN",
    "id": 428,
    "name": "Cunha"
@@ -487,7 +487,7 @@
   },
   {
    "base": 0.81,
-   "cat": 0.39,
+   "cat": 0.38,
    "club": "ARS",
    "id": 8,
    "name": "Calafiori"
@@ -550,7 +550,7 @@
   },
   {
    "base": 0.62,
-   "cat": 0.41,
+   "cat": 0.4,
    "club": "BRE",
    "id": 94,
    "name": "Schade"
@@ -641,7 +641,7 @@
   },
   {
    "base": 1,
-   "cat": 0.84,
+   "cat": 0.83,
    "club": "BOU",
    "id": 79,
    "name": "Evanilson"
@@ -921,14 +921,14 @@
   },
   {
    "base": 0.44,
-   "cat": 0.78,
+   "cat": 0.79,
    "club": "TOT",
    "id": 515,
    "name": "Maddison"
   },
   {
    "base": 0.38,
-   "cat": 0.85,
+   "cat": 0.86,
    "club": "CHE",
    "id": 165,
    "name": "Pedro"
