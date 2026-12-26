@@ -1,6 +1,6 @@
 {
- "fetched": "26 Dec 10:37pm",
- "fetched_utc": "2026-12-26T11:37:56Z",
+ "fetched": "27 Dec 12:04am",
+ "fetched_utc": "2026-12-26T13:04:40Z",
  "gw": 17,
  "kickoffs": {
   "ARS": "Mon 6:00am",
@@ -479,7 +479,7 @@
    "status": "a",
    "team": "AVL",
    "xa": "0.74",
-   "xg": "0.21"
+   "xg": "0.29"
   },
   {
    "chance": 100,
@@ -590,7 +590,7 @@
    "second": "Buendía Stati",
    "status": "a",
    "team": "AVL",
-   "xa": "1.80",
+   "xa": "2.06",
    "xg": "2.15"
   },
   {
@@ -618,7 +618,7 @@
    "second": "McGinn",
    "status": "a",
    "team": "AVL",
-   "xa": "2.38",
+   "xa": "2.41",
    "xg": "3.55"
   },
   {
@@ -697,10 +697,10 @@
    "dfk": null,
    "id": 52,
    "name": "Alysson",
-   "news": "",
+   "news": "Unspecified injury - 75% chance of playing",
    "pen": null,
    "second": "da Rocha dos Santos",
-   "status": "a",
+   "status": "d",
    "team": "AVL",
    "xa": "0.21",
    "xg": "2.57"
@@ -716,8 +716,8 @@
    "second": "Manzambi",
    "status": "a",
    "team": "AVL",
-   "xa": "2.16",
-   "xg": "2.69"
+   "xa": "2.40",
+   "xg": "2.76"
   },
   {
    "chance": 0,
@@ -787,7 +787,7 @@
    "status": "a",
    "team": "AVL",
    "xa": "1.39",
-   "xg": "6.60"
+   "xg": "7.23"
   },
   {
    "chance": 100,
@@ -5219,10 +5219,10 @@
    "dfk": null,
    "id": 336,
    "name": "Okafor",
-   "news": "Thigh injury - 50% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Okafor",
-   "status": "d",
+   "status": "a",
    "team": "LEE",
    "xa": "0.71",
    "xg": "1.40"
@@ -5266,7 +5266,7 @@
    "second": "Longstaff",
    "status": "a",
    "team": "LEE",
-   "xa": "0.70",
+   "xa": "0.71",
    "xg": "1.11"
   },
   {
@@ -5336,7 +5336,7 @@
    "second": "Ao",
    "status": "a",
    "team": "LEE",
-   "xa": "0.37",
+   "xa": "0.38",
    "xg": "2.01"
   },
   {
@@ -5434,7 +5434,7 @@
    "second": "Bard",
    "status": "a",
    "team": "LEE",
-   "xa": "0.34",
+   "xa": "0.35",
    "xg": "0.00"
   },
   {
@@ -5443,10 +5443,10 @@
    "dfk": null,
    "id": 648,
    "name": "Bahoya",
-   "news": "Groin injury - 75% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Bahoya",
-   "status": "d",
+   "status": "a",
    "team": "LEE",
    "xa": "0.03",
    "xg": "0.02"
