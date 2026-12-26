@@ -1,5 +1,5 @@
 {
- "computed_at": "2026-12-26T17:45:10.459Z",
+ "computed_at": "2026-12-26T19:40:08.774Z",
  "credit": "Projections: FPL Cat model, https://fplcat.com. Trial record for our league's owned players only.",
  "gw": 18,
  "missed": [
@@ -25,7 +25,7 @@
   },
   {
    "base": 1.0,
-   "cat": 0.96,
+   "cat": 0.95,
    "club": "NEW",
    "id": 449,
    "name": "Hall"
@@ -185,7 +185,7 @@
    "name": "Gakpo"
   },
   {
-   "base": 0.56,
+   "base": 0.62,
    "cat": 0.82,
    "club": "MCI",
    "id": 400,
@@ -283,7 +283,7 @@
    "name": "Cunha"
   },
   {
-   "base": 0.88,
+   "base": 0.66,
    "cat": 0.29,
    "club": "IPS",
    "id": 316,
@@ -325,8 +325,8 @@
    "name": "Truffert"
   },
   {
-   "base": 0.94,
-   "cat": 0.93,
+   "base": 0.0,
+   "cat": 0,
    "club": "LIV",
    "id": 358,
    "name": "Kerkez"
@@ -339,7 +339,7 @@
    "name": "Palmer"
   },
   {
-   "base": 0.94,
+   "base": 1.0,
    "cat": 0.9,
    "club": "MCI",
    "id": 481,
@@ -452,14 +452,14 @@
   },
   {
    "base": 1,
-   "cat": 0.96,
+   "cat": 0.98,
    "club": "HUL",
    "id": 290,
    "name": "Slater"
   },
   {
    "base": 0.0,
-   "cat": 0.02,
+   "cat": 0.03,
    "club": "HUL",
    "id": 295,
    "name": "McBurnie"
@@ -535,7 +535,7 @@
    "name": "McGinn"
   },
   {
-   "base": 0.75,
+   "base": 0.81,
    "cat": 0.87,
    "club": "MCI",
    "id": 155,
@@ -585,7 +585,7 @@
   },
   {
    "base": 1.0,
-   "cat": 0.95,
+   "cat": 0.97,
    "club": "HUL",
    "id": 279,
    "name": "Ajayi"
@@ -598,7 +598,7 @@
    "name": "Van Dijk"
   },
   {
-   "base": 0.94,
+   "base": 1.0,
    "cat": 0.91,
    "club": "MCI",
    "id": 388,
@@ -682,29 +682,29 @@
    "name": "Mukiele"
   },
   {
-   "base": 0.88,
-   "cat": 0.95,
+   "base": 0.66,
+   "cat": 0.89,
    "club": "HUL",
    "id": 586,
    "name": "Mendy"
   },
   {
-   "base": 0.75,
+   "base": 0.81,
    "cat": 0.83,
    "club": "MCI",
    "id": 391,
    "name": "Gvardiol"
   },
   {
-   "base": 0.0,
-   "cat": 0,
+   "base": 0.81,
+   "cat": 0.93,
    "club": "LIV",
    "id": 579,
    "name": "Araujo"
   },
   {
-   "base": 0.88,
-   "cat": 0.91,
+   "base": 0.94,
+   "cat": 0.89,
    "club": "NEW",
    "id": 445,
    "name": "Thiaw"
@@ -739,7 +739,7 @@
   },
   {
    "base": 0.81,
-   "cat": 0.83,
+   "cat": 0.91,
    "club": "HUL",
    "id": 286,
    "name": "Belloumi"
@@ -759,7 +759,7 @@
    "name": "Barcola"
   },
   {
-   "base": 0.5,
+   "base": 0.56,
    "cat": 0.5,
    "club": "MCI",
    "id": 397,
@@ -787,8 +787,8 @@
    "name": "Silva"
   },
   {
-   "base": 0.28,
-   "cat": 0.1,
+   "base": 0.62,
+   "cat": 0.64,
    "club": "NEW",
    "id": 448,
    "name": "Burn"
@@ -892,7 +892,7 @@
    "name": "Porro"
   },
   {
-   "base": 0.88,
+   "base": 0.94,
    "cat": 0.86,
    "club": "MCI",
    "id": 390,
