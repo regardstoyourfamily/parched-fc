@@ -50,3 +50,7 @@ Every time in the app shows in the device's own time zone. Kick-offs are stored 
 ## Injury swaps
 
 When FPL lists one of our XI as out, `myXI()` brings in the best legal cover. `hold_gameweek()` in refresh.py keeps the current gameweek until its last kick-off, even if Solio has moved on.
+
+## Edit XI
+
+On Lineup and Lockout. Saves his real SuperCoach XI in the browser (`pfc-xi`), per device and per gameweek. While set, `myXI()` returns it untouched, so Lineup, Lockout and the Opponent margin all follow it. Comparisons only show for players who haven't locked.

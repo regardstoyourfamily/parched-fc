@@ -93,6 +93,15 @@
   .cmp summary small { display: block; font-size: 12px; font-weight: 600; color: var(--orange); }
   .cmp summary span { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 16px; }
   .cmp[open] summary svg { transform: rotate(180deg); }
+  .ebtn { font: inherit; font-size: 14px; font-weight: 600; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #48484A; background: #2C2C2E; color: var(--text); cursor: pointer; }
+  main { position: relative; }
+  .etop { position: absolute; right: 20px; top: calc(38px + env(safe-area-inset-top)); }
+  .ebtn.go { background: var(--orange); border-color: var(--orange); color: #000; }
+  .ebtn:disabled { opacity: .4; }
+  .erow { font: inherit; color: var(--text); background: none; border: 0; border-bottom: .5px solid #3A3A3C; width: 100%; min-height: 48px; padding: 0 14px; display: flex; align-items: center; gap: 8px; text-align: left; cursor: pointer; }
+  .erow:last-child { border-bottom: 0; }
+  .erow i { width: 4px; height: 18px; border-radius: 2px; }
+  .ebar { position: sticky; bottom: calc(64px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 8px; margin: 16px 12px 0; padding: 10px 12px; background: #1C1C1E; border: 1px solid #3A3A3C; border-radius: 14px; font-size: 14px; font-weight: 600; }
   .lks { background: var(--card); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
   .lkt { display: flex; align-items: center; gap: 22px; padding-bottom: 10px; border-bottom: .5px solid #3A3A3C; }
   .lkt small { display: block; font-size: 12px; color: var(--muted); }
@@ -436,6 +445,8 @@
   // Our XI: my pick (or the statistical XI), then the best legal swap for anyone who's out.
   // "Out" comes from FPL's injury feed only.
   function myXI() {
+    const set = savedXI();
+    if (set) return { xi: set, base: set, mine: true, set: true, swaps: [], stuck: [] };  // his real team: never second-guess it
     const N = D.notes, byName = Object.fromEntries(D.squad.map(p => [p.name, p]));
     const pick = N && N.gw === L.gw ? N.xi.map(n => byName[n]).filter(Boolean) : [];
     const mine = pick.length === 11;
@@ -472,7 +483,14 @@
     const byName = Object.fromEntries(D.squad.map(p => [p.name, Object.assign({}, p, { X: xsc(p) })]));
     const M = myXI(), moved = M.swaps.length || M.stuck.length;
     let rec = A.xi, source = 'numbers', card = '';
-    if (moved) {
+    const open = p => !(Date.parse((L.clubs[p.club] || {}).at || '') <= Date.now());  // comparisons only matter while both can still move
+    if (editing) return header('Edit XI', `GW${L.gw} · match your SuperCoach team`) + editor();
+    if (M.set) {
+      rec = M.xi.map(p => byName[p.name]); source = 'set';
+      const has = new Set(rec.map(p => p.name)), num = new Set(A.xi.map(p => p.name));
+      const ins = A.xi.filter(p => !has.has(p.name) && open(p)), outs = rec.filter(p => !num.has(p.name) && open(p));
+      card = ins.map(np => [np, outs.find(m => m.pos === np.pos)]).filter(x => x[1]).map(([np, mp]) => pairLine('The numbers v my XI', np, mp, esc(explain(np, mp)))).join('');
+    } else if (moved) {
       rec = M.xi.map(p => byName[p.name]); source = M.mine ? 'mine' : 'numbers'; card = swapCard(M);
     } else if (N && N.gw === L.gw) {
       const mine = N.xi.map(n => byName[n]).filter(Boolean);
@@ -483,12 +501,12 @@
       if (out.length) {
         card = `<div class="callout"><b>My pick needs updating</b><p>${esc(out.map(p => p.name).join(', '))} now flagged out, so the XI below is the statistical one until I revise it.</p></div>`;
       } else if (numOnly.length) {
-        const pairs = numOnly.map(np => [np, myOnly.find(m => m.pos === np.pos) || myOnly[0]]).filter(x => x[1]);
+        const pairs = numOnly.map(np => [np, myOnly.find(m => m.pos === np.pos) || myOnly[0]]).filter(x => x[1] && open(x[0]) && open(x[1]));
         card = pairs.map(([np, mp]) => pairLine('The numbers v my pick', np, mp, noteFits(N.closeCall, np, mp)
           ? `<b style="display:inline;color:var(--orange)">My reasoning:</b> ${esc(N.closeCall)}` : esc(explain(np, mp)))).join('');
       } else {
         const t = A.tight;
-        if (t) card = pairLine('Close call · the numbers agree', t.s, t.b, esc(noteFits(N.closeCall, t.s, t.b) ? N.closeCall : explain(t.s, t.b)));
+        if (t && open(t.s) && open(t.b)) card = pairLine('Close call · the numbers agree', t.s, t.b, esc(noteFits(N.closeCall, t.s, t.b) ? N.closeCall : explain(t.s, t.b)));
       }
     } else if (A.tight) {
       card = pairLine('Tightest call', A.tight.s, A.tight.b, esc(explain(A.tight.s, A.tight.b)));
@@ -505,11 +523,11 @@
     const tiles = `<div class="tiles"><div class="tile"><small>Cautions</small><b style="color:${counts.easy ? '#FFD60A' : 'var(--text)'}">${counts.easy}</b></div>
        <div class="tile"><small>Solio tags</small><b style="color:var(--orange)">${counts.tags}</b></div>
        <div class="tile"><small>Flagged</small><b style="color:${counts.flags ? '#FF6961' : 'var(--text)'}">${counts.flags}</b></div></div>`;
-    const badge = source === 'mine'
+    const badge = source === 'set' ? `<span class="tag solio" style="margin-left:6px">My XI</span>` : source === 'mine'
       ? `<span class="tag solio" style="margin-left:6px">My pick</span>`
       : `<span class="tag sp" style="margin-left:6px">Statistical</span>`;
     const total = rec.reduce((t, p) => t + xsc(p).x, 0);
-    return header('Lineup', `GW${L.gw} · ${shape(rec)} · ${total.toFixed(1)} xSC ${badge}`, updatedLine()) + staleBanner() + tiles + card + xiHtml + benchHtml + catCredit();
+    return header('Lineup', `GW${L.gw} · ${shape(rec)} · ${total.toFixed(1)} xSC ${badge}`, updatedLine()) + staleBanner() + editBtn() + tiles + card + xiHtml + benchHtml + catCredit();
   }
 
   // ---------- Opponent: their best XI on the same xSC numbers ----------
@@ -535,6 +553,46 @@
   };
   let oppSel = null;
   try { oppSel = localStorage.getItem('pfc-opp'); } catch (e) { /* storage unavailable */ }
+  // ---------- Edit XI: his real SuperCoach team, kept on this device for this gameweek ----------
+  let editing = null;  // set of starting player ids while the editor is open
+  let xiMem = null;
+  function savedXI() {
+    let m = xiMem;
+    try { m = JSON.parse(localStorage.getItem('pfc-xi') || 'null') || m; } catch (e) { /* storage unavailable */ }
+    if (!m || m.gw !== L.gw || !Array.isArray(m.ids)) return null;
+    const xi = D.squad.filter(p => m.ids.includes(p.id));
+    return xi.length === 11 ? xi : null;  // squad has changed since: go back to the suggested XI
+  }
+  function keepXI(ids) {
+    xiMem = ids ? { gw: L.gw, ids } : null;
+    try { if (ids) localStorage.setItem('pfc-xi', JSON.stringify(xiMem)); else localStorage.removeItem('pfc-xi'); } catch (e) { /* storage unavailable */ }
+  }
+  const editBtn = () => `<button type="button" class="ebtn etop" data-ed="open">Edit XI</button>`;
+  const legalXI = xi => xi.length === 11 && xi.filter(p => p.pos === 'GK').length === 1 && D.formations.includes(shape(xi));
+  function editor() {
+    const xi = D.squad.filter(p => editing.has(p.id)), ok = legalXI(xi);
+    const rows = GROUPS.map(([label, pos]) => `<div class="section"><div class="label">${label}</div><div class="list">${D.squad.filter(p => p.pos === pos).map(p => {
+      const c = L.clubs[p.club] || {}, on = editing.has(p.id), locked = Date.parse(c.at || '') <= Date.now();
+      return `<button type="button" class="erow" data-ed="${p.id}" aria-pressed="${on}"><i style="background:${color(p.club)}"></i><span class="lkn"${on ? '' : ' style="color:var(--muted);font-weight:500"'}>${esc(p.name)}</span><span class="club">${p.club}${c.ko ? ` · ${locked ? 'Locked' : esc(c.ko)}` : ''}</span><span class="grow"></span><span class="tag ${on ? 'solio' : 'sp'}">${on ? 'Starting' : 'Bench'}</span></button>`;
+    }).join('')}</div></div>`).join('');
+    const note = ok ? shape(xi) : xi.length !== 11 ? `${xi.length} of 11 picked` : 'Not a legal formation';
+    return `<p class="why" style="padding:12px 20px 0">Tap a player to move him between starting and bench.</p>${rows}
+      <div class="ebar"><span style="color:${ok ? 'var(--text)' : '#FFD60A'}">${note}</span><span class="grow"></span>${savedXI() ? '<button type="button" class="ebtn" data-ed="reset">Use suggested</button>' : ''}<button type="button" class="ebtn" data-ed="cancel">Cancel</button><button type="button" class="ebtn go" data-ed="save"${ok ? '' : ' disabled'}>Save</button></div>`;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-ed]');
+    if (!b) return;
+    const a = b.dataset.ed;
+    if (a === 'open') editing = new Set(myXI().xi.map(p => p.id));
+    else if (a === 'cancel') editing = null;
+    else if (a === 'reset') { keepXI(null); editing = null; }
+    else if (a === 'save') { if (!legalXI(D.squad.filter(p => editing.has(p.id)))) return; keepXI([...editing]); editing = null; }
+    else { const p = D.squad.find(x => String(x.id) === a); if (p) editing[editing.has(p.id) ? 'delete' : 'add'](p.id); }
+    show(true);
+    if (['open', 'cancel', 'reset', 'save'].includes(a)) window.scrollTo(0, 0);
+  });
+  window.addEventListener('hashchange', () => { editing = null; });
+
   const myRecTotal = () => myXI().xi.reduce((t, p) => t + xsc(p).x, 0);
   function currentOpp() {
     const ids = rivals();
@@ -572,6 +630,7 @@
     return D.formations.includes(shape(xi.filter(p => p.id !== s.id).concat(b)));
   }
   function lockout() {
+    if (editing) return header('Edit XI', `GW${L.gw} · match your SuperCoach team`) + editor();
     const now = Date.now(), { id } = currentOpp();
     const xi = recXI(), ids = new Set(xi.map(p => p.id));
     const bench = D.squad.filter(p => !ids.has(p.id));
@@ -599,7 +658,7 @@
       return `<div class="lk"><i style="background:${color(p.club)}"></i><span class="lkn"${on ? '' : ' style="color:var(--muted);font-weight:500"'}>${esc(p.name)}</span><span class="club">${p.club} ${esc((L.clubs[p.club] || {}).fix || '')}</span><span class="lkr">${warn.map(t => `<span style="color:#FFD60A;font-size:12px;white-space:nowrap">${esc(t)}</span>`).join('')}${flagTag(p)}${on ? '' : '<span class="tag sp">Bench</span>'}</span></div>`;
     };
     const sorted = a => a.slice().sort((x, y) => (y.on - x.on) || ORDER[x.p.pos] - ORDER[y.p.pos]);
-    const cards = S.map(s => {
+    const cards = S.filter(s => now < s.ko).concat(S.filter(s => now >= s.ko)).map(s => {  // what's still to come first
       const locked = now >= s.ko, news = !locked && now >= s.news;
       const mine = s.us.filter(x => x.on).map(x => x.p);
       let cover = '';
@@ -614,9 +673,9 @@
         ${block('Parched FC', s.us)}${block(teamName(id), s.them)}${cover}</div>`;
     }).join('');
     const foot = `<p class="why" style="padding:16px 20px 0;font-size:12px">Team news = ${NEWS_MIN} minutes before kick-off. Players lock at their own kick-off. The app doesn't pull the actual line-ups, so check them before you swap. The opponent's starters are their best XI on our model, not their confirmed pick. Bench cover counts legal swaps you can still make yourself, not the auto-emergency.${noTime.length ? ` No kick-off time: ${esc(noTime.join(', '))}.` : ''}</p>`;
-    return header('Lockout', `GW${L.gw} · Times in ${esc(zoneName())}`, updatedLine()) + staleBanner() + top + `<div class="section">${cards}</div>` + foot + catCredit();
+    return header('Lockout', `GW${L.gw} · Times in ${esc(zoneName())}`, updatedLine()) + staleBanner() + top + editBtn() + `<div class="section">${cards}</div>` + foot + catCredit();
   }
-  setInterval(() => { if (location.hash === '#lockout' && document.visibilityState === 'visible') show(true); }, 30000);
+  setInterval(() => { if (location.hash === '#lockout' && !editing && document.visibilityState === 'visible') show(true); }, 30000);
 
   // ---------- Players to watch: this week's streamers, then emerging players ----------
   let filter = 'All';
