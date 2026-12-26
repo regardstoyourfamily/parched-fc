@@ -447,14 +447,14 @@
     const base = mine ? pick : autoLineup().xi.map(p => byName[p.name]);
     useMarks = true;
     const ko = p => Date.parse((L.clubs[p.club] || {}).at || '') || Infinity;
-    const outAt = p => { const i = injury(p); return i && i.chance === 0 ? marked(p) || 1 : 0; };
+    // Left out means left out from the team sheet, so a mark made after he locked still counts from just before he locked
+    const outAt = p => { const i = injury(p); return i && i.chance === 0 ? Math.min(marked(p) || 1, ko(p) - 1) : 0; };
     let xi = base.slice();
     const swaps = [], stuck = [];
     for (let n = 0; n < 11; n++) {
       const o = xi.filter(p => outAt(p) && !stuck.some(x => x.p === p)).sort((x, y) => outAt(x) - outAt(y))[0];
       if (!o) break;
       const t = outAt(o);
-      if (t >= ko(o)) { stuck.push({ p: o, late: true }); continue; }
       const options = D.squad.filter(b => !xi.includes(b) && !swaps.some(w => w.out === b) && !(outAt(b) && outAt(b) <= t) && ko(b) > t && canCover(xi, o, b))
         .map(b => { useMarks = false; const x = xsc(b).x; useMarks = true; return { b, x }; }).sort((x, y) => y.x - x.x);  // as things stood when the news landed
       if (!options.length) { stuck.push({ p: o }); continue; }
@@ -469,8 +469,8 @@
     const lines = live.map(w => {
       const c = L.clubs[w.in.club] || {}, news = Date.parse(c.at || '') - NEWS_MIN * 60000;
       return `<p style="margin-top:8px"><strong>${esc(w.out.name)} out, ${esc(w.in.name)} in.</strong> ${esc(w.in.name)} is the best legal cover at ${xsc(w.in).x.toFixed(1)} xSC.${w.next.length ? ` Next: ${w.next.map(o => `${esc(o.b.name)} ${o.x.toFixed(1)}`).join(', ')}.` : ''}
-        ${now < w.ko ? ` Make the swap in SuperCoach before he locks, ${dayTime(w.ko)}.` : ` ${esc(w.out.name)} has locked.`}${news > now ? ` ${esc(w.in.name)}'s own team news is ${dayTime(news)}.` : ''}</p>`;
-    }).concat(M.stuck.map(x => `<p style="margin-top:8px"><strong>${esc(x.p.name)} is out${x.late ? ', but he had already locked' : ' with no bench swap left'}.</strong> ${x.late ? 'Only the auto-emergency can cover him.' : 'Your options are a free agent who hasn\'t locked, or the auto-emergency.'}</p>`));
+        ${now < w.ko ? ` Make the swap in SuperCoach before he locks, ${dayTime(w.ko)}.` : ` ${esc(w.out.name)} has locked, so if you didn't swap him in time, only the auto-emergency can cover him.`}${news > now ? ` ${esc(w.in.name)}'s own team news is ${dayTime(news)}.` : ''}</p>`;
+    }).concat(M.stuck.map(x => `<p style="margin-top:8px"><strong>${esc(x.p.name)} is out with no bench swap left.</strong> ${now < Date.parse((L.clubs[x.p.club] || {}).at || '') ? 'Your options are a free agent who hasn\'t locked, or the auto-emergency.' : 'He has locked, so only the auto-emergency can cover him.'}</p>`));
     return `<div class="callout"><b>Team news swap</b>${lines.join('')}</div>`;
   }
   function lineup() {
@@ -626,7 +626,7 @@
         ${block('Parched FC', s.us)}${block(teamName(id), s.them)}${cover}</div>`;
     }).join('');
     const foot = `<p class="why" style="padding:16px 20px 0;font-size:12px">Team news = ${NEWS_MIN} minutes before kick-off. Players lock at their own kick-off. The app doesn't pull the actual line-ups: when they land, tap Not in? on anyone left out and the best XI updates. Marks stay on this device. The opponent's starters are their best XI on our model, not their confirmed pick. Bench cover counts legal swaps you can still make yourself, not the auto-emergency.${noTime.length ? ` No kick-off time: ${esc(noTime.join(', '))}.` : ''}</p>`;
-    return header('Lockout', `GW${L.gw} · Times in ${esc(zoneName())}`, updatedLine()) + staleBanner() + top + `<div class="section">${cards}</div>` + foot + catCredit();
+    return header('Lockout', `GW${L.gw} · Times in ${esc(zoneName())}`, updatedLine()) + staleBanner() + top + (M => M.swaps.length || M.stuck.length ? swapCard(M) : '')(myXI()) + `<div class="section">${cards}</div>` + foot + catCredit();
   }
   setInterval(() => { if (location.hash === '#lockout' && document.visibilityState === 'visible') show(true); }, 30000);
 
