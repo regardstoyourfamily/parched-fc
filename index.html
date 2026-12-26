@@ -85,6 +85,14 @@
   .bd { padding: 0 14px 12px 16px; font-size: 13px; color: var(--muted); display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; }
   .bd b { color: var(--text); font-weight: 600; text-align: right; }
   .bd .note { grid-column: 1 / -1; font-size: 12px; padding-top: 4px; }
+  .cmp { padding: 0; }
+  .cmp[open] { padding-bottom: 14px; }
+  .cmp > *:not(summary) { margin-left: 14px; margin-right: 14px; }
+  .cmp summary { list-style: none; cursor: pointer; padding: 10px 14px; }
+  .cmp summary::-webkit-details-marker { display: none; }
+  .cmp summary small { display: block; font-size: 12px; font-weight: 600; color: var(--orange); }
+  .cmp summary span { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 16px; }
+  .cmp[open] summary svg { transform: rotate(180deg); }
   .lks { background: var(--card); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
   .lkt { display: flex; align-items: center; gap: 22px; padding-bottom: 10px; border-bottom: .5px solid #3A3A3C; }
   .lkt small { display: block; font-size: 12px; color: var(--muted); }
@@ -342,7 +350,7 @@
         let t = `${p.name} is ${i.chance}% to play${why ? ` (${why})` : ''}. Fully fit he'd be ${f.toFixed(1)}, ${Math.abs(f - x) < 0.05 ? 'level with' : f > x ? 'ahead of' : 'still behind'} ${o.name}'s ${x.toFixed(1)}.`;
         if (at && oAt && f > x) {
           const news = Date.parse(at) - NEWS_MIN * 60000;
-          t += news < Date.parse(oAt) ? ` His team news is ${dayTime(news)}, before ${o.name} locks, so you can wait.` : ` ${o.name} locks before his team news (${dayTime(news)}), so you can't wait.`;
+          if (news > Date.now()) t += news < Date.parse(oAt) ? ` His team news is ${dayTime(news)}, before ${o.name} locks, so you can wait.` : ` ${o.name} locks before his team news (${dayTime(news)}), so you can't wait.`;
         }
         return t;
       }
@@ -401,6 +409,14 @@
   function shape(xi) {
     const n = pos => xi.filter(p => p.pos === pos).length;
     return `${n('DEF')}-${n('MID')}-${n('FWD')}`;
+  }
+  // A comparison on one line; tap for the table and the reasoning
+  const cmpOpen = new Set();
+  document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.cmp; if (k) cmpOpen[e.target.open ? 'add' : 'delete'](k); }, true);
+  function pairLine(label, a, b, extra) {
+    const gap = a.X.x - b.X.x, w = gap >= 0 ? a : b, l = gap >= 0 ? b : a, key = `${w.name}|${l.name}`;
+    return `<details class="callout cmp" data-cmp="${esc(key)}"${cmpOpen.has(key) ? ' open' : ''}><summary><small>${esc(label)}</small><span><strong>${esc(w.name)} over ${esc(l.name)}, +${Math.abs(gap).toFixed(1)}</strong>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#98989F" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>${compareCard(a, b)}${extra ? `<p style="margin-top:10px">${extra}</p>` : ''}</details>`;
   }
   function compareCard(numP, myP) {
     const xa = xsc(numP), xb = xsc(myP);
@@ -468,19 +484,14 @@
         card = `<div class="callout"><b>My pick needs updating</b><p>${esc(out.map(p => p.name).join(', '))} now flagged out, so the XI below is the statistical one until I revise it.</p></div>`;
       } else if (numOnly.length) {
         const pairs = numOnly.map(np => [np, myOnly.find(m => m.pos === np.pos) || myOnly[0]]).filter(x => x[1]);
-        card = `<div class="callout"><b>The numbers v my pick</b>
-          <p>The statistical XI (${shape(A.xi)}, ${A.total.toFixed(1)} xSC) starts ${esc(numOnly.map(p => p.name).join(', '))}. I'm starting ${esc(myOnly.map(p => p.name).join(', '))}.</p>
-          ${pairs.map(([np, mp]) => compareCard(np, mp)).join('')}
-          ${pairs.map(([np, mp]) => noteFits(N.closeCall, np, mp)
-            ? `<p style="margin-top:10px"><b style="display:inline;color:var(--orange)">My reasoning:</b> ${esc(N.closeCall)}</p>`
-            : (t => t ? `<p style="margin-top:10px">${esc(t)}</p>` : '')(explain(np, mp))).join('')}
-          </div>`;
+        card = pairs.map(([np, mp]) => pairLine('The numbers v my pick', np, mp, noteFits(N.closeCall, np, mp)
+          ? `<b style="display:inline;color:var(--orange)">My reasoning:</b> ${esc(N.closeCall)}` : esc(explain(np, mp)))).join('');
       } else {
-        const t = A.tight, txt = !t ? N.closeCall : noteFits(N.closeCall, t.s, t.b) ? N.closeCall : explain(t.s, t.b);
-        card = `<div class="callout"><b>Close call · the numbers agree</b>${t ? compareCard(t.s, t.b) : ''}${txt ? `<p style="margin-top:10px">${esc(txt)}</p>` : ''}</div>`;
+        const t = A.tight;
+        if (t) card = pairLine('Close call · the numbers agree', t.s, t.b, esc(noteFits(N.closeCall, t.s, t.b) ? N.closeCall : explain(t.s, t.b)));
       }
     } else if (A.tight) {
-      card = `<div class="callout"><b>Tightest call</b><p>${esc(A.tight.s.name)} edges ${esc(A.tight.b.name)} by ${A.tight.gap.toFixed(1)} xSC for the last ${A.tight.s.pos} spot, mainly on ${esc(drivers(A.tight.s, A.tight.b))}.</p>${compareCard(A.tight.s, A.tight.b)}</div>`;
+      card = pairLine('Tightest call', A.tight.s, A.tight.b, esc(explain(A.tight.s, A.tight.b)));
     }
     const recSet = new Set(rec.map(p => p.name));
     const bench = D.squad.filter(p => !recSet.has(p.name)).sort((a, b) => ORDER[a.pos] - ORDER[b.pos]);
