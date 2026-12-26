@@ -109,7 +109,7 @@ def main():
     return header('Squads', `GW${{L.gw}} · ${{A.f}} · ${{A.total.toFixed(1)}} xSC`, updatedLine()) + staleBanner() + pick + tiles + card + xi + bench + foot + catCredit();
   }}
   const el = document.getElementById('squads');
-  const show = () => {{ if (document.activeElement && document.activeElement.id === 'squad' && el.dataset.open) return; el.innerHTML = squads(); }};
+  function show() {{ if (document.activeElement && document.activeElement.id === 'squad' && el.dataset.open) return; el.innerHTML = squads(); }}
   el.addEventListener('focusin', e => {{ if (e.target.id === 'squad') el.dataset.open = '1'; }});   // don't redraw under an open dropdown
   el.addEventListener('focusout', () => {{ delete el.dataset.open; }});
   el.addEventListener('change', e => {{
@@ -134,11 +134,11 @@ def main():
 
     # Its own 4-hourly refresh, without the FPL Cat trial.
     ref = rd("scripts/refresh.py")
-    ref = ref.replace(between(ref, 'CAT_URL = "', "def main():"), "")
+    ref = ref.replace(between(ref, 'CAT_URL = "', "def hold_gameweek("), "")
     ref = ref.replace(between(ref, "        for step in (save_cat", "    except Exception as exc:  # FPL"), "")
     ref = swap(ref, [("Parched FC app", "league squads app"), ("(parched-fc refresh)", "(league squads refresh)"), ("import unicodedata\n", ""),
                      ("  live/cat/        FPL Cat trial: start chances for owned players saved before the deadline, then graded\n", ""),
-                     ("from datetime import datetime, timezone\n", "from datetime import datetime\n"),
+                     
                      ('            write(os.path.join("history", "solio-%s.json" % stamp), new)  # kept for backtesting\n', ""),
                      ('        stamp = (new["generated"] or "").replace(":", "").replace("-", "")[:13]\n        if stamp:\n', "")])
     wr("scripts/refresh.py", ref)

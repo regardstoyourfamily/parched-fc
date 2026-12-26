@@ -164,12 +164,14 @@ def parse_fpl(gw, boot):
             b = base.setdefault(code, {"games": 0, "gf": 0, "ga": 0, "cs": 0, "home": {"games": 0, "gf": 0, "ga": 0}, "away": {"games": 0, "gf": 0, "ga": 0}})
             b["games"] += 1; b["gf"] += gf; b["ga"] += ga; b["cs"] += 1 if ga == 0 else 0
             v = b[venue]; v["games"] += 1; v["gf"] += gf; v["ga"] += ga
+    # Once a gameweek is under way, FPL's "next round" chance is about the week after
+    chance = "chance_of_playing_this_round" if any(ev["id"] == gw and ev["is_current"] for ev in boot["events"]) else "chance_of_playing_next_round"
     players = []
     for e in boot["elements"]:
         orders = {"pen": e.get("penalties_order"), "cor": e.get("corners_and_indirect_freekicks_order"), "dfk": e.get("direct_freekicks_order")}
         if e.get("minutes", 0) > 0 or e.get("status") != "a":
             players.append({"id": e["id"], "name": e["web_name"], "second": e.get("second_name", ""), "team": teams[e["team"]],
-                            "status": e.get("status"), "chance": e.get("chance_of_playing_next_round"),
+                            "status": e.get("status"), "chance": e.get(chance),
                             "news": e.get("news", ""), **orders,
                             "xg": e.get("expected_goals"), "xa": e.get("expected_assists")})
     now = datetime.now(MEL)
@@ -255,10 +257,23 @@ def grade_cat(boot):
     return "graded %d gameweeks" % len(res["gws"])
 
 
+def hold_gameweek(old, new):
+    """Solio can move to the next gameweek mid-weekend. Keep the current one until its last match has kicked off."""
+    path = os.path.join(OUT, "fpl.json")
+    if not old.get("clubs") or old.get("gw") == new["gw"] or not os.path.exists(path):
+        return False
+    fpl = json.load(open(path))
+    last = max((fpl.get("kickoffs_utc") or {}).values(), default="")
+    return fpl.get("gw") == old["gw"] and datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") < last
+
+
 def main():
     path = os.path.join(OUT, "solio.json")
     old = json.load(open(path)) if os.path.exists(path) else {}
     new = parse_solio(get(SOLIO_URL))
+    if hold_gameweek(old, new):
+        print("Solio has moved to GW%s; holding GW%s until its last kick-off" % (new["gw"], old["gw"]))
+        new = old
     if not new["clubs"]:
         sys.exit("Solio page had no club tables; leaving the old file in place")
     if old.get("generated") != new["generated"]:

@@ -46,3 +46,7 @@ The app fetches https://fplcat.com/api/v1/projections in the browser and shows "
 ## Lockout tab and times
 
 Every time in the app shows in the device's own time zone. Kick-offs are stored in UTC: `kickoffs_utc` in `live/fpl.json`, with `ko` in `data.js` as the fallback (use UTC ISO format at the weekly update). Team news = kick-off minus 75 minutes (`NEWS_MIN`).
+
+## Team news swaps
+
+Tap "Not in?" (Lockout, once team news is due) or "Mark as not starting" (expanded player row) and `myXI()` swaps in the best legal cover who hadn't locked when he was marked. Marks live in the browser (`not-starting`), per device, and reset each gameweek. `hold_gameweek()` in refresh.py keeps the current gameweek until its last kick-off, even if Solio has moved on.

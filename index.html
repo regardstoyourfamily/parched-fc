@@ -94,6 +94,8 @@
   .lk { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 30px; }
   .lk i { width: 4px; height: 16px; border-radius: 2px; flex-shrink: 0; }
   .lkr { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+  .outb { font: inherit; font-size: 12px; font-weight: 600; min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #48484A; background: #2C2C2E; color: var(--text); cursor: pointer; white-space: nowrap; }
+  .outb.on { color: var(--orange); }
   .lkn { font-size: 15px; font-weight: 600; }
   .lkc { font-size: 13px; color: var(--muted); border-top: .5px solid #3A3A3C; margin-top: 8px; padding-top: 9px; }
   .lkc b { color: var(--text); }
@@ -193,7 +195,25 @@
     add(f.pen, 'Pens'); add(f.cor, 'Corners'); add(f.dfk, 'FKs');
     return out;
   }
+  // "Not starting" marks: set by hand when team news lands, kept on this device for this gameweek only
+  let useMarks = true;
+  const MARKS = {
+    all() { try { const m = JSON.parse(localStorage.getItem('not-starting') || 'null'); if (m && m.gw === L.gw) return m.at; } catch (e) { /* storage unavailable */ } return MARKS.mem && MARKS.mem.gw === L.gw ? MARKS.mem.at : {}; },
+    toggle(id) {
+      const at = Object.assign({}, MARKS.all());
+      if (at[id]) delete at[id]; else at[id] = Date.now();
+      MARKS.mem = { gw: L.gw, at };
+      try { localStorage.setItem('not-starting', JSON.stringify(MARKS.mem)); } catch (e) { /* storage unavailable */ }
+    }
+  };
+  const marked = p => (useMarks && p.id != null && MARKS.all()[p.id]) || 0;  // when he was marked, or 0
+  const outBtn = (p, long) => `<button type="button" class="outb${marked(p) ? ' on' : ''}" data-out="${p.id}">${marked(p) ? 'Undo' : long ? 'Mark as not starting' : 'Not in?'}</button>`;
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-out]');
+    if (b) { MARKS.toggle(b.dataset.out); show(true); }
+  });
   function injury(p) {
+    if (marked(p)) return { text: 'Not starting', chance: 0, news: 'Marked by hand' };
     const f = fplFor(p);
     if (!f) return p.inj ? { text: p.inj, chance: null } : null;
     if (f.status === 'a' && (f.chance == null || f.chance === 100)) return null;
@@ -262,7 +282,7 @@
   }
   const xcache = new Map();
   function xsc(p, fit) {  // fit = true: the same sum as if he had no injury flag
-    const key = (fit ? 'fit|' : '') + (p.id || p.name) + '|' + L.gw + '|' + (L.updated || '');
+    const key = (fit ? 'fit|' : '') + (marked(p) ? 'out|' : '') + (p.id || p.name) + '|' + L.gw + '|' + (L.updated || '');
     if (xcache.has(key)) return xcache.get(key);
     const c = L.clubs[p.club], tb = c ? baseline(p.club, c.fix) : null, pa = SC.posAvg[p.pos];
     const inj = injury(p);
@@ -390,7 +410,7 @@
     </div><div class="xsc"><b>${X.x.toFixed(1)}</b><small>xSC</small></div></summary>
     <div class="bd">${bd}<span style="color:var(--text);font-weight:600">xSC</span><b>${X.x.toFixed(1)}</b>
       ${cat ? `<span class="note">FPL Cat: ${pct(cat.start_chance)}% to start · ${Math.round(cat.expected_minutes)} expected mins (on trial, not in xSC).</span>` : ''}
-      <span class="note">${Math.round(X.pApp * 100)}% chance he plays · ${Math.round(X.p60 * 100)}% of his games go 60+ mins. ${mult}</span></div></details>`;
+      <span class="note">${Math.round(X.pApp * 100)}% chance he plays · ${Math.round(X.p60 * 100)}% of his games go 60+ mins. ${mult}</span><div class="note">${outBtn(p, true)}</div></div></details>`;
   }
   const updatedLine = () => `<div class="updated"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2.2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>${esc(L.updated)}</div>`;
   const GROUPS = [['GOALKEEPER', 'GK'], ['DEFENDERS', 'DEF'], ['MIDFIELDERS', 'MID'], ['FORWARDS', 'FWD']];
@@ -417,12 +437,51 @@
       ${cell('<span style="color:var(--muted)">Base avg</span>') + cell((+numP.base).toFixed(1)) + cell((+myP.base).toFixed(1)) + cell('')}
     </div>`;
   }
+  // Our XI: my pick (or the statistical XI), then the best legal swap for anyone who's out.
+  // Swaps run in the order the news landed, and only use players who hadn't locked by then.
+  function myXI() {
+    const N = D.notes, byName = Object.fromEntries(D.squad.map(p => [p.name, p]));
+    const pick = N && N.gw === L.gw ? N.xi.map(n => byName[n]).filter(Boolean) : [];
+    const mine = pick.length === 11;
+    useMarks = false;  // the starting point ignores hand marks, so a swap doesn't reshuffle everyone else
+    const base = mine ? pick : autoLineup().xi.map(p => byName[p.name]);
+    useMarks = true;
+    const ko = p => Date.parse((L.clubs[p.club] || {}).at || '') || Infinity;
+    const outAt = p => { const i = injury(p); return i && i.chance === 0 ? marked(p) || 1 : 0; };
+    let xi = base.slice();
+    const swaps = [], stuck = [];
+    for (let n = 0; n < 11; n++) {
+      const o = xi.filter(p => outAt(p) && !stuck.some(x => x.p === p)).sort((x, y) => outAt(x) - outAt(y))[0];
+      if (!o) break;
+      const t = outAt(o);
+      if (t >= ko(o)) { stuck.push({ p: o, late: true }); continue; }
+      const options = D.squad.filter(b => !xi.includes(b) && !swaps.some(w => w.out === b) && !(outAt(b) && outAt(b) <= t) && ko(b) > t && canCover(xi, o, b))
+        .map(b => { useMarks = false; const x = xsc(b).x; useMarks = true; return { b, x }; }).sort((x, y) => y.x - x.x);  // as things stood when the news landed
+      if (!options.length) { stuck.push({ p: o }); continue; }
+      xi = xi.map(p => (p === o ? options[0].b : p));
+      swaps.push({ out: o, in: options[0].b, next: options.slice(1).filter(x => !outAt(x.b)), ko: ko(o) });
+    }
+    return { xi, base, mine, swaps, stuck };
+  }
+  function swapCard(M) {
+    const now = Date.now();
+    const live = M.swaps.filter(w => M.xi.includes(w.in));
+    const lines = live.map(w => {
+      const c = L.clubs[w.in.club] || {}, news = Date.parse(c.at || '') - NEWS_MIN * 60000;
+      return `<p style="margin-top:8px"><strong>${esc(w.out.name)} out, ${esc(w.in.name)} in.</strong> ${esc(w.in.name)} is the best legal cover at ${xsc(w.in).x.toFixed(1)} xSC.${w.next.length ? ` Next: ${w.next.map(o => `${esc(o.b.name)} ${o.x.toFixed(1)}`).join(', ')}.` : ''}
+        ${now < w.ko ? ` Make the swap in SuperCoach before he locks, ${dayTime(w.ko)}.` : ` ${esc(w.out.name)} has locked.`}${news > now ? ` ${esc(w.in.name)}'s own team news is ${dayTime(news)}.` : ''}</p>`;
+    }).concat(M.stuck.map(x => `<p style="margin-top:8px"><strong>${esc(x.p.name)} is out${x.late ? ', but he had already locked' : ' with no bench swap left'}.</strong> ${x.late ? 'Only the auto-emergency can cover him.' : 'Your options are a free agent who hasn\'t locked, or the auto-emergency.'}</p>`));
+    return `<div class="callout"><b>Team news swap</b>${lines.join('')}</div>`;
+  }
   function lineup() {
     const A = autoLineup();
     const N = D.notes;
     const byName = Object.fromEntries(D.squad.map(p => [p.name, Object.assign({}, p, { X: xsc(p) })]));
+    const M = myXI(), moved = M.swaps.length || M.stuck.length;
     let rec = A.xi, source = 'numbers', card = '';
-    if (N && N.gw === L.gw) {
+    if (moved) {
+      rec = M.xi.map(p => byName[p.name]); source = M.mine ? 'mine' : 'numbers'; card = swapCard(M);
+    } else if (N && N.gw === L.gw) {
       const mine = N.xi.map(n => byName[n]).filter(Boolean);
       const out = mine.filter(p => { const i = injury(p); return i && i.chance === 0; });
       if (mine.length === 11 && !out.length) { rec = mine; source = 'mine'; }
@@ -488,11 +547,7 @@
   };
   let oppSel = null;
   try { oppSel = localStorage.getItem('pfc-opp'); } catch (e) { /* storage unavailable */ }
-  function myRecTotal() {
-    const N = D.notes, byName = Object.fromEntries(D.squad.map(p => [p.name, p]));
-    if (N && N.gw === L.gw && N.xi.every(n => byName[n])) return N.xi.reduce((t, n) => t + xsc(byName[n]).x, 0);
-    return autoLineup().total;
-  }
+  const myRecTotal = () => myXI().xi.reduce((t, p) => t + xsc(p).x, 0);
   function currentOpp() {
     const ids = rivals();
     const fixed = fixtureOpp() || (D.opponent && SC.teams[D.opponent] ? String(D.opponent) : null);
@@ -551,9 +606,9 @@
     const top = next
       ? `<div class="callout"><b>${next.what} in ${until(next.t - now)}</b><p>${esc(dayTime(next.t))}${names(next.s) ? ` · ${esc(names(next.s))}` : ' · Opponent players only'}</p></div>`
       : S.length ? '<div class="callout"><b>Everyone is locked</b><p>No more changes this gameweek.</p></div>' : '<div class="callout"><b>No kick-off times yet</b><p>They appear after the next 4-hourly update.</p></div>';
-    const row = ({ p, on }) => {
+    const row = ({ p, on }, ask) => {
       const warn = cautions(p, xsc(p)).filter(t => t.startsWith('Start '));
-      return `<div class="lk"><i style="background:${color(p.club)}"></i><span class="lkn"${on ? '' : ' style="color:var(--muted);font-weight:500"'}>${esc(p.name)}</span><span class="club">${p.club} ${esc((L.clubs[p.club] || {}).fix || '')}</span><span class="lkr">${warn.map(t => `<span style="color:#FFD60A;font-size:12px;white-space:nowrap">${esc(t)}</span>`).join('')}${flagTag(p)}${on ? '' : '<span class="tag sp">Bench</span>'}</span></div>`;
+      return `<div class="lk"><i style="background:${color(p.club)}"></i><span class="lkn"${on ? '' : ' style="color:var(--muted);font-weight:500"'}>${esc(p.name)}</span><span class="club">${p.club} ${esc((L.clubs[p.club] || {}).fix || '')}</span><span class="lkr">${warn.map(t => `<span style="color:#FFD60A;font-size:12px;white-space:nowrap">${esc(t)}</span>`).join('')}${flagTag(p)}${on ? '' : '<span class="tag sp">Bench</span>'}${marked(p) || (ask && !isOut(p)) ? outBtn(p) : ''}</span></div>`;
     };
     const sorted = a => a.slice().sort((x, y) => (y.on - x.on) || ORDER[x.p.pos] - ORDER[y.p.pos]);
     const cards = S.map(s => {
@@ -565,12 +620,12 @@
         const free = bench.filter(b => at(b) && Date.parse(at(b)) > t && !isOut(b) && mine.some(m => canCover(xi, m, b)));
         cover = `<div class="lkc">${free.length ? `Bench cover at team news: <b>${esc(free.map(p => p.name).join(', '))}</b>` : '<span style="color:#FFD60A">No bench swap left by team news</span>'}</div>`;
       }
-      const status = locked ? '<span class="tag sp">Locked</span>' : news ? '<span class="tag solio">Team news due</span>' : '';
-      const block = (label, list) => list.length ? `<div class="lkh">${esc(label)}</div>${sorted(list).map(row).join('')}` : '';
+      const status = locked ? '<span class="tag sp">Locked</span>' : news ? '<span class="tag solio">News due</span>' : '';
+      const block = (label, list) => list.length ? `<div class="lkh">${esc(label)}</div>${sorted(list).map(x => row(x, news)).join('')}` : '';
       return `<div class="lks"${locked ? ' style="opacity:.45"' : ''}><div class="lkt"><div><small>Team news</small><b>${dayTime(s.news)}</b></div><div><small>Locks</small><b>${dayTime(s.ko)}</b></div>${status}</div>
         ${block('Parched FC', s.us)}${block(teamName(id), s.them)}${cover}</div>`;
     }).join('');
-    const foot = `<p class="why" style="padding:16px 20px 0;font-size:12px">Team news = ${NEWS_MIN} minutes before kick-off. Players lock at their own kick-off. The app doesn't pull the actual line-ups, so check them before you swap. The opponent's starters are their best XI on our model, not their confirmed pick. Bench cover counts legal swaps you can still make yourself, not the auto-emergency.${noTime.length ? ` No kick-off time: ${esc(noTime.join(', '))}.` : ''}</p>`;
+    const foot = `<p class="why" style="padding:16px 20px 0;font-size:12px">Team news = ${NEWS_MIN} minutes before kick-off. Players lock at their own kick-off. The app doesn't pull the actual line-ups: when they land, tap Not in? on anyone left out and the best XI updates. Marks stay on this device. The opponent's starters are their best XI on our model, not their confirmed pick. Bench cover counts legal swaps you can still make yourself, not the auto-emergency.${noTime.length ? ` No kick-off time: ${esc(noTime.join(', '))}.` : ''}</p>`;
     return header('Lockout', `GW${L.gw} · Times in ${esc(zoneName())}`, updatedLine()) + staleBanner() + top + `<div class="section">${cards}</div>` + foot + catCredit();
   }
   setInterval(() => { if (location.hash === '#lockout' && document.visibilityState === 'visible') show(true); }, 30000);
@@ -578,15 +633,7 @@
   // ---------- Players to watch: this week's streamers, then emerging players ----------
   let filter = 'All';
   const BADGE = '#FFD60A';
-  function recXI() {
-    const A = autoLineup(), N = D.notes;
-    if (N && N.gw === L.gw) {
-      const byName = Object.fromEntries(D.squad.map(p => [p.name, p]));
-      const mine = N.xi.map(n => byName[n]).filter(Boolean);
-      if (mine.length === 11 && !mine.some(p => { const i = injury(p); return i && i.chance === 0; })) return mine;
-    }
-    return A.xi;
-  }
+  const recXI = () => myXI().xi;
   // Fixture run: each club's next five fixtures rated from season goals for and against (our calculation, not Solio's)
   const RUN_W = { DEF: [6, 1.2], MID: [2, 2.5], FWD: [0, 3] };
   let runCache = null;
