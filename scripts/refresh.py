@@ -267,6 +267,20 @@ def hold_gameweek(old, new):
     return fpl.get("gw") == old["gw"] and datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") < last
 
 
+def freeze_started(fpl):
+    """Once a player's match has kicked off, keep his pre-match status: a ban or injury picked up in it is for the next gameweek."""
+    path = os.path.join(OUT, "fpl.json")
+    old = json.load(open(path)) if os.path.exists(path) else {}
+    if old.get("gw") != fpl["gw"]:
+        return fpl
+    before = {p.get("id"): p for p in old["players"]}
+    for p in fpl["players"]:
+        o = before.get(p["id"])
+        if o and (fpl["kickoffs_utc"].get(p["team"]) or "9") <= fpl["fetched_utc"]:
+            p.update({k: o[k] for k in ("status", "chance", "news")})
+    return fpl
+
+
 def main():
     path = os.path.join(OUT, "solio.json")
     old = json.load(open(path)) if os.path.exists(path) else {}
@@ -288,7 +302,7 @@ def main():
         print("solio.json updated:", new["gw"], new["generated"])
     try:
         boot = json.loads(get(FPL_URL + "bootstrap-static/"))
-        write("fpl.json", parse_fpl(new["gw"], boot))
+        write("fpl.json", freeze_started(parse_fpl(new["gw"], boot)))
         print("fpl.json updated")
         for step in (save_cat, grade_cat):  # trial only: a failure here never affects the app
             try:
