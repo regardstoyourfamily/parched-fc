@@ -1,6 +1,6 @@
 {
- "fetched": "27 Dec 12:04am",
- "fetched_utc": "2026-12-26T13:04:40Z",
+ "fetched": "27 Dec 3:51am",
+ "fetched_utc": "2026-12-26T16:51:14Z",
  "gw": 17,
  "kickoffs": {
   "ARS": "Mon 6:00am",
@@ -478,7 +478,7 @@
    "second": "Cash",
    "status": "a",
    "team": "AVL",
-   "xa": "0.74",
+   "xa": "0.75",
    "xg": "0.29"
   },
   {
@@ -492,7 +492,7 @@
    "second": "Mings",
    "status": "a",
    "team": "AVL",
-   "xa": "0.03",
+   "xa": "0.04",
    "xg": "0.20"
   },
   {
@@ -534,8 +534,8 @@
    "second": "Maatsen",
    "status": "a",
    "team": "AVL",
-   "xa": "0.88",
-   "xg": "0.85"
+   "xa": "0.93",
+   "xg": "0.99"
   },
   {
    "chance": 0,
@@ -590,8 +590,8 @@
    "second": "Buendía Stati",
    "status": "a",
    "team": "AVL",
-   "xa": "2.06",
-   "xg": "2.15"
+   "xa": "2.16",
+   "xg": "2.18"
   },
   {
    "chance": 0,
@@ -618,8 +618,8 @@
    "second": "McGinn",
    "status": "a",
    "team": "AVL",
-   "xa": "2.41",
-   "xg": "3.55"
+   "xa": "2.45",
+   "xg": "3.72"
   },
   {
    "chance": 100,
@@ -632,8 +632,8 @@
    "second": "Barkley",
    "status": "a",
    "team": "AVL",
-   "xa": "0.23",
-   "xg": "0.66"
+   "xa": "0.29",
+   "xg": "0.69"
   },
   {
    "chance": 100,
@@ -646,7 +646,7 @@
    "second": "Kamara",
    "status": "a",
    "team": "AVL",
-   "xa": "0.45",
+   "xa": "0.49",
    "xg": "0.49"
   },
   {
@@ -716,8 +716,8 @@
    "second": "Manzambi",
    "status": "a",
    "team": "AVL",
-   "xa": "2.40",
-   "xg": "2.76"
+   "xa": "2.46",
+   "xg": "2.97"
   },
   {
    "chance": 0,
@@ -786,7 +786,7 @@
    "second": "Jackson",
    "status": "a",
    "team": "AVL",
-   "xa": "1.39",
+   "xa": "1.41",
    "xg": "7.23"
   },
   {
@@ -800,8 +800,8 @@
    "second": "Madjo",
    "status": "a",
    "team": "AVL",
-   "xa": "0.00",
-   "xg": "1.16"
+   "xa": "0.21",
+   "xg": "1.24"
   },
   {
    "chance": 100,
@@ -885,7 +885,7 @@
    "status": "a",
    "team": "AVL",
    "xa": "0.30",
-   "xg": "0.22"
+   "xg": "0.31"
   },
   {
    "chance": null,
@@ -898,8 +898,8 @@
    "second": "Mbaye",
    "status": "a",
    "team": "AVL",
-   "xa": "0.78",
-   "xg": "0.51"
+   "xa": "0.81",
+   "xg": "0.66"
   },
   {
    "chance": null,
@@ -940,7 +940,7 @@
    "second": "Hill",
    "status": "a",
    "team": "BOU",
-   "xa": "1.29",
+   "xa": "1.31",
    "xg": "1.04"
   },
   {
@@ -949,13 +949,13 @@
    "dfk": null,
    "id": 61,
    "name": "Truffert",
-   "news": "",
+   "news": "Suspended until 2 Jan",
    "pen": null,
    "second": "Truffert",
-   "status": "a",
+   "status": "s",
    "team": "BOU",
-   "xa": "1.42",
-   "xg": "0.24"
+   "xa": "1.85",
+   "xg": "0.29"
   },
   {
    "chance": null,
@@ -983,7 +983,7 @@
    "status": "a",
    "team": "BOU",
    "xa": "0.54",
-   "xg": "0.72"
+   "xg": "1.19"
   },
   {
    "chance": 100,
@@ -996,7 +996,7 @@
    "second": "Soler Barreto",
    "status": "a",
    "team": "BOU",
-   "xa": "0.00",
+   "xa": "0.01",
    "xg": "0.00"
   },
   {
@@ -1010,8 +1010,8 @@
    "second": "Simplício Rocha",
    "status": "a",
    "team": "BOU",
-   "xa": "1.26",
-   "xg": "3.61"
+   "xa": "1.28",
+   "xg": "3.78"
   },
   {
    "chance": null,
@@ -1024,7 +1024,7 @@
    "second": "Tavernier",
    "status": "a",
    "team": "BOU",
-   "xa": "2.99",
+   "xa": "3.39",
    "xg": "4.93"
   },
   {
@@ -1038,7 +1038,7 @@
    "second": "Scott",
    "status": "a",
    "team": "BOU",
-   "xa": "1.43",
+   "xa": "1.46",
    "xg": "1.32"
   },
   {
@@ -1052,8 +1052,8 @@
    "second": "Kluivert",
    "status": "a",
    "team": "BOU",
-   "xa": "2.02",
-   "xg": "2.95"
+   "xa": "2.21",
+   "xg": "2.98"
   },
   {
    "chance": null,
@@ -1094,7 +1094,7 @@
    "second": "Adams",
    "status": "a",
    "team": "BOU",
-   "xa": "0.67",
+   "xa": "0.87",
    "xg": "0.20"
   },
   {
@@ -1122,8 +1122,8 @@
    "second": "Christie",
    "status": "a",
    "team": "BOU",
-   "xa": "0.99",
-   "xg": "1.18"
+   "xa": "1.03",
+   "xg": "1.24"
   },
   {
    "chance": 0,
@@ -1150,8 +1150,8 @@
    "second": "Adli",
    "status": "a",
    "team": "BOU",
-   "xa": "0.52",
-   "xg": "0.93"
+   "xa": "0.54",
+   "xg": "0.97"
   },
   {
    "chance": 100,
@@ -1164,8 +1164,8 @@
    "second": "Kroupi",
    "status": "a",
    "team": "BOU",
-   "xa": "0.45",
-   "xg": "1.73"
+   "xa": "0.48",
+   "xg": "1.87"
   },
   {
    "chance": null,
@@ -1178,8 +1178,8 @@
    "second": "de Lima Barbosa",
    "status": "a",
    "team": "BOU",
-   "xa": "1.42",
-   "xg": "6.11"
+   "xa": "1.44",
+   "xg": "6.33"
   },
   {
    "chance": 0,
@@ -1220,7 +1220,7 @@
    "second": "Pereira de Albuquerque Tavares da Silva",
    "status": "a",
    "team": "BOU",
-   "xa": "0.76",
+   "xa": "0.78",
    "xg": "2.81"
   },
   {
@@ -1318,7 +1318,7 @@
    "second": "Lewis-Potter",
    "status": "a",
    "team": "BRE",
-   "xa": "1.95",
+   "xa": "2.09",
    "xg": "2.91"
   },
   {
@@ -1332,8 +1332,8 @@
    "second": "Ajer",
    "status": "a",
    "team": "BRE",
-   "xa": "0.54",
-   "xg": "1.42"
+   "xa": "0.57",
+   "xg": "1.46"
   },
   {
    "chance": null,
@@ -1346,7 +1346,7 @@
    "second": "Kayode",
    "status": "a",
    "team": "BRE",
-   "xa": "1.46",
+   "xa": "1.56",
    "xg": "1.04"
   },
   {
@@ -1403,7 +1403,7 @@
    "status": "a",
    "team": "BRE",
    "xa": "0.78",
-   "xg": "3.82"
+   "xg": "3.92"
   },
   {
    "chance": null,
@@ -1416,8 +1416,8 @@
    "second": "Ouattara",
    "status": "a",
    "team": "BRE",
-   "xa": "1.52",
-   "xg": "2.58"
+   "xa": "1.92",
+   "xg": "2.68"
   },
   {
    "chance": 100,
@@ -1430,8 +1430,8 @@
    "second": "Damsgaard",
    "status": "a",
    "team": "BRE",
-   "xa": "2.66",
-   "xg": "0.49"
+   "xa": "2.76",
+   "xg": "0.55"
   },
   {
    "chance": 100,
@@ -1444,7 +1444,7 @@
    "second": "Jensen",
    "status": "a",
    "team": "BRE",
-   "xa": "0.94",
+   "xa": "0.95",
    "xg": "0.18"
   },
   {
@@ -1458,8 +1458,8 @@
    "second": "Janelt",
    "status": "a",
    "team": "BRE",
-   "xa": "0.98",
-   "xg": "0.61"
+   "xa": "1.04",
+   "xg": "0.78"
   },
   {
    "chance": 100,
@@ -1486,7 +1486,7 @@
    "second": "Yarmoliuk",
    "status": "a",
    "team": "BRE",
-   "xa": "0.94",
+   "xa": "0.95",
    "xg": "0.25"
   },
   {
@@ -1500,8 +1500,8 @@
    "second": "Anthony",
    "status": "a",
    "team": "BRE",
-   "xa": "1.29",
-   "xg": "3.33"
+   "xa": "1.38",
+   "xg": "3.36"
   },
   {
    "chance": 100,
@@ -1514,8 +1514,8 @@
    "second": "Nascimento Rodrigues",
    "status": "a",
    "team": "BRE",
-   "xa": "1.52",
-   "xg": "6.27"
+   "xa": "1.55",
+   "xg": "6.57"
   },
   {
    "chance": 75,
@@ -1556,7 +1556,7 @@
    "second": "Sangaré",
    "status": "a",
    "team": "BRE",
-   "xa": "0.90",
+   "xa": "0.91",
    "xg": "0.69"
   },
   {
@@ -1572,6 +1572,34 @@
    "team": "BRE",
    "xa": "0.25",
    "xg": "0.15"
+  },
+  {
+   "chance": null,
+   "cor": null,
+   "dfk": null,
+   "id": 657,
+   "name": "Nunes",
+   "news": "",
+   "pen": null,
+   "second": "Nunes Fernandes Gomes",
+   "status": "a",
+   "team": "BRE",
+   "xa": "0.01",
+   "xg": "0.00"
+  },
+  {
+   "chance": null,
+   "cor": null,
+   "dfk": null,
+   "id": 661,
+   "name": "Balcombe",
+   "news": "",
+   "pen": null,
+   "second": "Balcombe",
+   "status": "a",
+   "team": "BRE",
+   "xa": "0.00",
+   "xg": "0.00"
   },
   {
    "chance": null,
@@ -1598,8 +1626,8 @@
    "second": "Kadıoğlu",
    "status": "a",
    "team": "BHA",
-   "xa": "0.88",
-   "xg": "0.23"
+   "xa": "0.99",
+   "xg": "0.26"
   },
   {
    "chance": 100,
@@ -1612,8 +1640,8 @@
    "second": "Boscagli",
    "status": "a",
    "team": "BHA",
-   "xa": "1.64",
-   "xg": "0.18"
+   "xa": "1.70",
+   "xg": "0.51"
   },
   {
    "chance": null,
@@ -1626,7 +1654,7 @@
    "second": "De Cuyper",
    "status": "a",
    "team": "BHA",
-   "xa": "3.15",
+   "xa": "3.67",
    "xg": "4.04"
   },
   {
@@ -1710,7 +1738,7 @@
    "second": "Minteh",
    "status": "a",
    "team": "BHA",
-   "xa": "0.03",
+   "xa": "0.08",
    "xg": "0.95"
   },
   {
@@ -1724,8 +1752,8 @@
    "second": "Hinshelwood",
    "status": "a",
    "team": "BHA",
-   "xa": "0.38",
-   "xg": "3.93"
+   "xa": "0.42",
+   "xg": "4.58"
   },
   {
    "chance": null,
@@ -1738,8 +1766,8 @@
    "second": "Groß",
    "status": "a",
    "team": "BHA",
-   "xa": "4.29",
-   "xg": "4.57"
+   "xa": "4.38",
+   "xg": "5.17"
   },
   {
    "chance": 100,
@@ -1780,7 +1808,7 @@
    "second": "Gómez Amarilla",
    "status": "a",
    "team": "BHA",
-   "xa": "2.45",
+   "xa": "2.66",
    "xg": "3.36"
   },
   {
@@ -1808,8 +1836,8 @@
    "second": "Ayari",
    "status": "a",
    "team": "BHA",
-   "xa": "0.75",
-   "xg": "2.96"
+   "xa": "0.79",
+   "xg": "3.20"
   },
   {
    "chance": 100,
@@ -1892,8 +1920,8 @@
    "second": "Kostoulas",
    "status": "a",
    "team": "BHA",
-   "xa": "0.41",
-   "xg": "3.81"
+   "xa": "0.66",
+   "xg": "4.30"
   },
   {
    "chance": 0,
@@ -1920,8 +1948,8 @@
    "second": "Struijk",
    "status": "a",
    "team": "BHA",
-   "xa": "0.16",
-   "xg": "0.98"
+   "xa": "0.17",
+   "xg": "1.45"
   },
   {
    "chance": 100,
@@ -1934,8 +1962,8 @@
    "second": "Vušković",
    "status": "a",
    "team": "BHA",
-   "xa": "0.45",
-   "xg": "1.58"
+   "xa": "0.46",
+   "xg": "1.65"
   },
   {
    "chance": null,
@@ -2018,8 +2046,8 @@
    "second": "Andrés Baixauli",
    "status": "a",
    "team": "BHA",
-   "xa": "0.54",
-   "xg": "0.63"
+   "xa": "0.58",
+   "xg": "0.82"
   },
   {
    "chance": 100,
@@ -3488,8 +3516,8 @@
    "second": "Tarkowski",
    "status": "a",
    "team": "EVE",
-   "xa": "0.21",
-   "xg": "0.18"
+   "xa": "0.22",
+   "xg": "0.21"
   },
   {
    "chance": 100,
@@ -3502,8 +3530,8 @@
    "second": "Branthwaite",
    "status": "a",
    "team": "EVE",
-   "xa": "0.27",
-   "xg": "1.18"
+   "xa": "0.30",
+   "xg": "1.35"
   },
   {
    "chance": null,
@@ -3530,8 +3558,8 @@
    "second": "O'Brien",
    "status": "a",
    "team": "EVE",
-   "xa": "0.09",
-   "xg": "0.51"
+   "xa": "0.10",
+   "xg": "0.68"
   },
   {
    "chance": 100,
@@ -3544,8 +3572,8 @@
    "second": "Mykolenko",
    "status": "a",
    "team": "EVE",
-   "xa": "0.89",
-   "xg": "0.23"
+   "xa": "1.09",
+   "xg": "0.32"
   },
   {
    "chance": 0,
@@ -3586,8 +3614,8 @@
    "second": "Dewsbury-Hall",
    "status": "a",
    "team": "EVE",
-   "xa": "1.74",
-   "xg": "3.26"
+   "xa": "2.68",
+   "xg": "3.32"
   },
   {
    "chance": 100,
@@ -3600,8 +3628,8 @@
    "second": "Grealish",
    "status": "a",
    "team": "EVE",
-   "xa": "1.90",
-   "xg": "0.28"
+   "xa": "1.97",
+   "xg": "0.39"
   },
   {
    "chance": 0,
@@ -3628,8 +3656,8 @@
    "second": "George",
    "status": "a",
    "team": "EVE",
-   "xa": "1.25",
-   "xg": "0.67"
+   "xa": "1.62",
+   "xg": "0.72"
   },
   {
    "chance": null,
@@ -3642,8 +3670,8 @@
    "second": "Alcaraz Durán",
    "status": "a",
    "team": "EVE",
-   "xa": "0.06",
-   "xg": "0.39"
+   "xa": "0.07",
+   "xg": "0.45"
   },
   {
    "chance": 100,
@@ -3656,8 +3684,8 @@
    "second": "Armstrong",
    "status": "a",
    "team": "EVE",
-   "xa": "0.85",
-   "xg": "1.32"
+   "xa": "0.88",
+   "xg": "1.44"
   },
   {
    "chance": null,
@@ -3670,8 +3698,8 @@
    "second": "Dibling",
    "status": "a",
    "team": "EVE",
-   "xa": "0.68",
-   "xg": "0.72"
+   "xa": "0.81",
+   "xg": "0.74"
   },
   {
    "chance": 100,
@@ -3684,7 +3712,7 @@
    "second": "Röhl",
    "status": "a",
    "team": "EVE",
-   "xa": "0.46",
+   "xa": "0.47",
    "xg": "0.11"
   },
   {
@@ -3698,7 +3726,7 @@
    "second": "Hackney",
    "status": "a",
    "team": "EVE",
-   "xa": "0.50",
+   "xa": "0.54",
    "xg": "0.23"
   },
   {
@@ -3726,8 +3754,8 @@
    "second": "Barry",
    "status": "a",
    "team": "EVE",
-   "xa": "0.51",
-   "xg": "9.35"
+   "xa": "0.52",
+   "xg": "10.03"
   },
   {
    "chance": null,
@@ -3838,7 +3866,7 @@
    "second": "Tete",
    "status": "a",
    "team": "FUL",
-   "xa": "0.38",
+   "xa": "0.43",
    "xg": "0.35"
   },
   {
@@ -3852,7 +3880,7 @@
    "second": "Bassey",
    "status": "a",
    "team": "FUL",
-   "xa": "0.17",
+   "xa": "0.18",
    "xg": "0.47"
   },
   {
@@ -3866,7 +3894,7 @@
    "second": "Castagne",
    "status": "a",
    "team": "FUL",
-   "xa": "0.98",
+   "xa": "1.05",
    "xg": "0.81"
   },
   {
@@ -3880,8 +3908,8 @@
    "second": "Iwobi",
    "status": "a",
    "team": "FUL",
-   "xa": "3.23",
-   "xg": "1.73"
+   "xa": "3.25",
+   "xg": "1.76"
   },
   {
    "chance": 100,
@@ -3936,8 +3964,8 @@
    "second": "Berge",
    "status": "a",
    "team": "FUL",
-   "xa": "1.02",
-   "xg": "1.23"
+   "xa": "1.04",
+   "xg": "1.25"
   },
   {
    "chance": 100,
@@ -3950,8 +3978,8 @@
    "second": "Cairney",
    "status": "a",
    "team": "FUL",
-   "xa": "0.35",
-   "xg": "0.05"
+   "xa": "0.39",
+   "xg": "0.09"
   },
   {
    "chance": 0,
@@ -3985,6 +4013,20 @@
    "chance": null,
    "cor": null,
    "dfk": null,
+   "id": 270,
+   "name": "Reed",
+   "news": "",
+   "pen": null,
+   "second": "Reed",
+   "status": "a",
+   "team": "FUL",
+   "xa": "0.02",
+   "xg": "0.00"
+  },
+  {
+   "chance": null,
+   "cor": null,
+   "dfk": null,
    "id": 271,
    "name": "Muniz",
    "news": "",
@@ -3992,7 +4034,7 @@
    "second": "Muniz Carvalho",
    "status": "a",
    "team": "FUL",
-   "xa": "0.34",
+   "xa": "0.35",
    "xg": "2.88"
   },
   {
@@ -4006,7 +4048,7 @@
    "second": "García",
    "status": "a",
    "team": "FUL",
-   "xa": "0.79",
+   "xa": "0.80",
    "xg": "4.80"
   },
   {
@@ -4020,7 +4062,7 @@
    "second": "Palacios",
    "status": "a",
    "team": "FUL",
-   "xa": "0.16",
+   "xa": "0.19",
    "xg": "1.32"
   },
   {
@@ -4062,7 +4104,7 @@
    "second": "Zepa",
    "status": "a",
    "team": "FUL",
-   "xa": "0.19",
+   "xa": "0.20",
    "xg": "0.08"
   },
   {
@@ -4104,7 +4146,7 @@
    "second": "Affengruber",
    "status": "a",
    "team": "FUL",
-   "xa": "0.26",
+   "xa": "0.36",
    "xg": "0.66"
   },
   {
@@ -4623,7 +4665,7 @@
    "status": "a",
    "team": "IPS",
    "xa": "0.18",
-   "xg": "0.58"
+   "xg": "0.68"
   },
   {
    "chance": 100,
@@ -4636,7 +4678,7 @@
    "second": "Lukić",
    "status": "a",
    "team": "IPS",
-   "xa": "0.52",
+   "xa": "0.53",
    "xg": "0.02"
   },
   {
@@ -4678,7 +4720,7 @@
    "second": "O'Shea",
    "status": "a",
    "team": "IPS",
-   "xa": "0.43",
+   "xa": "0.45",
    "xg": "0.54"
   },
   {
@@ -4692,8 +4734,8 @@
    "second": "Davis",
    "status": "a",
    "team": "IPS",
-   "xa": "0.90",
-   "xg": "1.94"
+   "xa": "0.92",
+   "xg": "2.53"
   },
   {
    "chance": null,
@@ -4762,8 +4804,8 @@
    "second": "Matusiwa",
    "status": "a",
    "team": "IPS",
-   "xa": "0.05",
-   "xg": "0.00"
+   "xa": "0.07",
+   "xg": "0.03"
   },
   {
    "chance": 0,
@@ -4790,7 +4832,7 @@
    "second": "Clarke",
    "status": "a",
    "team": "IPS",
-   "xa": "0.80",
+   "xa": "0.97",
    "xg": "1.30"
   },
   {
@@ -4819,7 +4861,7 @@
    "status": "a",
    "team": "IPS",
    "xa": "2.06",
-   "xg": "1.05"
+   "xg": "1.23"
   },
   {
    "chance": 100,
@@ -5001,7 +5043,7 @@
    "status": "a",
    "team": "IPS",
    "xa": "0.28",
-   "xg": "0.48"
+   "xg": "0.74"
   },
   {
    "chance": 100,
@@ -5014,8 +5056,8 @@
    "second": "Enciso",
    "status": "a",
    "team": "IPS",
-   "xa": "3.15",
-   "xg": "2.79"
+   "xa": "3.17",
+   "xg": "2.99"
   },
   {
    "chance": null,
@@ -5028,7 +5070,7 @@
    "second": "Ouattara",
    "status": "a",
    "team": "IPS",
-   "xa": "0.55",
+   "xa": "0.57",
    "xg": "0.33"
   },
   {
@@ -5085,7 +5127,7 @@
    "status": "a",
    "team": "LEE",
    "xa": "1.33",
-   "xg": "0.79"
+   "xg": "0.91"
   },
   {
    "chance": 0,
@@ -5140,8 +5182,8 @@
    "second": "Bogle",
    "status": "a",
    "team": "LEE",
-   "xa": "1.39",
-   "xg": "2.75"
+   "xa": "1.46",
+   "xg": "2.88"
   },
   {
    "chance": 50,
@@ -5168,7 +5210,7 @@
    "second": "Justin",
    "status": "a",
    "team": "LEE",
-   "xa": "1.43",
+   "xa": "1.52",
    "xg": "0.83"
   },
   {
@@ -5196,8 +5238,8 @@
    "second": "Muharemović",
    "status": "a",
    "team": "LEE",
-   "xa": "0.41",
-   "xg": "1.18"
+   "xa": "0.42",
+   "xg": "1.20"
   },
   {
    "chance": 50,
@@ -5224,8 +5266,8 @@
    "second": "Okafor",
    "status": "a",
    "team": "LEE",
-   "xa": "0.71",
-   "xg": "1.40"
+   "xa": "0.90",
+   "xg": "1.48"
   },
   {
    "chance": 0,
@@ -5247,10 +5289,10 @@
    "dfk": null,
    "id": 338,
    "name": "Ampadu",
-   "news": "Suspended until 29 Dec",
+   "news": "",
    "pen": null,
    "second": "Ampadu",
-   "status": "s",
+   "status": "a",
    "team": "LEE",
    "xa": "1.21",
    "xg": "0.61"
@@ -5322,7 +5364,7 @@
    "second": "Gruev",
    "status": "a",
    "team": "LEE",
-   "xa": "0.00",
+   "xa": "0.01",
    "xg": "0.00"
   },
   {
@@ -5350,8 +5392,8 @@
    "second": "Calvert-Lewin",
    "status": "a",
    "team": "LEE",
-   "xa": "0.75",
-   "xg": "10.13"
+   "xa": "0.77",
+   "xg": "10.21"
   },
   {
    "chance": 100,
@@ -5365,7 +5407,7 @@
    "status": "a",
    "team": "LEE",
    "xa": "0.36",
-   "xg": "0.78"
+   "xg": "1.07"
   },
   {
    "chance": 0,
@@ -5576,20 +5618,6 @@
    "team": "LIV",
    "xa": "0.37",
    "xg": "1.10"
-  },
-  {
-   "chance": 50,
-   "cor": null,
-   "dfk": null,
-   "id": 363,
-   "name": "Leoni",
-   "news": "Knee injury - 50% chance of playing",
-   "pen": null,
-   "second": "Leoni",
-   "status": "d",
-   "team": "LIV",
-   "xa": "0.00",
-   "xg": "0.00"
   },
   {
    "chance": null,
@@ -7450,7 +7478,7 @@
    "second": "van Hecke",
    "status": "a",
    "team": "TOT",
-   "xa": "0.98",
+   "xa": "0.99",
    "xg": "1.97"
   },
   {
@@ -7506,8 +7534,8 @@
    "second": "Tonali",
    "status": "a",
    "team": "TOT",
-   "xa": "1.97",
-   "xg": "1.45"
+   "xa": "1.98",
+   "xg": "1.57"
   },
   {
    "chance": 0,
@@ -7562,8 +7590,8 @@
    "second": "Porro Sauceda",
    "status": "a",
    "team": "TOT",
-   "xa": "1.19",
-   "xg": "1.29"
+   "xa": "1.50",
+   "xg": "1.38"
   },
   {
    "chance": 0,
@@ -7604,7 +7632,7 @@
    "second": "van de Ven",
    "status": "a",
    "team": "TOT",
-   "xa": "0.34",
+   "xa": "0.35",
    "xg": "0.76"
   },
   {
@@ -7632,7 +7660,7 @@
    "second": "Udogie",
    "status": "a",
    "team": "TOT",
-   "xa": "0.86",
+   "xa": "0.87",
    "xg": "0.00"
   },
   {
@@ -7688,8 +7716,8 @@
    "second": "Kudus",
    "status": "a",
    "team": "TOT",
-   "xa": "1.47",
-   "xg": "1.72"
+   "xa": "1.51",
+   "xg": "1.79"
   },
   {
    "chance": 0,
@@ -7717,7 +7745,7 @@
    "status": "a",
    "team": "TOT",
    "xa": "0.56",
-   "xg": "0.78"
+   "xg": "0.86"
   },
   {
    "chance": 100,
@@ -7730,8 +7758,8 @@
    "second": "Maddison",
    "status": "a",
    "team": "TOT",
-   "xa": "1.10",
-   "xg": "1.95"
+   "xa": "1.13",
+   "xg": "2.49"
   },
   {
    "chance": 100,
@@ -7856,7 +7884,7 @@
    "second": "Fernandes",
    "status": "a",
    "team": "TOT",
-   "xa": "1.09",
+   "xa": "1.11",
    "xg": "0.38"
   },
   {
@@ -7870,8 +7898,8 @@
    "second": "Solanke-Mitchell",
    "status": "a",
    "team": "TOT",
-   "xa": "0.37",
-   "xg": "4.39"
+   "xa": "0.46",
+   "xg": "4.47"
   },
   {
    "chance": 0,
@@ -7926,8 +7954,8 @@
    "second": "Williams-Barnett",
    "status": "a",
    "team": "TOT",
-   "xa": "0.66",
-   "xg": "1.19"
+   "xa": "0.67",
+   "xg": "1.22"
   },
   {
    "chance": 100,
@@ -7940,7 +7968,7 @@
    "second": "Danso",
    "status": "a",
    "team": "SUN",
-   "xa": "0.25",
+   "xa": "0.26",
    "xg": "0.57"
   },
   {
@@ -7977,10 +8005,10 @@
    "dfk": null,
    "id": 532,
    "name": "Ballard",
-   "news": "Hamstring injury - Expected back 2 Jan",
+   "news": "",
    "pen": null,
    "second": "Ballard",
-   "status": "i",
+   "status": "a",
    "team": "SUN",
    "xa": "0.16",
    "xg": "0.31"
@@ -7996,8 +8024,8 @@
    "second": "Mukiele",
    "status": "a",
    "team": "SUN",
-   "xa": "1.01",
-   "xg": "1.25"
+   "xa": "1.02",
+   "xg": "1.44"
   },
   {
    "chance": null,
@@ -8010,8 +8038,8 @@
    "second": "Hume",
    "status": "a",
    "team": "SUN",
-   "xa": "1.86",
-   "xg": "1.75"
+   "xa": "1.87",
+   "xg": "1.80"
   },
   {
    "chance": 75,
@@ -8038,8 +8066,8 @@
    "second": "Mandava",
    "status": "a",
    "team": "SUN",
-   "xa": "0.56",
-   "xg": "0.12"
+   "xa": "0.76",
+   "xg": "0.15"
   },
   {
    "chance": 0,
@@ -8080,7 +8108,7 @@
    "second": "O'Nien",
    "status": "a",
    "team": "SUN",
-   "xa": "0.31",
+   "xa": "0.33",
    "xg": "1.33"
   },
   {
@@ -8136,7 +8164,7 @@
    "second": "Diarra",
    "status": "a",
    "team": "SUN",
-   "xa": "0.63",
+   "xa": "0.64",
    "xg": "0.24"
   },
   {
@@ -8164,8 +8192,8 @@
    "second": "Sadiki",
    "status": "a",
    "team": "SUN",
-   "xa": "0.55",
-   "xg": "0.64"
+   "xa": "0.76",
+   "xg": "0.68"
   },
   {
    "chance": 0,
@@ -8243,13 +8271,13 @@
    "dfk": 2,
    "id": 551,
    "name": "N.Angulo",
-   "news": "",
+   "news": "Suspended until 2 Jan",
    "pen": null,
    "second": "Angulo",
-   "status": "a",
+   "status": "s",
    "team": "SUN",
-   "xa": "0.36",
-   "xg": "0.83"
+   "xa": "0.42",
+   "xg": "0.95"
   },
   {
    "chance": 0,
@@ -8271,10 +8299,10 @@
    "dfk": null,
    "id": 553,
    "name": "Isidor",
-   "news": "Hamstring injury - 75% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Isidor",
-   "status": "d",
+   "status": "a",
    "team": "SUN",
    "xa": "0.23",
    "xg": "3.72"
@@ -8304,8 +8332,8 @@
    "second": "Ahoka",
    "status": "a",
    "team": "SUN",
-   "xa": "0.40",
-   "xg": "0.55"
+   "xa": "0.44",
+   "xg": "0.57"
   },
   {
    "chance": null,
@@ -8346,8 +8374,8 @@
    "second": "Tutierov",
    "status": "a",
    "team": "SUN",
-   "xa": "0.01",
-   "xg": "0.08"
+   "xa": "0.02",
+   "xg": "0.55"
   },
   {
    "chance": 0,
