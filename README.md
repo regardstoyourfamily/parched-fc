@@ -57,4 +57,4 @@ On Lineup and Lockout (ours) and Opponent (theirs, `pfc-xi-<team id>`, read by `
 
 ## Scores
 
-Opponent tab, once a match has kicked off. Points typed per player (`pfc-scores`, per device and gameweek); `notes.scores` in data.js pre-fills ours. `liveSide()` = points in + xSC for starters without a score. A starter on 0 did not play and triggers one auto-emergency: the lowest non-zero bench score.
+Ours on Lineup, theirs on Opponent, once a match has kicked off. Points typed per player (`pfc-scores`, per device and gameweek); `notes.scores` in data.js pre-fills ours. `liveSide()` = points in + xSC for starters without a score. A starter on 0 did not play and triggers one auto-emergency: the lowest non-zero bench score.

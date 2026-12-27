@@ -116,6 +116,7 @@
   .lkc b { color: var(--text); }
   [hidden] { display: none !important; }
   .scorebar { margin: 12px 20px 0; display: flex; align-items: center; gap: 12px; }
+  .scorebar p b { color: var(--text); }
   .scorebar p { flex: 1; margin: 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
   .scorebar .ebtn { flex: none; }
   .pin { width: 64px; height: 40px; margin: 4px 0; box-sizing: border-box; padding: 0 8px; border: 1px solid #48484A; border-radius: 10px; background: #2C2C2E; color: var(--text); font: inherit; font-size: 17px; font-weight: 600; text-align: center; -moz-appearance: textfield; }
@@ -491,6 +492,7 @@
     let rec = A.xi, source = 'numbers', card = '';
     const open = p => !(Date.parse((L.clubs[p.club] || {}).at || '') <= Date.now());  // comparisons only matter while both can still move
     if (editing) return header('Edit XI', `GW${L.gw} · match your SuperCoach team`) + editor();
+    if (scoring) return header('Scores', `GW${L.gw} · copy them from SuperCoach`) + scoreEditor(sides(currentOpp().id)[0]);
     if (M.set) {
       rec = M.xi.map(p => byName[p.name]); source = 'set';
       const has = new Set(rec.map(p => p.name)), num = new Set(A.xi.map(p => p.name));
@@ -519,7 +521,7 @@
     }
     const recSet = new Set(rec.map(p => p.name));
     const bench = D.squad.filter(p => !recSet.has(p.name)).sort((a, b) => ORDER[a.pos] - ORDER[b.pos]);
-    const counts = { easy: 0, tags: 0, flags: 0 };
+    const counts = { pts: scoresNow(), easy: 0, tags: 0, flags: 0 };
     const xiHtml = GROUPS.map(([label, pos]) => {
       const ps = rec.filter(p => p.pos === pos);
       return ps.length ? `<div class="section"><div class="label">${label}</div><div class="list">${ps.map(p => fixtureRow(p, counts)).join('')}</div></div>` : '';
@@ -533,7 +535,7 @@
       ? `<span class="tag solio" style="margin-left:6px">My pick</span>`
       : `<span class="tag sp" style="margin-left:6px">Statistical</span>`;
     const total = rec.reduce((t, p) => t + xsc(p).x, 0);
-    return header('Lineup', `GW${L.gw} · ${shape(rec)} · ${total.toFixed(1)} xSC ${badge}`, updatedLine()) + staleBanner() + editBtn() + tiles + card + xiHtml + benchHtml + catCredit();
+    return header('Lineup', `GW${L.gw} · ${shape(rec)} · ${total.toFixed(1)} xSC ${badge}`, updatedLine()) + staleBanner() + editBtn() + tiles + scoreBar(sides(currentOpp().id)[0]) + card + xiHtml + benchHtml + catCredit();
   }
 
   // ---------- Opponent: their best XI on the same xSC numbers ----------
@@ -643,8 +645,15 @@
     const xi = myXI().xi, on = new Set(xi.map(p => p.id)), O = oppXI(id);
     return [{ t: SC.myTeam, xi, bench: D.squad.filter(p => !on.has(p.id)) }, { t: id, xi: O.xi, bench: O.bench }];
   }
-  function scoreEditor(id) {
-    return `<p class="why" style="padding:12px 20px 0">Players who have locked. Enter points once their match has finished. Use 0 for a player who didn't play.</p><form id="scoreform">` + sides(id).map(({ t, xi, bench }) => {
+  // Score line and button: ours on Lineup, theirs on Opponent
+  function scoreBar({ xi, bench }) {
+    if (!xi.concat(bench).some(lockedNow)) return '';
+    const d = liveSide(xi, bench), P = scoresNow();
+    const line = d.any ? `<b>${d.total.toFixed(1)} projected</b> · ${d.pts} in, ${d.left.length} to come` : 'Add scores to see a projected final.';
+    return `<div class="scorebar"><p>${line}${d.cover ? `<br>Auto-emergency: ${esc(d.cover.name)} ${P[d.cover.id]}` : ''}${d.missing.length ? `<br><span style="color:#FFD60A">Locked, no score yet: ${esc(d.missing.map(p => p.name).join(', '))}</span>` : ''}</p><button type="button" class="ebtn" data-sc="open">${d.any ? 'Edit scores' : 'Add scores'}</button></div>`;
+  }
+  function scoreEditor(side) {
+    return `<p class="why" style="padding:12px 20px 0">Players who have locked. Enter points once their match has finished. Use 0 for a player who didn't play.</p><form id="scoreform">` + [side].map(({ t, xi, bench }) => {
       const rows = xi.map(p => [p, true]).concat(bench.map(p => [p, false])).filter(([p]) => lockedNow(p)).map(([p, on]) => {
         const v = scoring[p.id];
         return `<label class="erow"><i style="background:${color(p.club)}"></i><span class="lkn"${on ? '' : ' style="color:var(--muted);font-weight:500"'}>${esc(p.name)}</span><span class="club">${p.club}</span><span class="grow"></span>${on ? '' : '<span class="tag sp">Bench</span>'}<input class="pin" type="number" step="1" min="-50" max="150" data-pt="${p.id}" aria-label="${esc(p.name)} points" placeholder="–" value="${v == null ? '' : esc(String(v))}"></label>`;
@@ -678,16 +687,13 @@
 
   function opponent() {
     const { ids, fixed, id } = currentOpp();
-    if (scoring) return header('Scores', `GW${L.gw} · copy them from SuperCoach`) + scoreEditor(id);
+    if (scoring) return header('Scores', `GW${L.gw} · copy them from SuperCoach`) + scoreEditor(sides(id)[1]);
     if (editing) return header('Edit XI', `GW${L.gw} · match ${esc(teamName(id))} in SuperCoach`) + editor();
     const A = oppXI(id);
-    const [us, them] = sides(id).map(x => liveSide(x.xi, x.bench)), S = us.any || them.any, started = [...D.squad, ...SC.teams[id]].some(lockedNow);
+    const [us, them] = sides(id).map(x => liveSide(x.xi, x.bench)), S = us.any || them.any;
     const mine = S ? us.total : myRecTotal(), theirs = S ? them.total : A.total, margin = mine - theirs;
     const under = (t, d) => S ? `${d.pts} in · ${d.left.length} to come` : LG ? ladderLine(t) : '';
     const sub = x => x ? `<small style="margin-top:4px">${esc(x)}</small>` : '';
-    const gaps = [[SC.myTeam, us], [id, them]].filter(([, d]) => d.missing.length).map(([t, d]) => `${teamName(t)} ${d.missing.length}`);
-    const subs = [[SC.myTeam, us], [id, them]].filter(([, d]) => d.cover).map(([t, d]) => `${teamName(t)}: ${d.cover.name} ${scoresNow()[d.cover.id]}`);
-    const scoreBar = started ? `<div class="scorebar"><p>${S ? 'Points in, plus xSC for starters without a score.' : 'Add scores to see a projected final.'}${subs.length ? ` Auto-emergency: ${esc(subs.join(', '))}.` : ''}${gaps.length ? `<br><span style="color:#FFD60A">Locked, no score yet: ${esc(gaps.join(' · '))}</span>` : ''}</p><button type="button" class="ebtn" data-sc="open">${S ? 'Edit scores' : 'Add scores'}</button></div>` : '';
     const counts = { pts: scoresNow(), easy: 0, tags: 0, flags: 0 };
     const xiHtml = GROUPS.map(([label, pos]) => {
       const ps = A.xi.filter(p => p.pos === pos);
@@ -700,7 +706,7 @@
     const tiles = `<div class="tiles"><div class="tile"><small>Parched FC</small><b>${mine.toFixed(1)}</b>${sub(under(SC.myTeam, us))}</div>
        <div class="tile"><small>${esc(teamName(id))}</small><b>${theirs.toFixed(1)}</b>${sub(under(id, them))}</div>
        <div class="tile"><small>Margin</small><b style="color:${margin >= 0 ? '#30D158' : '#FF6961'}">${margin >= 0 ? '+' : '−'}${Math.abs(margin).toFixed(1)}</b>${S ? sub('Projected final') : ''}</div></div>`;
-    return header('Opponent', `GW${L.gw} · ${esc(teamName(id))} · ${A.f} · ${A.total.toFixed(1)} xSC`, updatedLine()) + editBtn(id) + staleBanner() + pickNote + picker + tiles + scoreBar +
+    return header('Opponent', `GW${L.gw} · ${esc(teamName(id))} · ${A.f} · ${A.total.toFixed(1)} xSC`, updatedLine()) + editBtn(id) + staleBanner() + pickNote + picker + tiles + scoreBar(sides(id)[1]) +
       `<div class="callout"><b>${S ? 'Their danger men to come' : 'Their danger men'}</b><p>${esc(danger || 'Everyone has a score.')}</p><p style="margin-top:6px;font-size:12px;color:var(--muted)">${A.set ? 'Their XI as you entered it.' : 'Their best XI on our xSC model. Their real picks may differ: tap Edit XI to match them.'}</p></div>` + xiHtml + benchHtml + catCredit();
   }
 
