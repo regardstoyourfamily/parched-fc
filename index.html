@@ -115,6 +115,12 @@
   .lkc { font-size: 13px; color: var(--muted); border-top: .5px solid #3A3A3C; margin-top: 8px; padding-top: 9px; }
   .lkc b { color: var(--text); }
   [hidden] { display: none !important; }
+  .scorebar { margin: 12px 20px 0; display: flex; align-items: center; gap: 12px; }
+  .scorebar p { flex: 1; margin: 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+  .scorebar .ebtn { flex: none; }
+  .pin { width: 64px; height: 40px; margin: 4px 0; box-sizing: border-box; padding: 0 8px; border: 1px solid #48484A; border-radius: 10px; background: #2C2C2E; color: var(--text); font: inherit; font-size: 17px; font-weight: 600; text-align: center; -moz-appearance: textfield; }
+  .pin::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .pin:focus { outline: 2px solid var(--orange); }
 </style>
 </head>
 <body>
@@ -404,7 +410,7 @@
       <div class="stats"><span class="fix">${esc(c.fix)}</span><span>${m.join(' · ')}</span></div>
       <div class="stats" style="font-size:12px;align-items:center">${c.ko ? `<span>${esc(c.ko)}</span>` : ''}${flagTag(p)}${warn.map(t => `<span style="color:#FFD60A">${esc(t)}</span>`).join('')}</div>
       ${tagHtml ? `<div class="tags">${tagHtml}</div>` : ''}
-    </div><div class="xsc"><b>${X.x.toFixed(1)}</b><small>xSC</small></div></summary>
+    </div><div class="xsc">${counts && counts.pts && Number.isFinite(counts.pts[p.id]) ? `<b style="color:var(--orange)">${counts.pts[p.id]}</b><small>pts</small>` : `<b>${X.x.toFixed(1)}</b><small>xSC</small>`}</div></summary>
     <div class="bd">${bd}<span style="color:var(--text);font-weight:600">xSC</span><b>${X.x.toFixed(1)}</b>
       ${cat ? `<span class="note">FPL Cat: ${pct(cat.start_chance)}% to start · ${Math.round(cat.expected_minutes)} expected mins (on trial, not in xSC).</span>` : ''}
       <span class="note">${Math.round(X.pApp * 100)}% chance he plays · ${Math.round(X.p60 * 100)}% of his games go 60+ mins. ${mult}</span></div></details>`;
@@ -610,25 +616,92 @@
     const fixed = fixtureOpp() || (D.opponent && SC.teams[D.opponent] ? String(D.opponent) : null);
     return { ids, fixed, id: fixed ? fixed : (oppSel && SC.teams[oppSel] ? oppSel : ids[0]) };
   }
+  // Scores typed in during a live gameweek: { player id: points }, per device, cleared each gameweek.
+  // data.js notes.scores fills in ours until something is saved on the device.
+  let scoreMem = null, scoring = null;
+  function scoresNow() {
+    let m = scoreMem;
+    try { m = JSON.parse(localStorage.getItem('pfc-scores') || 'null') || m; } catch (e) { /* storage unavailable */ }
+    const seed = D.notes && D.notes.gw === L.gw && D.notes.scores || {};
+    return Object.assign({}, seed, m && m.gw === L.gw ? m.pts : null);  // null = cleared on this device
+  }
+  function keepScores(pts) {
+    scoreMem = { gw: L.gw, pts };
+    try { localStorage.setItem('pfc-scores', JSON.stringify(scoreMem)); } catch (e) { /* storage unavailable */ }
+  }
+  const lockedNow = p => Date.parse((L.clubs[p.club] || {}).at || '') <= Date.now();
+  // Points in, plus xSC for starters without a score. A starter on 0 did not play, so one
+  // auto-emergency comes in: the lowest non-zero bench score.
+  function liveSide(xi, bench) {
+    const P = scoresNow(), has = p => Number.isFinite(P[p.id]);
+    const done = xi.filter(has), left = xi.filter(p => !has(p));
+    const cover = done.some(p => P[p.id] === 0) ? bench.filter(p => P[p.id]).sort((a, b) => P[a.id] - P[b.id])[0] : null;
+    const pts = done.reduce((n, p) => n + P[p.id], 0) + (cover ? P[cover.id] : 0);
+    return { any: done.length > 0, pts, left, cover, missing: xi.concat(bench).filter(p => !has(p) && lockedNow(p)), total: pts + left.reduce((n, p) => n + xsc(p).x, 0) };
+  }
+  function sides(id) {
+    const xi = myXI().xi, on = new Set(xi.map(p => p.id)), O = oppXI(id);
+    return [{ t: SC.myTeam, xi, bench: D.squad.filter(p => !on.has(p.id)) }, { t: id, xi: O.xi, bench: O.bench }];
+  }
+  function scoreEditor(id) {
+    return `<p class="why" style="padding:12px 20px 0">Players who have locked. Enter points once their match has finished. Use 0 for a player who didn't play.</p><form id="scoreform">` + sides(id).map(({ t, xi, bench }) => {
+      const rows = xi.map(p => [p, true]).concat(bench.map(p => [p, false])).filter(([p]) => lockedNow(p)).map(([p, on]) => {
+        const v = scoring[p.id];
+        return `<label class="erow"><i style="background:${color(p.club)}"></i><span class="lkn"${on ? '' : ' style="color:var(--muted);font-weight:500"'}>${esc(p.name)}</span><span class="club">${p.club}</span><span class="grow"></span>${on ? '' : '<span class="tag sp">Bench</span>'}<input class="pin" type="number" step="1" min="-50" max="150" data-pt="${p.id}" aria-label="${esc(p.name)} points" placeholder="–" value="${v == null ? '' : esc(String(v))}"></label>`;
+      }).join('');
+      return rows ? `<div class="section"><div class="label">${esc(teamName(t).toUpperCase())}</div><div class="list">${rows}</div></div>` : '';
+    }).join('') + `<div class="ebar"><span class="grow"></span><button type="button" class="ebtn" data-sc="cancel">Cancel</button><button type="submit" class="ebtn go">Save</button></div></form>`;
+  }
+  document.addEventListener('input', e => {
+    const k = e.target.dataset && e.target.dataset.pt;
+    if (k && scoring) scoring[k] = e.target.value;
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-sc]');
+    if (!b) return;
+    scoring = b.dataset.sc === 'open' ? scoresNow() : null;
+    show(false);
+  });
+  document.addEventListener('submit', e => {
+    if (e.target.id !== 'scoreform') return;
+    e.preventDefault();
+    const out = {};
+    for (const k in scoring) { const v = String(scoring[k] == null ? '' : scoring[k]).trim(); out[k] = v === '' || !Number.isFinite(+v) ? null : Math.round(+v); }
+    keepScores(out);
+    scoring = null;
+    if (document.activeElement) document.activeElement.blur();
+    show(false);
+  });
+  window.addEventListener('hashchange', () => { scoring = null; });
+  // A background data update must not redraw the page while scores are being typed
+  const refresh = () => { if (!scoring) show(true); };
+
   function opponent() {
     const { ids, fixed, id } = currentOpp();
+    if (scoring) return header('Scores', `GW${L.gw} · copy them from SuperCoach`) + scoreEditor(id);
     if (editing) return header('Edit XI', `GW${L.gw} · match ${esc(teamName(id))} in SuperCoach`) + editor();
     const A = oppXI(id);
-    const mine = myRecTotal(), margin = mine - A.total;
-    const counts = { easy: 0, tags: 0, flags: 0 };
+    const [us, them] = sides(id).map(x => liveSide(x.xi, x.bench)), S = us.any || them.any, started = [...D.squad, ...SC.teams[id]].some(lockedNow);
+    const mine = S ? us.total : myRecTotal(), theirs = S ? them.total : A.total, margin = mine - theirs;
+    const under = (t, d) => S ? `${d.pts} in · ${d.left.length} to come` : LG ? ladderLine(t) : '';
+    const sub = x => x ? `<small style="margin-top:4px">${esc(x)}</small>` : '';
+    const gaps = [[SC.myTeam, us], [id, them]].filter(([, d]) => d.missing.length).map(([t, d]) => `${teamName(t)} ${d.missing.length}`);
+    const subs = [[SC.myTeam, us], [id, them]].filter(([, d]) => d.cover).map(([t, d]) => `${teamName(t)}: ${d.cover.name} ${scoresNow()[d.cover.id]}`);
+    const scoreBar = started ? `<div class="scorebar"><p>${S ? 'Points in, plus xSC for starters without a score.' : 'Add scores to see a projected final.'}${subs.length ? ` Auto-emergency: ${esc(subs.join(', '))}.` : ''}${gaps.length ? `<br><span style="color:#FFD60A">Locked, no score yet: ${esc(gaps.join(' · '))}</span>` : ''}</p><button type="button" class="ebtn" data-sc="open">${S ? 'Edit scores' : 'Add scores'}</button></div>` : '';
+    const counts = { pts: scoresNow(), easy: 0, tags: 0, flags: 0 };
     const xiHtml = GROUPS.map(([label, pos]) => {
       const ps = A.xi.filter(p => p.pos === pos);
       return ps.length ? `<div class="section"><div class="label">${label}</div><div class="list">${ps.map(p => fixtureRow(p, counts)).join('')}</div></div>` : '';
     }).join('');
     const benchHtml = `<div class="section" style="padding-top:24px"><div class="label">BENCH</div><div class="list">${A.bench.map(p => fixtureRow(p, counts)).join('')}</div></div>`;
-    const danger = A.xi.slice().sort((a, b) => b.X.x - a.X.x).slice(0, 3).map(p => `${p.name} ${p.X.x.toFixed(1)}`).join(' · ');
+    const danger = (S ? A.xi.filter(p => them.left.some(q => q.id === p.id)) : A.xi).slice().sort((a, b) => b.X.x - a.X.x).slice(0, 3).map(p => `${p.name} ${p.X.x.toFixed(1)}`).join(' · ');
     const pickNote = fixed ? '' : (LG ? `<p class="why" style="padding:0 4px 8px;font-size:12px">GW${L.gw} draw not loaded yet. Pick a team.</p>` : '');
     const picker = fixed ? '' : `<div class="filters">${ids.map(t => `<button type="button" data-opp="${t}" class="${t === id ? 'on' : ''}" aria-pressed="${t === id}">${esc(teamName(t))}${LG && LG.teams[t] ? ` · ${esc(LG.teams[t].manager)}` : ''}</button>`).join('')}</div>`;
-    const tiles = `<div class="tiles"><div class="tile"><small>Parched FC</small><b>${mine.toFixed(1)}</b>${LG ? `<small style="margin-top:4px">${esc(ladderLine(SC.myTeam))}</small>` : ''}</div>
-       <div class="tile"><small>${esc(teamName(id))}</small><b>${A.total.toFixed(1)}</b>${LG ? `<small style="margin-top:4px">${esc(ladderLine(id))}</small>` : ''}</div>
-       <div class="tile"><small>Margin</small><b style="color:${margin >= 0 ? '#30D158' : '#FF6961'}">${margin >= 0 ? '+' : '−'}${Math.abs(margin).toFixed(1)}</b></div></div>`;
-    return header('Opponent', `GW${L.gw} · ${esc(teamName(id))} · ${A.f} · ${A.total.toFixed(1)} xSC`, updatedLine()) + editBtn(id) + staleBanner() + pickNote + picker + tiles +
-      `<div class="callout"><b>Their danger men</b><p>${esc(danger)}</p><p style="margin-top:6px;font-size:12px;color:var(--muted)">${A.set ? 'Their XI as you entered it.' : 'Their best XI on our xSC model. Their real picks may differ: tap Edit XI to match them.'}</p></div>` + xiHtml + benchHtml + catCredit();
+    const tiles = `<div class="tiles"><div class="tile"><small>Parched FC</small><b>${mine.toFixed(1)}</b>${sub(under(SC.myTeam, us))}</div>
+       <div class="tile"><small>${esc(teamName(id))}</small><b>${theirs.toFixed(1)}</b>${sub(under(id, them))}</div>
+       <div class="tile"><small>Margin</small><b style="color:${margin >= 0 ? '#30D158' : '#FF6961'}">${margin >= 0 ? '+' : '−'}${Math.abs(margin).toFixed(1)}</b>${S ? sub('Projected final') : ''}</div></div>`;
+    return header('Opponent', `GW${L.gw} · ${esc(teamName(id))} · ${A.f} · ${A.total.toFixed(1)} xSC`, updatedLine()) + editBtn(id) + staleBanner() + pickNote + picker + tiles + scoreBar +
+      `<div class="callout"><b>${S ? 'Their danger men to come' : 'Their danger men'}</b><p>${esc(danger || 'Everyone has a score.')}</p><p style="margin-top:6px;font-size:12px;color:var(--muted)">${A.set ? 'Their XI as you entered it.' : 'Their best XI on our xSC model. Their real picks may differ: tap Edit XI to match them.'}</p></div>` + xiHtml + benchHtml + catCredit();
   }
 
   // ---------- Lockout: team news and lock times in order, for us and the opponent ----------
@@ -844,14 +917,14 @@
   L = buildLive(null, null);
   show(false);
   Promise.all([getJSON('solio.json'), getJSON('fpl.json')]).then(([s, f]) => {
-    if (s || f) { L = buildLive(s, f); show(true); }
+    if (s || f) { L = buildLive(s, f); refresh(); }
   });
-  loadCat().then(ok => { if (ok) show(true); });
+  loadCat().then(ok => { if (ok) refresh(); });
   // Reopening the app from the Home Screen refreshes the live data.
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible') return;
-    loadCat().then(ok => { if (ok) show(true); });
-    Promise.all([getJSON('solio.json'), getJSON('fpl.json')]).then(([s, f]) => { if (s || f) { L = buildLive(s, f); show(true); } });
+    loadCat().then(ok => { if (ok) refresh(); });
+    Promise.all([getJSON('solio.json'), getJSON('fpl.json')]).then(([s, f]) => { if (s || f) { L = buildLive(s, f); refresh(); } });
   });
 })();
 </script>

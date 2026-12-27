@@ -54,3 +54,7 @@ When FPL lists one of our XI as out, `myXI()` brings in the best legal cover. `h
 ## Edit XI
 
 On Lineup and Lockout (ours) and Opponent (theirs, `pfc-xi-<team id>`, read by `oppXI()`). Saves his real SuperCoach XI in the browser (`pfc-xi`), per device and per gameweek. While set, `myXI()` returns it untouched, so Lineup, Lockout and the Opponent margin all follow it. Comparisons only show for players who haven't locked.
+
+## Scores
+
+Opponent tab, once a match has kicked off. Points typed per player (`pfc-scores`, per device and gameweek); `notes.scores` in data.js pre-fills ours. `liveSide()` = points in + xSC for starters without a score. A starter on 0 did not play and triggers one auto-emergency: the lowest non-zero bench score.

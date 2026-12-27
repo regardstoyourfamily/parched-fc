@@ -49,6 +49,8 @@ window.PFC_DATA = {
   notes: {
     gw: 17,
     xi: ['Verbruggen', 'Van Hecke', 'Vuskovic', 'Truffert', 'Kerkez', 'Palmer', 'Caicedo', 'Anderson', 'Ahoka', 'Anthony', 'Mbeumo'],
+    // Our points so far, by player id (Tom, 27 Dec). Scores saved on the device win.
+    scores: { 87: 13, 618: 15, 620: 15, 123: 5, 404: 4, 424: 8, 812: 8, 127: 7, 371: 0, 384: 0, 112: 3 },
     closeCall: 'Kerkez over Truffert. Kerkez\u2019s fixture (@ HUL) is worth about 1.6 points more: roughly 0.7 from the higher clean-sheet chance (37% v 21%) and 0.9 from fewer goals conceded. That outweighs Truffert\u2019s 0.5 higher base average and his extra 9 minutes a game.'
   }
 };
