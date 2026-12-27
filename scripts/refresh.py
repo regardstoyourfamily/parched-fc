@@ -74,6 +74,17 @@ def fix_text(fx):
     return "v " + fx[3:] if fx.startswith("vs ") else fx
 
 
+def club_code(name):
+    """Solio mixes short and full names ("Leeds", "Leeds United"), so try both."""
+    name = name.strip()
+    short = re.sub(r"\s+(United|City|Town|Hotspur|Albion|Wanderers|and Hove Albion|& Hove Albion)$", "", name)
+    full = {"Manchester City": "MCI", "Manchester United": "MUN", "Man United": "MUN"}
+    code = CLUB_CODES.get(name) or full.get(name) or CLUB_CODES.get(short)
+    if name and not code:
+        print("WARNING: unknown Solio club name:", name)
+    return code
+
+
 def parse_solio(md):
     t = tables(md)
     gw = re.search(r"Gameweek (\d+)", md)
@@ -85,11 +96,11 @@ def parse_solio(md):
         clubs.setdefault(code, {}).update({k: v for k, v in kw.items() if v is not None})
 
     for row in section(t, ["attacking fixtures"]):
-        code = CLUB_CODES.get(row.get("Team", ""))
+        code = club_code(row.get("Team", ""))
         if code:
             put(code, gf=num(row.get("Proj. G For")), ga=num(row.get("Proj. G Against")), fix=fix_text(row.get("Fixtures", "")))
     for row in section(t, ["clean sheet"]):
-        code = CLUB_CODES.get(row.get("Team", ""))
+        code = club_code(row.get("Team", ""))
         if code:
             put(code, ga=num(row.get("Proj. G Against")), cs=num(row.get("CS %")), fix=fix_text(row.get("Fixtures", "")))
 
@@ -290,8 +301,13 @@ def main():
         new = old
     if not new["clubs"]:
         sys.exit("Solio page had no club tables; leaving the old file in place")
-    if old.get("generated") != new["generated"]:
-        if old.get("clubs") and old.get("gw") == new["gw"] and old["clubs"] != new["clubs"]:
+    if len(new["clubs"]) < 20:
+        print("WARNING: only %d clubs in the Solio feed" % len(new["clubs"]))
+    same = old.get("generated") == new["generated"]
+    if not same or set(old.get("clubs", {})) != set(new["clubs"]):  # also rewrite when a parser fix finds more clubs
+        if same:
+            new["prev"], new["prevGenerated"] = old.get("prev"), old.get("prevGenerated")
+        elif old.get("clubs") and old.get("gw") == new["gw"] and old["clubs"] != new["clubs"]:
             new["prev"], new["prevGenerated"] = old["clubs"], old.get("generated")
         elif old.get("gw") == new["gw"]:
             new["prev"], new["prevGenerated"] = old.get("prev"), old.get("prevGenerated")

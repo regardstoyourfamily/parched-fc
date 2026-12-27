@@ -347,7 +347,7 @@
     const order = { GK: 0, DEF: 1, MID: 2, FWD: 3 };
     const bench = sq.filter(p => !inXi.has(p.name)).sort((a, b) => order[a.pos] - order[b.pos] || b.X.x - a.X.x);
     let tight = null;
-    for (const b of bench) for (const s of best.xi) if (s.pos === b.pos && s.X.x - b.X.x >= 0 && (!tight || s.X.x - b.X.x < tight.gap)) tight = { s, b, gap: s.X.x - b.X.x };
+    for (const b of bench) for (const s of best.xi) if (s.pos === b.pos && b.X.pApp > 0 && s.X.x - b.X.x >= 0 && (!tight || s.X.x - b.X.x < tight.gap)) tight = { s, b, gap: s.X.x - b.X.x };
     return Object.assign(best, { bench, tight });
   }
   // The two components that most separate two players, in plain English.
@@ -388,9 +388,15 @@
 
   // ---------- Shared: one player row with this week's fixture numbers and xSC (tap to expand) ----------
   function fixtureRow(p, counts) {
-    const c = L.clubs[p.club];
-    if (!c) return '';
-    const X = xsc(p);
+    const c = L.clubs[p.club], X = xsc(p);
+    if (!c) {  // no Solio numbers for his club: still show him
+      const f = ((L.run || {})[p.club] || []).find(r => r[0] === L.gw);
+      if (counts) { counts.easy++; if (injury(p)) counts.flags++; }
+      return `<details class="row"><summary><div class="edge" style="background:${color(p.club)}"></div><div class="body">
+        <div class="top"><span class="name">${esc(p.name)}</span><span class="club">${p.club}</span></div>
+        <div class="stats">${f ? `<span class="fix">${f[2] ? 'v' : '@'} ${esc(f[1])}</span>` : ''}<span style="color:#FFD60A">No Solio odds yet</span>${flagTag(p)}</div>
+      </div><div class="xsc"><b>${X.x.toFixed(1)}</b><small>xSC</small></div></summary><div class="bd"><span class="note">xSC leaves out his fixture and clean-sheet chance until Solio has them.</span></div></details>`;
+    }
     const pr = L.prev[p.club] || {};
     const d = level(p.pos, c);
     const dPrev = L.prev[p.club] ? level(p.pos, L.prev[p.club]) : null;
