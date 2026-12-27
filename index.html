@@ -178,6 +178,7 @@
     return null;
   }
   function buildLive(solio, fpl) {
+    xcache.clear();  // new data: never reuse numbers worked out from the old
     const live = !!(solio && solio.clubs && Object.keys(solio.clubs).length);
     const gw = live ? solio.gw : D.gw;
     const clubs = {};
@@ -384,7 +385,9 @@
   }
   const header = (title, sub, extra) => `<header><div class="brand">PARCHED FC</div><h1>${title}</h1><p class="sub">${sub}</p>${extra || ''}</header>`;
   const staleBanner = () => L.gw !== D.gw
-    ? `<div class="callout" style="margin-top:12px"><b>Squad data is from GW${D.gw}</b><p>Club odds below are for GW${L.gw}. Send the new SuperCoach data to refresh your squad and free agents.</p></div>` : '';
+    ? `<div class="callout" style="margin-top:12px"><b>Squad data is from GW${D.gw}</b><p>Club odds below are for GW${L.gw}. Send the new SuperCoach data to refresh your squad and free agents.</p></div>`
+    : SC.statsThrough < L.gw - 1
+    ? `<div class="callout" style="margin-top:12px"><b>Player stats are through GW${SC.statsThrough}</b><p>Squads and free agents are up to date, but GW${L.gw - 1} scores aren't in the averages yet.</p></div>` : '';
 
   // ---------- Shared: one player row with this week's fixture numbers and xSC (tap to expand) ----------
   function fixtureRow(p, counts) {
@@ -784,7 +787,7 @@
   function runTable() {
     if (runCache && runCache.key === L.updated) return runCache;
     const T = L.teams, R = L.run, out = { key: L.updated, clubs: {} };
-    if (!T || !R) return (runCache = out);
+    if (!T || !R) return out;
     let g = 0, n = 0;
     for (const k in T) { g += T[k].gf; n += T[k].games; }
     const mu = n ? g / n : 1.4;

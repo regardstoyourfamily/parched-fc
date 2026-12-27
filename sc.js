@@ -765,6 +765,31 @@ window.PFC_SC = {
     }
    },
    {
+    "id": 431,
+    "name": "Donnarumma",
+    "club": "MCI",
+    "pos": "GK",
+    "games": 16,
+    "mins": 1440,
+    "n60": 16,
+    "total": 77,
+    "avg": 4.81,
+    "avg3": 3,
+    "avg5": 4.4,
+    "base": 2.8,
+    "mpg": 90,
+    "comp": {
+     "app": 32,
+     "def": 1,
+     "att": 1,
+     "ga": 0,
+     "cs": 32,
+     "gc": -18,
+     "saves": 39,
+     "neg": -10
+    }
+   },
+   {
     "id": 64,
     "name": "De Cuyper",
     "club": "BHA",
@@ -915,6 +940,31 @@ window.PFC_SC = {
     }
    },
    {
+    "id": 841,
+    "name": "Osorio",
+    "club": "CRY",
+    "pos": "MID",
+    "games": 9,
+    "mins": 281,
+    "n60": 2,
+    "total": 69,
+    "avg": 7.67,
+    "avg3": 18.33,
+    "avg5": 11.6,
+    "base": 3.0,
+    "mpg": 31,
+    "comp": {
+     "app": 11,
+     "def": 9,
+     "att": 16,
+     "ga": 38,
+     "cs": 4,
+     "gc": 0,
+     "saves": 0,
+     "neg": -9
+    }
+   },
+   {
     "id": 823,
     "name": "Andrés",
     "club": "BHA",
@@ -962,31 +1012,6 @@ window.PFC_SC = {
      "gc": 0,
      "saves": 0,
      "neg": -4
-    }
-   },
-   {
-    "id": 263,
-    "name": "Dibling",
-    "club": "EVE",
-    "pos": "MID",
-    "games": 8,
-    "mins": 414,
-    "n60": 4,
-    "total": 40,
-    "avg": 5,
-    "avg3": 7.33,
-    "avg5": 6.4,
-    "base": 3.8,
-    "mpg": 52,
-    "comp": {
-     "app": 12,
-     "def": 10,
-     "att": 14,
-     "ga": 10,
-     "cs": 0,
-     "gc": 0,
-     "saves": 0,
-     "neg": -6
     }
    },
    {
@@ -1062,31 +1087,6 @@ window.PFC_SC = {
      "gc": 0,
      "saves": 0,
      "neg": -9
-    }
-   },
-   {
-    "id": 174,
-    "name": "Emegha",
-    "club": "CHE",
-    "pos": "FWD",
-    "games": 6,
-    "mins": 257,
-    "n60": 2,
-    "total": 47,
-    "avg": 7.83,
-    "avg3": 5,
-    "avg5": 9,
-    "base": 2.5,
-    "mpg": 43,
-    "comp": {
-     "app": 8,
-     "def": 1,
-     "att": 9,
-     "ga": 32,
-     "cs": 0,
-     "gc": 0,
-     "saves": 0,
-     "neg": -3
     }
    }
   ],
@@ -2148,28 +2148,28 @@ window.PFC_SC = {
   ],
   "6368": [
    {
-    "id": 541,
-    "name": "Sels",
-    "club": "NFO",
+    "id": 592,
+    "name": "Kinsky",
+    "club": "TOT",
     "pos": "GK",
     "games": 16,
     "mins": 1440,
     "n60": 16,
-    "total": 73,
-    "avg": 4.56,
-    "avg3": 5.33,
-    "avg5": 5,
-    "base": 3.6,
+    "total": 107,
+    "avg": 6.69,
+    "avg3": 3.33,
+    "avg5": 5.2,
+    "base": 3.7,
     "mpg": 90,
     "comp": {
      "app": 32,
      "def": 3,
      "att": 2,
      "ga": 0,
-     "cs": 16,
+     "cs": 48,
      "gc": -14,
-     "saves": 34,
-     "neg": 0
+     "saves": 42,
+     "neg": -6
     }
    },
    {
@@ -2245,6 +2245,56 @@ window.PFC_SC = {
      "gc": -14,
      "saves": 0,
      "neg": -9
+    }
+   },
+   {
+    "id": 240,
+    "name": "Lacroix",
+    "club": "CHE",
+    "pos": "DEF",
+    "games": 8,
+    "mins": 634,
+    "n60": 7,
+    "total": 49,
+    "avg": 6.12,
+    "avg3": 7,
+    "avg5": 5.8,
+    "base": 4.4,
+    "mpg": 79,
+    "comp": {
+     "app": 15,
+     "def": 34,
+     "att": 3,
+     "ga": 8,
+     "cs": 6,
+     "gc": -14,
+     "saves": 0,
+     "neg": -3
+    }
+   },
+   {
+    "id": 84,
+    "name": "Struijk",
+    "club": "BHA",
+    "pos": "DEF",
+    "games": 9,
+    "mins": 562,
+    "n60": 5,
+    "total": 53,
+    "avg": 5.89,
+    "avg3": 10,
+    "avg5": 8.6,
+    "base": 3.2,
+    "mpg": 62,
+    "comp": {
+     "app": 14,
+     "def": 28,
+     "att": 2,
+     "ga": 0,
+     "cs": 24,
+     "gc": 0,
+     "saves": 0,
+     "neg": -15
     }
    },
    {
@@ -2373,56 +2423,6 @@ window.PFC_SC = {
     }
    },
    {
-    "id": 56,
-    "name": "Ayari",
-    "club": "BHA",
-    "pos": "MID",
-    "games": 15,
-    "mins": 1036,
-    "n60": 12,
-    "total": 104,
-    "avg": 6.93,
-    "avg3": 3.33,
-    "avg5": 3.2,
-    "base": 3.7,
-    "mpg": 69,
-    "comp": {
-     "app": 27,
-     "def": 12,
-     "att": 25,
-     "ga": 30,
-     "cs": 18,
-     "gc": 0,
-     "saves": 0,
-     "neg": -8
-    }
-   },
-   {
-    "id": 156,
-    "name": "Schade",
-    "club": "BRE",
-    "pos": "MID",
-    "games": 16,
-    "mins": 1011,
-    "n60": 9,
-    "total": 91,
-    "avg": 5.69,
-    "avg3": 0.33,
-    "avg5": 3.4,
-    "base": 2.8,
-    "mpg": 63,
-    "comp": {
-     "app": 25,
-     "def": 18,
-     "att": 24,
-     "ga": 40,
-     "cs": 6,
-     "gc": 0,
-     "saves": 0,
-     "neg": -22
-    }
-   },
-   {
     "id": 52,
     "name": "Rogers",
     "club": "CHE",
@@ -2448,31 +2448,6 @@ window.PFC_SC = {
     }
    },
    {
-    "id": 40,
-    "name": "Alysson",
-    "club": "AVL",
-    "pos": "FWD",
-    "games": 15,
-    "mins": 668,
-    "n60": 5,
-    "total": 110,
-    "avg": 7.33,
-    "avg3": 17,
-    "avg5": 13.2,
-    "base": 3.1,
-    "mpg": 45,
-    "comp": {
-     "app": 20,
-     "def": 15,
-     "att": 26,
-     "ga": 64,
-     "cs": 0,
-     "gc": 0,
-     "saves": 0,
-     "neg": -15
-    }
-   },
-   {
     "id": 73,
     "name": "Kostoulas",
     "club": "BHA",
@@ -2495,6 +2470,31 @@ window.PFC_SC = {
      "gc": 0,
      "saves": 0,
      "neg": -20
+    }
+   },
+   {
+    "id": 609,
+    "name": "Solanke",
+    "club": "TOT",
+    "pos": "FWD",
+    "games": 15,
+    "mins": 913,
+    "n60": 10,
+    "total": 74,
+    "avg": 4.93,
+    "avg3": 5,
+    "avg5": 6.8,
+    "base": 3.5,
+    "mpg": 61,
+    "comp": {
+     "app": 25,
+     "def": 16,
+     "att": 23,
+     "ga": 22,
+     "cs": 0,
+     "gc": 0,
+     "saves": 0,
+     "neg": -12
     }
    }
   ],
@@ -2572,6 +2572,31 @@ window.PFC_SC = {
      "gc": -12,
      "saves": 0,
      "neg": -10
+    }
+   },
+   {
+    "id": 604,
+    "name": "Robertson",
+    "club": "TOT",
+    "pos": "DEF",
+    "games": 15,
+    "mins": 1017,
+    "n60": 12,
+    "total": 123,
+    "avg": 8.2,
+    "avg3": 8.67,
+    "avg5": 9.2,
+    "base": 4.5,
+    "mpg": 68,
+    "comp": {
+     "app": 27,
+     "def": 23,
+     "att": 30,
+     "ga": 32,
+     "cs": 24,
+     "gc": -10,
+     "saves": 0,
+     "neg": -3
     }
    },
    {
@@ -2675,25 +2700,50 @@ window.PFC_SC = {
     }
    },
    {
-    "id": 360,
-    "name": "Ampadu",
-    "club": "LEE",
+    "id": 43,
+    "name": "Kamara",
+    "club": "AVL",
+    "pos": "MID",
+    "games": 15,
+    "mins": 1288,
+    "n60": 14,
+    "total": 99,
+    "avg": 6.6,
+    "avg3": 5.33,
+    "avg5": 6,
+    "base": 5.4,
+    "mpg": 86,
+    "comp": {
+     "app": 29,
+     "def": 51,
+     "att": 16,
+     "ga": 6,
+     "cs": 12,
+     "gc": 0,
+     "saves": 0,
+     "neg": -15
+    }
+   },
+   {
+    "id": 254,
+    "name": "Wharton",
+    "club": "CRY",
     "pos": "MID",
     "games": 16,
-    "mins": 1440,
+    "mins": 1423,
     "n60": 16,
-    "total": 104,
-    "avg": 6.5,
-    "avg3": 6,
-    "avg5": 7.6,
+    "total": 101,
+    "avg": 6.31,
+    "avg3": 5.33,
+    "avg5": 7.2,
     "base": 5.2,
-    "mpg": 90,
+    "mpg": 89,
     "comp": {
      "app": 32,
-     "def": 48,
-     "att": 19,
-     "ga": 6,
-     "cs": 14,
+     "def": 39,
+     "att": 27,
+     "ga": 16,
+     "cs": 2,
      "gc": 0,
      "saves": 0,
      "neg": -15
@@ -2722,31 +2772,6 @@ window.PFC_SC = {
      "gc": 0,
      "saves": 0,
      "neg": -24
-    }
-   },
-   {
-    "id": 574,
-    "name": "Sadiki",
-    "club": "SUN",
-    "pos": "MID",
-    "games": 15,
-    "mins": 1226,
-    "n60": 14,
-    "total": 74,
-    "avg": 4.93,
-    "avg3": 3.67,
-    "avg5": 4.2,
-    "base": 4.3,
-    "mpg": 82,
-    "comp": {
-     "app": 29,
-     "def": 27,
-     "att": 19,
-     "ga": 0,
-     "cs": 10,
-     "gc": 0,
-     "saves": 0,
-     "neg": -11
     }
    },
    {
@@ -2822,31 +2847,6 @@ window.PFC_SC = {
      "gc": 0,
      "saves": 0,
      "neg": -14
-    }
-   },
-   {
-    "id": 786,
-    "name": "Khalaili",
-    "club": "CRY",
-    "pos": "FWD",
-    "games": 16,
-    "mins": 906,
-    "n60": 9,
-    "total": 96,
-    "avg": 6,
-    "avg3": 1.67,
-    "avg5": 2.6,
-    "base": 5.5,
-    "mpg": 57,
-    "comp": {
-     "app": 25,
-     "def": 51,
-     "att": 22,
-     "ga": 8,
-     "cs": 0,
-     "gc": 0,
-     "saves": 0,
-     "neg": -10
     }
    }
   ],
@@ -3204,27 +3204,27 @@ window.PFC_SC = {
   ],
   "6367": [
    {
-    "id": 431,
-    "name": "Donnarumma",
-    "club": "MCI",
+    "id": 799,
+    "name": "Suzuki",
+    "club": "AVL",
     "pos": "GK",
-    "games": 16,
-    "mins": 1440,
-    "n60": 16,
-    "total": 77,
-    "avg": 4.81,
-    "avg3": 3,
-    "avg5": 4.4,
-    "base": 2.8,
+    "games": 15,
+    "mins": 1350,
+    "n60": 15,
+    "total": 96,
+    "avg": 6.4,
+    "avg3": 8,
+    "avg5": 6.4,
+    "base": 3.7,
     "mpg": 90,
     "comp": {
-     "app": 32,
-     "def": 1,
-     "att": 1,
+     "app": 30,
+     "def": 8,
+     "att": 0,
      "ga": 0,
-     "cs": 32,
+     "cs": 40,
      "gc": -18,
-     "saves": 39,
+     "saves": 46,
      "neg": -10
     }
    },
@@ -3279,53 +3279,28 @@ window.PFC_SC = {
     }
    },
    {
-    "id": 490,
-    "name": "Burn",
-    "club": "NEW",
+    "id": 164,
+    "name": "Acheampong",
+    "club": "CHE",
     "pos": "DEF",
-    "games": 11,
-    "mins": 779,
-    "n60": 8,
-    "total": 78,
-    "avg": 7.09,
-    "avg3": 9,
-    "avg5": 9.8,
-    "base": 5.5,
-    "mpg": 71,
+    "games": 14,
+    "mins": 1037,
+    "n60": 11,
+    "total": 84,
+    "avg": 6,
+    "avg3": 6.67,
+    "avg5": 8,
+    "base": 4.1,
+    "mpg": 74,
     "comp": {
-     "app": 19,
-     "def": 46,
-     "att": 6,
-     "ga": 0,
-     "cs": 18,
-     "gc": -2,
-     "saves": 0,
-     "neg": -9
-    }
-   },
-   {
-    "id": 299,
-    "name": "Robinson",
-    "club": "FUL",
-    "pos": "DEF",
-    "games": 15,
-    "mins": 1156,
-    "n60": 12,
-    "total": 95,
-    "avg": 6.33,
-    "avg3": 1.33,
-    "avg5": 4.8,
-    "base": 4.6,
-    "mpg": 77,
-    "comp": {
-     "app": 27,
+     "app": 25,
      "def": 48,
-     "att": 25,
+     "att": 13,
      "ga": 8,
      "cs": 18,
-     "gc": -16,
+     "gc": -22,
      "saves": 0,
-     "neg": -15
+     "neg": -6
     }
    },
    {
@@ -3404,6 +3379,31 @@ window.PFC_SC = {
     }
    },
    {
+    "id": 593,
+    "name": "Kudus",
+    "club": "TOT",
+    "pos": "MID",
+    "games": 15,
+    "mins": 1018,
+    "n60": 10,
+    "total": 105,
+    "avg": 7,
+    "avg3": 7.67,
+    "avg5": 6.8,
+    "base": 4.1,
+    "mpg": 68,
+    "comp": {
+     "app": 25,
+     "def": 17,
+     "att": 49,
+     "ga": 34,
+     "cs": 10,
+     "gc": 0,
+     "saves": 0,
+     "neg": -30
+    }
+   },
+   {
     "id": 70,
     "name": "Hinshelwood",
     "club": "BHA",
@@ -3426,31 +3426,6 @@ window.PFC_SC = {
      "gc": 0,
      "saves": 0,
      "neg": -6
-    }
-   },
-   {
-    "id": 53,
-    "name": "Tielemans",
-    "club": "MUN",
-    "pos": "MID",
-    "games": 15,
-    "mins": 1058,
-    "n60": 12,
-    "total": 93,
-    "avg": 6.2,
-    "avg3": 5,
-    "avg5": 5,
-    "base": 5.1,
-    "mpg": 71,
-    "comp": {
-     "app": 27,
-     "def": 34,
-     "att": 27,
-     "ga": 16,
-     "cs": 0,
-     "gc": 0,
-     "saves": 0,
-     "neg": -11
     }
    },
    {
@@ -3497,6 +3472,31 @@ window.PFC_SC = {
      "def": 12,
      "att": 29,
      "ga": 24,
+     "cs": 0,
+     "gc": 0,
+     "saves": 0,
+     "neg": -4
+    }
+   },
+   {
+    "id": 480,
+    "name": "Rashford",
+    "club": "MUN",
+    "pos": "FWD",
+    "games": 8,
+    "mins": 491,
+    "n60": 5,
+    "total": 52,
+    "avg": 6.5,
+    "avg3": 6.67,
+    "avg5": 6.6,
+    "base": 5.0,
+    "mpg": 61,
+    "comp": {
+     "app": 13,
+     "def": 4,
+     "att": 27,
+     "ga": 12,
      "cs": 0,
      "gc": 0,
      "saves": 0,
@@ -4009,56 +4009,6 @@ window.PFC_SC = {
    }
   },
   {
-   "id": 185,
-   "name": "James",
-   "club": "CHE",
-   "pos": "DEF",
-   "games": 4,
-   "mins": 292,
-   "n60": 3,
-   "total": 10,
-   "avg": 2.5,
-   "avg3": 2.33,
-   "avg5": 2.5,
-   "base": 2.5,
-   "mpg": 73,
-   "comp": {
-    "app": 7,
-    "def": 5,
-    "att": 8,
-    "ga": 0,
-    "cs": 0,
-    "gc": -6,
-    "saves": 0,
-    "neg": -4
-   }
-  },
-  {
-   "id": 240,
-   "name": "Lacroix",
-   "club": "CHE",
-   "pos": "DEF",
-   "games": 8,
-   "mins": 634,
-   "n60": 7,
-   "total": 49,
-   "avg": 6.12,
-   "avg3": 7,
-   "avg5": 5.8,
-   "base": 4.4,
-   "mpg": 79,
-   "comp": {
-    "app": 15,
-    "def": 34,
-    "att": 3,
-    "ga": 8,
-    "cs": 6,
-    "gc": -14,
-    "saves": 0,
-    "neg": -3
-   }
-  },
-  {
    "id": 463,
    "name": "Dorgu",
    "club": "MUN",
@@ -4159,56 +4109,6 @@ window.PFC_SC = {
    }
   },
   {
-   "id": 579,
-   "name": "Xhaka",
-   "club": "SUN",
-   "pos": "MID",
-   "games": 10,
-   "mins": 814,
-   "n60": 9,
-   "total": 61,
-   "avg": 6.1,
-   "avg3": 5,
-   "avg5": 5.8,
-   "base": 5.7,
-   "mpg": 81,
-   "comp": {
-    "app": 19,
-    "def": 22,
-    "att": 26,
-    "ga": 0,
-    "cs": 4,
-    "gc": 0,
-    "saves": 0,
-    "neg": -10
-   }
-  },
-  {
-   "id": 549,
-   "name": "Alderete",
-   "club": "SUN",
-   "pos": "DEF",
-   "games": 4,
-   "mins": 210,
-   "n60": 1,
-   "total": 3,
-   "avg": 0.75,
-   "avg3": 0.67,
-   "avg5": 0.75,
-   "base": 0.8,
-   "mpg": 52,
-   "comp": {
-    "app": 5,
-    "def": 12,
-    "att": 0,
-    "ga": 0,
-    "cs": 0,
-    "gc": -6,
-    "saves": 0,
-    "neg": -8
-   }
-  },
-  {
    "id": 250,
    "name": "Richards",
    "club": "CRY",
@@ -4231,31 +4131,6 @@ window.PFC_SC = {
     "gc": -46,
     "saves": 0,
     "neg": -6
-   }
-  },
-  {
-   "id": 399,
-   "name": "Gravenberch",
-   "club": "LIV",
-   "pos": "MID",
-   "games": 7,
-   "mins": 344,
-   "n60": 4,
-   "total": 33,
-   "avg": 4.71,
-   "avg3": 4.67,
-   "avg5": 4.6,
-   "base": 3.3,
-   "mpg": 49,
-   "comp": {
-    "app": 11,
-    "def": 15,
-    "att": 9,
-    "ga": 6,
-    "cs": 4,
-    "gc": 0,
-    "saves": 0,
-    "neg": -12
    }
   },
   {
@@ -4334,78 +4209,28 @@ window.PFC_SC = {
    }
   },
   {
-   "id": 43,
-   "name": "Kamara",
-   "club": "AVL",
+   "id": 53,
+   "name": "Tielemans",
+   "club": "MUN",
    "pos": "MID",
    "games": 15,
-   "mins": 1288,
-   "n60": 14,
-   "total": 99,
-   "avg": 6.6,
-   "avg3": 5.33,
-   "avg5": 6,
-   "base": 5.4,
-   "mpg": 86,
-   "comp": {
-    "app": 29,
-    "def": 51,
-    "att": 16,
-    "ga": 6,
-    "cs": 12,
-    "gc": 0,
-    "saves": 0,
-    "neg": -15
-   }
-  },
-  {
-   "id": 593,
-   "name": "Kudus",
-   "club": "TOT",
-   "pos": "MID",
-   "games": 15,
-   "mins": 1018,
-   "n60": 10,
-   "total": 105,
-   "avg": 7,
-   "avg3": 7.67,
-   "avg5": 6.8,
-   "base": 4.1,
-   "mpg": 68,
-   "comp": {
-    "app": 25,
-    "def": 17,
-    "att": 49,
-    "ga": 34,
-    "cs": 10,
-    "gc": 0,
-    "saves": 0,
-    "neg": -30
-   }
-  },
-  {
-   "id": 132,
-   "name": "Collins",
-   "club": "BRE",
-   "pos": "DEF",
-   "games": 4,
-   "mins": 242,
-   "n60": 2,
-   "total": 20,
-   "avg": 5,
-   "avg3": 3.33,
+   "mins": 1058,
+   "n60": 12,
+   "total": 93,
+   "avg": 6.2,
+   "avg3": 5,
    "avg5": 5,
-   "base": 3.5,
-   "mpg": 60,
+   "base": 5.1,
+   "mpg": 71,
    "comp": {
-    "app": 6,
-    "def": 8,
-    "att": 2,
-    "ga": 0,
-    "cs": 6,
+    "app": 27,
+    "def": 34,
+    "att": 27,
+    "ga": 16,
+    "cs": 0,
     "gc": 0,
     "saves": 0,
-    "neg": -2
+    "neg": -11
    }
   },
   {
@@ -4484,81 +4309,6 @@ window.PFC_SC = {
    }
   },
   {
-   "id": 815,
-   "name": "Goretzka",
-   "club": "AVL",
-   "pos": "MID",
-   "games": 9,
-   "mins": 308,
-   "n60": 3,
-   "total": 33,
-   "avg": 3.67,
-   "avg3": 1.67,
-   "avg5": 2,
-   "base": 2.3,
-   "mpg": 34,
-   "comp": {
-    "app": 12,
-    "def": 9,
-    "att": 3,
-    "ga": 10,
-    "cs": 2,
-    "gc": 0,
-    "saves": 0,
-    "neg": -3
-   }
-  },
-  {
-   "id": 242,
-   "name": "Mateta",
-   "club": "CRY",
-   "pos": "FWD",
-   "games": 8,
-   "mins": 493,
-   "n60": 6,
-   "total": 59,
-   "avg": 7.38,
-   "avg3": 14.33,
-   "avg5": 10,
-   "base": 2.4,
-   "mpg": 62,
-   "comp": {
-    "app": 14,
-    "def": 4,
-    "att": 14,
-    "ga": 40,
-    "cs": 0,
-    "gc": 0,
-    "saves": 0,
-    "neg": -13
-   }
-  },
-  {
-   "id": 480,
-   "name": "Rashford",
-   "club": "MUN",
-   "pos": "FWD",
-   "games": 8,
-   "mins": 491,
-   "n60": 5,
-   "total": 52,
-   "avg": 6.5,
-   "avg3": 6.67,
-   "avg5": 6.6,
-   "base": 5.0,
-   "mpg": 61,
-   "comp": {
-    "app": 13,
-    "def": 4,
-    "att": 27,
-    "ga": 12,
-    "cs": 0,
-    "gc": 0,
-    "saves": 0,
-    "neg": -4
-   }
-  },
-  {
    "id": 489,
    "name": "Botman",
    "club": "NEW",
@@ -4606,6 +4356,31 @@ window.PFC_SC = {
     "gc": 0,
     "saves": 0,
     "neg": -9
+   }
+  },
+  {
+   "id": 299,
+   "name": "Robinson",
+   "club": "FUL",
+   "pos": "DEF",
+   "games": 15,
+   "mins": 1156,
+   "n60": 12,
+   "total": 95,
+   "avg": 6.33,
+   "avg3": 1.33,
+   "avg5": 4.8,
+   "base": 4.6,
+   "mpg": 77,
+   "comp": {
+    "app": 27,
+    "def": 48,
+    "att": 25,
+    "ga": 8,
+    "cs": 18,
+    "gc": -16,
+    "saves": 0,
+    "neg": -15
    }
   },
   {
@@ -4659,6 +4434,31 @@ window.PFC_SC = {
    }
   },
   {
+   "id": 360,
+   "name": "Ampadu",
+   "club": "LEE",
+   "pos": "MID",
+   "games": 16,
+   "mins": 1440,
+   "n60": 16,
+   "total": 104,
+   "avg": 6.5,
+   "avg3": 6,
+   "avg5": 7.6,
+   "base": 5.2,
+   "mpg": 90,
+   "comp": {
+    "app": 32,
+    "def": 48,
+    "att": 19,
+    "ga": 6,
+    "cs": 14,
+    "gc": 0,
+    "saves": 0,
+    "neg": -15
+   }
+  },
+  {
    "id": 460,
    "name": "Dalot",
    "club": "MUN",
@@ -4684,6 +4484,31 @@ window.PFC_SC = {
    }
   },
   {
+   "id": 156,
+   "name": "Schade",
+   "club": "BRE",
+   "pos": "MID",
+   "games": 16,
+   "mins": 1011,
+   "n60": 9,
+   "total": 91,
+   "avg": 5.69,
+   "avg3": 0.33,
+   "avg5": 3.4,
+   "base": 2.8,
+   "mpg": 63,
+   "comp": {
+    "app": 25,
+    "def": 18,
+    "att": 24,
+    "ga": 40,
+    "cs": 6,
+    "gc": 0,
+    "saves": 0,
+    "neg": -22
+   }
+  },
+  {
    "id": 508,
    "name": "Schär",
    "club": "NEW",
@@ -4706,31 +4531,6 @@ window.PFC_SC = {
     "gc": 0,
     "saves": 0,
     "neg": -6
-   }
-  },
-  {
-   "id": 300,
-   "name": "Sessegnon",
-   "club": "FUL",
-   "pos": "MID",
-   "games": 10,
-   "mins": 406,
-   "n60": 4,
-   "total": 40,
-   "avg": 4,
-   "avg3": 3.33,
-   "avg5": 3.4,
-   "base": 3.0,
-   "mpg": 41,
-   "comp": {
-    "app": 14,
-    "def": 11,
-    "att": 16,
-    "ga": 10,
-    "cs": 0,
-    "gc": 0,
-    "saves": 0,
-    "neg": -11
    }
   },
   {
@@ -4781,6 +4581,31 @@ window.PFC_SC = {
     "gc": 0,
     "saves": 0,
     "neg": -7
+   }
+  },
+  {
+   "id": 56,
+   "name": "Ayari",
+   "club": "BHA",
+   "pos": "MID",
+   "games": 15,
+   "mins": 1036,
+   "n60": 12,
+   "total": 104,
+   "avg": 6.93,
+   "avg3": 3.33,
+   "avg5": 3.2,
+   "base": 3.7,
+   "mpg": 69,
+   "comp": {
+    "app": 27,
+    "def": 12,
+    "att": 25,
+    "ga": 30,
+    "cs": 18,
+    "gc": 0,
+    "saves": 0,
+    "neg": -8
    }
   },
   {
@@ -4906,56 +4731,6 @@ window.PFC_SC = {
     "gc": 0,
     "saves": 0,
     "neg": -20
-   }
-  },
-  {
-   "id": 461,
-   "name": "De Ligt",
-   "club": "MUN",
-   "pos": "DEF",
-   "games": 3,
-   "mins": 257,
-   "n60": 3,
-   "total": 14,
-   "avg": 4.67,
-   "avg3": 4.67,
-   "avg5": 4.67,
-   "base": 4.7,
-   "mpg": 86,
-   "comp": {
-    "app": 6,
-    "def": 13,
-    "att": 3,
-    "ga": 0,
-    "cs": 0,
-    "gc": -6,
-    "saves": 0,
-    "neg": -2
-   }
-  },
-  {
-   "id": 254,
-   "name": "Wharton",
-   "club": "CRY",
-   "pos": "MID",
-   "games": 16,
-   "mins": 1423,
-   "n60": 16,
-   "total": 101,
-   "avg": 6.31,
-   "avg3": 5.33,
-   "avg5": 7.2,
-   "base": 5.2,
-   "mpg": 89,
-   "comp": {
-    "app": 32,
-    "def": 39,
-    "att": 27,
-    "ga": 16,
-    "cs": 2,
-    "gc": 0,
-    "saves": 0,
-    "neg": -15
    }
   },
   {
@@ -5109,31 +4884,6 @@ window.PFC_SC = {
    }
   },
   {
-   "id": 840,
-   "name": "Chilwell",
-   "club": "CRY",
-   "pos": "DEF",
-   "games": 6,
-   "mins": 316,
-   "n60": 3,
-   "total": 38,
-   "avg": 6.33,
-   "avg3": 7.33,
-   "avg5": 4.8,
-   "base": 3.3,
-   "mpg": 53,
-   "comp": {
-    "app": 9,
-    "def": 12,
-    "att": 5,
-    "ga": 12,
-    "cs": 6,
-    "gc": -2,
-    "saves": 0,
-    "neg": -4
-   }
-  },
-  {
    "id": 842,
    "name": "Maitland-Niles",
    "club": "EVE",
@@ -5181,31 +4931,6 @@ window.PFC_SC = {
     "gc": 0,
     "saves": 0,
     "neg": -9
-   }
-  },
-  {
-   "id": 84,
-   "name": "Struijk",
-   "club": "BHA",
-   "pos": "DEF",
-   "games": 9,
-   "mins": 562,
-   "n60": 5,
-   "total": 53,
-   "avg": 5.89,
-   "avg3": 10,
-   "avg5": 8.6,
-   "base": 3.2,
-   "mpg": 62,
-   "comp": {
-    "app": 14,
-    "def": 28,
-    "att": 2,
-    "ga": 0,
-    "cs": 24,
-    "gc": 0,
-    "saves": 0,
-    "neg": -15
    }
   },
   {
@@ -5434,31 +5159,6 @@ window.PFC_SC = {
    }
   },
   {
-   "id": 359,
-   "name": "Aaronson",
-   "club": "LEE",
-   "pos": "MID",
-   "games": 12,
-   "mins": 378,
-   "n60": 2,
-   "total": 40,
-   "avg": 3.33,
-   "avg3": 2.67,
-   "avg5": 4.4,
-   "base": 2.2,
-   "mpg": 32,
-   "comp": {
-    "app": 14,
-    "def": 8,
-    "att": 9,
-    "ga": 10,
-    "cs": 4,
-    "gc": 0,
-    "saves": 0,
-    "neg": -5
-   }
-  },
-  {
    "id": 474,
    "name": "Martínez",
    "club": "MUN",
@@ -5506,31 +5206,6 @@ window.PFC_SC = {
     "gc": -10,
     "saves": 0,
     "neg": -3
-   }
-  },
-  {
-   "id": 65,
-   "name": "Dunk",
-   "club": "BHA",
-   "pos": "DEF",
-   "games": 10,
-   "mins": 839,
-   "n60": 9,
-   "total": 82,
-   "avg": 8.2,
-   "avg3": 8,
-   "avg5": 7.8,
-   "base": 4.0,
-   "mpg": 84,
-   "comp": {
-    "app": 19,
-    "def": 30,
-    "att": 7,
-    "ga": 12,
-    "cs": 30,
-    "gc": -10,
-    "saves": 0,
-    "neg": -6
    }
   },
   {
@@ -5634,31 +5309,6 @@ window.PFC_SC = {
    }
   },
   {
-   "id": 609,
-   "name": "Solanke",
-   "club": "TOT",
-   "pos": "FWD",
-   "games": 15,
-   "mins": 913,
-   "n60": 10,
-   "total": 74,
-   "avg": 4.93,
-   "avg3": 5,
-   "avg5": 6.8,
-   "base": 3.5,
-   "mpg": 61,
-   "comp": {
-    "app": 25,
-    "def": 16,
-    "att": 23,
-    "ga": 22,
-    "cs": 0,
-    "gc": 0,
-    "saves": 0,
-    "neg": -12
-   }
-  },
-  {
    "id": 498,
    "name": "Joelinton",
    "club": "NEW",
@@ -5734,6 +5384,31 @@ window.PFC_SC = {
    }
   },
   {
+   "id": 490,
+   "name": "Burn",
+   "club": "NEW",
+   "pos": "DEF",
+   "games": 11,
+   "mins": 779,
+   "n60": 8,
+   "total": 78,
+   "avg": 7.09,
+   "avg3": 9,
+   "avg5": 9.8,
+   "base": 5.5,
+   "mpg": 71,
+   "comp": {
+    "app": 19,
+    "def": 46,
+    "att": 6,
+    "ga": 0,
+    "cs": 18,
+    "gc": -2,
+    "saves": 0,
+    "neg": -9
+   }
+  },
+  {
    "id": 54,
    "name": "Torres",
    "club": "AVL",
@@ -5781,31 +5456,6 @@ window.PFC_SC = {
     "gc": -28,
     "saves": 0,
     "neg": -13
-   }
-  },
-  {
-   "id": 604,
-   "name": "Robertson",
-   "club": "TOT",
-   "pos": "DEF",
-   "games": 15,
-   "mins": 1017,
-   "n60": 12,
-   "total": 123,
-   "avg": 8.2,
-   "avg3": 8.67,
-   "avg5": 9.2,
-   "base": 4.5,
-   "mpg": 68,
-   "comp": {
-    "app": 27,
-    "def": 23,
-    "att": 30,
-    "ga": 32,
-    "cs": 24,
-    "gc": -10,
-    "saves": 0,
-    "neg": -3
    }
   },
   {
@@ -5959,31 +5609,6 @@ window.PFC_SC = {
    }
   },
   {
-   "id": 839,
-   "name": "Timber",
-   "club": "CRY",
-   "pos": "MID",
-   "games": 10,
-   "mins": 601,
-   "n60": 6,
-   "total": 57,
-   "avg": 5.7,
-   "avg3": 5.33,
-   "avg5": 5.6,
-   "base": 4.3,
-   "mpg": 60,
-   "comp": {
-    "app": 16,
-    "def": 20,
-    "att": 12,
-    "ga": 12,
-    "cs": 2,
-    "gc": 0,
-    "saves": 0,
-    "neg": -5
-   }
-  },
-  {
    "id": 843,
    "name": "Affengruber",
    "club": "FUL",
@@ -6031,6 +5656,31 @@ window.PFC_SC = {
     "gc": 0,
     "saves": 0,
     "neg": -14
+   }
+  },
+  {
+   "id": 574,
+   "name": "Sadiki",
+   "club": "SUN",
+   "pos": "MID",
+   "games": 15,
+   "mins": 1226,
+   "n60": 14,
+   "total": 74,
+   "avg": 4.93,
+   "avg3": 3.67,
+   "avg5": 4.2,
+   "base": 4.3,
+   "mpg": 82,
+   "comp": {
+    "app": 29,
+    "def": 27,
+    "att": 19,
+    "ga": 0,
+    "cs": 10,
+    "gc": 0,
+    "saves": 0,
+    "neg": -11
    }
   },
   {
@@ -6106,31 +5756,6 @@ window.PFC_SC = {
     "gc": 0,
     "saves": 0,
     "neg": -15
-   }
-  },
-  {
-   "id": 545,
-   "name": "Wood",
-   "club": "NFO",
-   "pos": "FWD",
-   "games": 13,
-   "mins": 204,
-   "n60": 0,
-   "total": 17,
-   "avg": 1.31,
-   "avg3": 2,
-   "avg5": 1.6,
-   "base": 1.3,
-   "mpg": 16,
-   "comp": {
-    "app": 13,
-    "def": 2,
-    "att": 3,
-    "ga": 0,
-    "cs": 0,
-    "gc": 0,
-    "saves": 0,
-    "neg": -1
    }
   },
   {
@@ -6434,31 +6059,6 @@ window.PFC_SC = {
    }
   },
   {
-   "id": 555,
-   "name": "Brobbey",
-   "club": "SUN",
-   "pos": "FWD",
-   "games": 9,
-   "mins": 668,
-   "n60": 8,
-   "total": 54,
-   "avg": 6,
-   "avg3": 2,
-   "avg5": 8.8,
-   "base": 3.3,
-   "mpg": 74,
-   "comp": {
-    "app": 17,
-    "def": 6,
-    "att": 16,
-    "ga": 24,
-    "cs": 0,
-    "gc": 0,
-    "saves": 0,
-    "neg": -9
-   }
-  },
-  {
    "id": 477,
    "name": "Mount",
    "club": "MUN",
@@ -6556,31 +6156,6 @@ window.PFC_SC = {
     "gc": 0,
     "saves": 0,
     "neg": -10
-   }
-  },
-  {
-   "id": 577,
-   "name": "Talbi",
-   "club": "SUN",
-   "pos": "FWD",
-   "games": 9,
-   "mins": 506,
-   "n60": 5,
-   "total": 21,
-   "avg": 2.33,
-   "avg3": 3.33,
-   "avg5": 3.2,
-   "base": 2.3,
-   "mpg": 56,
-   "comp": {
-    "app": 14,
-    "def": 6,
-    "att": 7,
-    "ga": 0,
-    "cs": 0,
-    "gc": 0,
-    "saves": 0,
-    "neg": -6
    }
   },
   {
@@ -6706,56 +6281,6 @@ window.PFC_SC = {
     "gc": -38,
     "saves": 0,
     "neg": -10
-   }
-  },
-  {
-   "id": 572,
-   "name": "Rigg",
-   "club": "SUN",
-   "pos": "MID",
-   "games": 10,
-   "mins": 522,
-   "n60": 5,
-   "total": 43,
-   "avg": 4.3,
-   "avg3": 8.33,
-   "avg5": 5.4,
-   "base": 3.9,
-   "mpg": 52,
-   "comp": {
-    "app": 15,
-    "def": 18,
-    "att": 10,
-    "ga": 0,
-    "cs": 4,
-    "gc": 0,
-    "saves": 0,
-    "neg": -4
-   }
-  },
-  {
-   "id": 164,
-   "name": "Acheampong",
-   "club": "CHE",
-   "pos": "DEF",
-   "games": 14,
-   "mins": 1037,
-   "n60": 11,
-   "total": 84,
-   "avg": 6,
-   "avg3": 6.67,
-   "avg5": 8,
-   "base": 4.1,
-   "mpg": 74,
-   "comp": {
-    "app": 25,
-    "def": 48,
-    "att": 13,
-    "ga": 8,
-    "cs": 18,
-    "gc": -22,
-    "saves": 0,
-    "neg": -6
    }
   },
   {
@@ -6984,31 +6509,6 @@ window.PFC_SC = {
    }
   },
   {
-   "id": 775,
-   "name": "Stroud",
-   "club": "HUL",
-   "pos": "MID",
-   "games": 11,
-   "mins": 706,
-   "n60": 8,
-   "total": 49,
-   "avg": 4.45,
-   "avg3": 5,
-   "avg5": 3.6,
-   "base": 3.4,
-   "mpg": 64,
-   "comp": {
-    "app": 19,
-    "def": 19,
-    "att": 9,
-    "ga": 6,
-    "cs": 6,
-    "gc": 0,
-    "saves": 0,
-    "neg": -10
-   }
-  },
-  {
    "id": 780,
    "name": "Diomande",
    "club": "NFO",
@@ -7056,6 +6556,31 @@ window.PFC_SC = {
     "gc": 0,
     "saves": 0,
     "neg": -6
+   }
+  },
+  {
+   "id": 786,
+   "name": "Khalaili",
+   "club": "CRY",
+   "pos": "FWD",
+   "games": 16,
+   "mins": 906,
+   "n60": 9,
+   "total": 96,
+   "avg": 6,
+   "avg3": 1.67,
+   "avg5": 2.6,
+   "base": 5.5,
+   "mpg": 57,
+   "comp": {
+    "app": 25,
+    "def": 51,
+    "att": 22,
+    "ga": 8,
+    "cs": 0,
+    "gc": 0,
+    "saves": 0,
+    "neg": -10
    }
   },
   {
@@ -7184,31 +6709,6 @@ window.PFC_SC = {
    }
   },
   {
-   "id": 268,
-   "name": "Iroegbunam",
-   "club": "HUL",
-   "pos": "MID",
-   "games": 9,
-   "mins": 408,
-   "n60": 3,
-   "total": 37,
-   "avg": 4.11,
-   "avg3": 7.33,
-   "avg5": 6,
-   "base": 3.0,
-   "mpg": 45,
-   "comp": {
-    "app": 12,
-    "def": 17,
-    "att": 6,
-    "ga": 10,
-    "cs": 0,
-    "gc": 0,
-    "saves": 0,
-    "neg": -8
-   }
-  },
-  {
    "id": 377,
    "name": "Nmecha",
    "club": "LEE",
@@ -7231,81 +6731,6 @@ window.PFC_SC = {
     "gc": 0,
     "saves": 0,
     "neg": -3
-   }
-  },
-  {
-   "id": 284,
-   "name": "Bobb",
-   "club": "FUL",
-   "pos": "MID",
-   "games": 11,
-   "mins": 816,
-   "n60": 11,
-   "total": 94,
-   "avg": 8.55,
-   "avg3": 9,
-   "avg5": 11.2,
-   "base": 5.8,
-   "mpg": 74,
-   "comp": {
-    "app": 22,
-    "def": 15,
-    "att": 34,
-    "ga": 16,
-    "cs": 14,
-    "gc": 0,
-    "saves": 0,
-    "neg": -7
-   }
-  },
-  {
-   "id": 521,
-   "name": "Awoniyi",
-   "club": "COV",
-   "pos": "FWD",
-   "games": 9,
-   "mins": 491,
-   "n60": 4,
-   "total": 39,
-   "avg": 4.33,
-   "avg3": 9.33,
-   "avg5": 6,
-   "base": 2.6,
-   "mpg": 55,
-   "comp": {
-    "app": 13,
-    "def": 3,
-    "att": 16,
-    "ga": 16,
-    "cs": 0,
-    "gc": 0,
-    "saves": 0,
-    "neg": -9
-   }
-  },
-  {
-   "id": 632,
-   "name": "Wilson",
-   "club": "BRE",
-   "pos": "FWD",
-   "games": 9,
-   "mins": 200,
-   "n60": 1,
-   "total": 28,
-   "avg": 3.11,
-   "avg3": 8,
-   "avg5": 5.2,
-   "base": 1.3,
-   "mpg": 22,
-   "comp": {
-    "app": 10,
-    "def": 2,
-    "att": 7,
-    "ga": 16,
-    "cs": 0,
-    "gc": 0,
-    "saves": 0,
-    "neg": -7
    }
   },
   {
@@ -7581,31 +7006,6 @@ window.PFC_SC = {
     "gc": 0,
     "saves": 0,
     "neg": -2
-   }
-  },
-  {
-   "id": 310,
-   "name": "Coyle",
-   "club": "HUL",
-   "pos": "DEF",
-   "games": 15,
-   "mins": 1036,
-   "n60": 12,
-   "total": 75,
-   "avg": 5,
-   "avg3": 6,
-   "avg5": 6.6,
-   "base": 3.0,
-   "mpg": 69,
-   "comp": {
-    "app": 27,
-    "def": 22,
-    "att": 10,
-    "ga": 0,
-    "cs": 30,
-    "gc": -8,
-    "saves": 0,
-    "neg": -6
    }
   },
   {
@@ -7934,31 +7334,6 @@ window.PFC_SC = {
    }
   },
   {
-   "id": 841,
-   "name": "Osorio",
-   "club": "CRY",
-   "pos": "MID",
-   "games": 9,
-   "mins": 281,
-   "n60": 2,
-   "total": 69,
-   "avg": 7.67,
-   "avg3": 18.33,
-   "avg5": 11.6,
-   "base": 3.0,
-   "mpg": 31,
-   "comp": {
-    "app": 11,
-    "def": 9,
-    "att": 16,
-    "ga": 38,
-    "cs": 4,
-    "gc": 0,
-    "saves": 0,
-    "neg": -9
-   }
-  },
-  {
    "id": 396,
    "name": "Frimpong",
    "club": "LIV",
@@ -8134,56 +7509,6 @@ window.PFC_SC = {
    }
   },
   {
-   "id": 45,
-   "name": "Lindelöf",
-   "club": "AVL",
-   "pos": "DEF",
-   "games": 14,
-   "mins": 1227,
-   "n60": 13,
-   "total": 51,
-   "avg": 3.64,
-   "avg3": 2.67,
-   "avg5": 3.2,
-   "base": 2.8,
-   "mpg": 88,
-   "comp": {
-    "app": 27,
-    "def": 38,
-    "att": 7,
-    "ga": 0,
-    "cs": 12,
-    "gc": -24,
-    "saves": 0,
-    "neg": -9
-   }
-  },
-  {
-   "id": 57,
-   "name": "Baleba",
-   "club": "MUN",
-   "pos": "MID",
-   "games": 4,
-   "mins": 235,
-   "n60": 2,
-   "total": 16,
-   "avg": 4,
-   "avg3": 3.67,
-   "avg5": 4,
-   "base": 4.0,
-   "mpg": 59,
-   "comp": {
-    "app": 6,
-    "def": 10,
-    "att": 2,
-    "ga": 0,
-    "cs": 0,
-    "gc": 0,
-    "saves": 0,
-    "neg": -2
-   }
-  },
-  {
    "id": 100,
    "name": "Christie",
    "club": "BOU",
@@ -8209,31 +7534,6 @@ window.PFC_SC = {
    }
   },
   {
-   "id": 142,
-   "name": "Hickey",
-   "club": "BRE",
-   "pos": "DEF",
-   "games": 10,
-   "mins": 352,
-   "n60": 2,
-   "total": 26,
-   "avg": 2.6,
-   "avg3": 1.67,
-   "avg5": 2.4,
-   "base": 2.6,
-   "mpg": 35,
-   "comp": {
-    "app": 12,
-    "def": 20,
-    "att": 4,
-    "ga": 0,
-    "cs": 0,
-    "gc": -4,
-    "saves": 0,
-    "neg": -6
-   }
-  },
-  {
    "id": 172,
    "name": "Delap",
    "club": "NFO",
@@ -8256,31 +7556,6 @@ window.PFC_SC = {
     "gc": 0,
     "saves": 0,
     "neg": -28
-   }
-  },
-  {
-   "id": 183,
-   "name": "Hato",
-   "club": "CHE",
-   "pos": "DEF",
-   "games": 6,
-   "mins": 414,
-   "n60": 5,
-   "total": 49,
-   "avg": 8.17,
-   "avg3": 8.33,
-   "avg5": 9.2,
-   "base": 3.5,
-   "mpg": 69,
-   "comp": {
-    "app": 11,
-    "def": 15,
-    "att": 7,
-    "ga": 16,
-    "cs": 12,
-    "gc": -10,
-    "saves": 0,
-    "neg": -2
    }
   },
   {
@@ -8409,6 +7684,31 @@ window.PFC_SC = {
    }
   },
   {
+   "id": 263,
+   "name": "Dibling",
+   "club": "EVE",
+   "pos": "MID",
+   "games": 8,
+   "mins": 414,
+   "n60": 4,
+   "total": 40,
+   "avg": 5,
+   "avg3": 7.33,
+   "avg5": 6.4,
+   "base": 3.8,
+   "mpg": 52,
+   "comp": {
+    "app": 12,
+    "def": 10,
+    "att": 14,
+    "ga": 10,
+    "cs": 0,
+    "gc": 0,
+    "saves": 0,
+    "neg": -6
+   }
+  },
+  {
    "id": 265,
    "name": "George",
    "club": "EVE",
@@ -8434,31 +7734,6 @@ window.PFC_SC = {
    }
   },
   {
-   "id": 292,
-   "name": "King",
-   "club": "FUL",
-   "pos": "MID",
-   "games": 14,
-   "mins": 1073,
-   "n60": 13,
-   "total": 96,
-   "avg": 6.86,
-   "avg3": 3.33,
-   "avg5": 4,
-   "base": 4.1,
-   "mpg": 77,
-   "comp": {
-    "app": 27,
-    "def": 15,
-    "att": 32,
-    "ga": 26,
-    "cs": 12,
-    "gc": 0,
-    "saves": 0,
-    "neg": -16
-   }
-  },
-  {
    "id": 297,
    "name": "Muniz",
    "club": "FUL",
@@ -8481,56 +7756,6 @@ window.PFC_SC = {
     "gc": 0,
     "saves": 0,
     "neg": -11
-   }
-  },
-  {
-   "id": 452,
-   "name": "Sávio",
-   "club": "TOT",
-   "pos": "FWD",
-   "games": 5,
-   "mins": 356,
-   "n60": 4,
-   "total": 29,
-   "avg": 5.8,
-   "avg3": 5.67,
-   "avg5": 5.8,
-   "base": 5.8,
-   "mpg": 71,
-   "comp": {
-    "app": 9,
-    "def": 2,
-    "att": 23,
-    "ga": 0,
-    "cs": 0,
-    "gc": 0,
-    "saves": 0,
-    "neg": -5
-   }
-  },
-  {
-   "id": 485,
-   "name": "Yoro",
-   "club": "MUN",
-   "pos": "DEF",
-   "games": 11,
-   "mins": 633,
-   "n60": 6,
-   "total": 30,
-   "avg": 2.73,
-   "avg3": 3,
-   "avg5": 1.4,
-   "base": 2.7,
-   "mpg": 58,
-   "comp": {
-    "app": 17,
-    "def": 38,
-    "att": 8,
-    "ga": 0,
-    "cs": 0,
-    "gc": -20,
-    "saves": 0,
-    "neg": -13
    }
   },
   {
@@ -8884,28 +8109,28 @@ window.PFC_SC = {
    }
   },
   {
-   "id": 157,
-   "name": "Schuster",
-   "club": "BRE",
-   "pos": "DEF",
-   "games": 4,
-   "mins": 298,
-   "n60": 3,
-   "total": 38,
-   "avg": 9.5,
-   "avg3": 10.67,
-   "avg5": 9.5,
-   "base": 6.0,
-   "mpg": 74,
+   "id": 40,
+   "name": "Alysson",
+   "club": "AVL",
+   "pos": "FWD",
+   "games": 15,
+   "mins": 668,
+   "n60": 5,
+   "total": 110,
+   "avg": 7.33,
+   "avg3": 17,
+   "avg5": 13.2,
+   "base": 3.1,
+   "mpg": 45,
    "comp": {
-    "app": 7,
-    "def": 18,
-    "att": 1,
-    "ga": 8,
-    "cs": 6,
-    "gc": -2,
+    "app": 20,
+    "def": 15,
+    "att": 26,
+    "ga": 64,
+    "cs": 0,
+    "gc": 0,
     "saves": 0,
-    "neg": 0
+    "neg": -15
    }
   },
   {
@@ -9006,31 +8231,6 @@ window.PFC_SC = {
     "gc": -2,
     "saves": 0,
     "neg": -3
-   }
-  },
-  {
-   "id": 91,
-   "name": "Yalcouyé",
-   "club": "BHA",
-   "pos": "MID",
-   "games": 10,
-   "mins": 324,
-   "n60": 3,
-   "total": 60,
-   "avg": 6,
-   "avg3": 2.33,
-   "avg5": 2.8,
-   "base": 3.8,
-   "mpg": 32,
-   "comp": {
-    "app": 13,
-    "def": 11,
-    "att": 15,
-    "ga": 20,
-    "cs": 2,
-    "gc": 0,
-    "saves": 0,
-    "neg": -1
    }
   },
   {
