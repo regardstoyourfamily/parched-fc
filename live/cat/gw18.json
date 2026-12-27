@@ -1,5 +1,5 @@
 {
- "computed_at": "2026-12-27T04:45:07.748Z",
+ "computed_at": "2026-12-27T08:55:14.832Z",
  "credit": "Projections: FPL Cat model, https://fplcat.com. Trial record for our league's owned players only.",
  "gw": 18,
  "missed": [
@@ -277,7 +277,7 @@
   },
   {
    "base": 0.62,
-   "cat": 0.46,
+   "cat": 0.47,
    "club": "MUN",
    "id": 428,
    "name": "Cunha"
@@ -368,7 +368,7 @@
   },
   {
    "base": 0.88,
-   "cat": 0.9,
+   "cat": 0.91,
    "club": "MUN",
    "id": 427,
    "name": "Mbeumo"
@@ -703,8 +703,8 @@
    "name": "Araujo"
   },
   {
-   "base": 0.94,
-   "cat": 0.88,
+   "base": 0.7,
+   "cat": 0.69,
    "club": "NEW",
    "id": 445,
    "name": "Thiaw"
@@ -788,7 +788,7 @@
   },
   {
    "base": 0.62,
-   "cat": 0.62,
+   "cat": 0.67,
    "club": "NEW",
    "id": 448,
    "name": "Burn"
@@ -816,7 +816,7 @@
   },
   {
    "base": 1,
-   "cat": 0.97,
+   "cat": 0.98,
    "club": "NEW",
    "id": 453,
    "name": "Barnes"
@@ -830,7 +830,7 @@
   },
   {
    "base": 0.88,
-   "cat": 0.69,
+   "cat": 0.71,
    "club": "MUN",
    "id": 43,
    "name": "Tielemans"
