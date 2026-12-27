@@ -53,4 +53,4 @@ When FPL lists one of our XI as out, `myXI()` brings in the best legal cover. `h
 
 ## Edit XI
 
-On Lineup and Lockout. Saves his real SuperCoach XI in the browser (`pfc-xi`), per device and per gameweek. While set, `myXI()` returns it untouched, so Lineup, Lockout and the Opponent margin all follow it. Comparisons only show for players who haven't locked.
+On Lineup and Lockout (ours) and Opponent (theirs, `pfc-xi-<team id>`, read by `oppXI()`). Saves his real SuperCoach XI in the browser (`pfc-xi`), per device and per gameweek. While set, `myXI()` returns it untouched, so Lineup, Lockout and the Opponent margin all follow it. Comparisons only show for players who haven't locked.

@@ -554,40 +554,51 @@
   let oppSel = null;
   try { oppSel = localStorage.getItem('pfc-opp'); } catch (e) { /* storage unavailable */ }
   // ---------- Edit XI: his real SuperCoach team, kept on this device for this gameweek ----------
-  let editing = null;  // set of starting player ids while the editor is open
-  let xiMem = null;
-  function savedXI() {
-    let m = xiMem;
-    try { m = JSON.parse(localStorage.getItem('pfc-xi') || 'null') || m; } catch (e) { /* storage unavailable */ }
+  // Works for either side: our XI, or the opponent's as he changes it live
+  let editing = null, editTeam = null;  // starting player ids while the editor is open, and whose team it is
+  const xiMem = {};
+  const xiKey = t => (t === SC.myTeam ? 'pfc-xi' : 'pfc-xi-' + t);
+  const squadOf = t => (t === SC.myTeam ? D.squad : SC.teams[t]);
+  function savedXI(t = SC.myTeam) {
+    let m = xiMem[t];
+    try { m = JSON.parse(localStorage.getItem(xiKey(t)) || 'null') || m; } catch (e) { /* storage unavailable */ }
     if (!m || m.gw !== L.gw || !Array.isArray(m.ids)) return null;
-    const xi = D.squad.filter(p => m.ids.includes(p.id));
+    const xi = squadOf(t).filter(p => m.ids.includes(p.id));
     return xi.length === 11 ? xi : null;  // squad has changed since: go back to the suggested XI
   }
-  function keepXI(ids) {
-    xiMem = ids ? { gw: L.gw, ids } : null;
-    try { if (ids) localStorage.setItem('pfc-xi', JSON.stringify(xiMem)); else localStorage.removeItem('pfc-xi'); } catch (e) { /* storage unavailable */ }
+  function keepXI(t, ids) {
+    xiMem[t] = ids ? { gw: L.gw, ids } : null;
+    try { if (ids) localStorage.setItem(xiKey(t), JSON.stringify(xiMem[t])); else localStorage.removeItem(xiKey(t)); } catch (e) { /* storage unavailable */ }
   }
-  const editBtn = () => `<button type="button" class="ebtn etop" data-ed="open">Edit XI</button>`;
+  const editBtn = (t = SC.myTeam) => `<button type="button" class="ebtn etop" data-ed="open" data-team="${t}">Edit XI</button>`;
+  // The opponent's XI: the one entered by hand if there is one, else his best on our model
+  function oppXI(t) {
+    const A = autoLineup(SC.teams[t]), set = savedXI(t);
+    if (!set) return A;
+    const has = new Set(set.map(p => p.id)), withX = p => Object.assign({}, p, { X: xsc(p) });
+    const xi = set.map(withX);
+    return { xi, f: shape(xi), total: xi.reduce((n, p) => n + p.X.x, 0), bench: SC.teams[t].filter(p => !has.has(p.id)).map(withX).sort((a, b) => ORDER[a.pos] - ORDER[b.pos]), set: true };
+  }
   const legalXI = xi => xi.length === 11 && xi.filter(p => p.pos === 'GK').length === 1 && D.formations.includes(shape(xi));
   function editor() {
-    const xi = D.squad.filter(p => editing.has(p.id)), ok = legalXI(xi);
-    const rows = GROUPS.map(([label, pos]) => `<div class="section"><div class="label">${label}</div><div class="list">${D.squad.filter(p => p.pos === pos).map(p => {
+    const xi = squadOf(editTeam).filter(p => editing.has(p.id)), ok = legalXI(xi);
+    const rows = GROUPS.map(([label, pos]) => `<div class="section"><div class="label">${label}</div><div class="list">${squadOf(editTeam).filter(p => p.pos === pos).map(p => {
       const c = L.clubs[p.club] || {}, on = editing.has(p.id), locked = Date.parse(c.at || '') <= Date.now();
       return `<button type="button" class="erow" data-ed="${p.id}" aria-pressed="${on}"><i style="background:${color(p.club)}"></i><span class="lkn"${on ? '' : ' style="color:var(--muted);font-weight:500"'}>${esc(p.name)}</span><span class="club">${p.club}${c.ko ? ` · ${locked ? 'Locked' : esc(c.ko)}` : ''}</span><span class="grow"></span><span class="tag ${on ? 'solio' : 'sp'}">${on ? 'Starting' : 'Bench'}</span></button>`;
     }).join('')}</div></div>`).join('');
     const note = ok ? shape(xi) : xi.length !== 11 ? `${xi.length} of 11 picked` : 'Not a legal formation';
     return `<p class="why" style="padding:12px 20px 0">Tap a player to move him between starting and bench.</p>${rows}
-      <div class="ebar"><span style="color:${ok ? 'var(--text)' : '#FFD60A'}">${note}</span><span class="grow"></span>${savedXI() ? '<button type="button" class="ebtn" data-ed="reset">Use suggested</button>' : ''}<button type="button" class="ebtn" data-ed="cancel">Cancel</button><button type="button" class="ebtn go" data-ed="save"${ok ? '' : ' disabled'}>Save</button></div>`;
+      <div class="ebar"><span style="color:${ok ? 'var(--text)' : '#FFD60A'}">${note}</span><span class="grow"></span>${savedXI(editTeam) ? '<button type="button" class="ebtn" data-ed="reset">Use suggested</button>' : ''}<button type="button" class="ebtn" data-ed="cancel">Cancel</button><button type="button" class="ebtn go" data-ed="save"${ok ? '' : ' disabled'}>Save</button></div>`;
   }
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('[data-ed]');
     if (!b) return;
     const a = b.dataset.ed;
-    if (a === 'open') editing = new Set(myXI().xi.map(p => p.id));
+    if (a === 'open') { editTeam = b.dataset.team; editing = new Set((editTeam === SC.myTeam ? myXI() : oppXI(editTeam)).xi.map(p => p.id)); }
     else if (a === 'cancel') editing = null;
-    else if (a === 'reset') { keepXI(null); editing = null; }
-    else if (a === 'save') { if (!legalXI(D.squad.filter(p => editing.has(p.id)))) return; keepXI([...editing]); editing = null; }
-    else { const p = D.squad.find(x => String(x.id) === a); if (p) editing[editing.has(p.id) ? 'delete' : 'add'](p.id); }
+    else if (a === 'reset') { keepXI(editTeam, null); editing = null; }
+    else if (a === 'save') { if (!legalXI(squadOf(editTeam).filter(p => editing.has(p.id)))) return; keepXI(editTeam, [...editing]); editing = null; }
+    else { const p = squadOf(editTeam).find(x => String(x.id) === a); if (p) editing[editing.has(p.id) ? 'delete' : 'add'](p.id); }
     show(true);
     if (['open', 'cancel', 'reset', 'save'].includes(a)) window.scrollTo(0, 0);
   });
@@ -601,7 +612,8 @@
   }
   function opponent() {
     const { ids, fixed, id } = currentOpp();
-    const A = autoLineup(SC.teams[id]);
+    if (editing) return header('Edit XI', `GW${L.gw} · match ${esc(teamName(id))} in SuperCoach`) + editor();
+    const A = oppXI(id);
     const mine = myRecTotal(), margin = mine - A.total;
     const counts = { easy: 0, tags: 0, flags: 0 };
     const xiHtml = GROUPS.map(([label, pos]) => {
@@ -615,8 +627,8 @@
     const tiles = `<div class="tiles"><div class="tile"><small>Parched FC</small><b>${mine.toFixed(1)}</b>${LG ? `<small style="margin-top:4px">${esc(ladderLine(SC.myTeam))}</small>` : ''}</div>
        <div class="tile"><small>${esc(teamName(id))}</small><b>${A.total.toFixed(1)}</b>${LG ? `<small style="margin-top:4px">${esc(ladderLine(id))}</small>` : ''}</div>
        <div class="tile"><small>Margin</small><b style="color:${margin >= 0 ? '#30D158' : '#FF6961'}">${margin >= 0 ? '+' : '−'}${Math.abs(margin).toFixed(1)}</b></div></div>`;
-    return header('Opponent', `GW${L.gw} · ${esc(teamName(id))} · ${A.f} · ${A.total.toFixed(1)} xSC`, updatedLine()) + staleBanner() + pickNote + picker + tiles +
-      `<div class="callout"><b>Their danger men</b><p>${esc(danger)}</p><p style="margin-top:6px;font-size:12px;color:var(--muted)">Their best XI on our xSC model. Their real picks may differ.</p></div>` + xiHtml + benchHtml + catCredit();
+    return header('Opponent', `GW${L.gw} · ${esc(teamName(id))} · ${A.f} · ${A.total.toFixed(1)} xSC`, updatedLine()) + editBtn(id) + staleBanner() + pickNote + picker + tiles +
+      `<div class="callout"><b>Their danger men</b><p>${esc(danger)}</p><p style="margin-top:6px;font-size:12px;color:var(--muted)">${A.set ? 'Their XI as you entered it.' : 'Their best XI on our xSC model. Their real picks may differ: tap Edit XI to match them.'}</p></div>` + xiHtml + benchHtml + catCredit();
   }
 
   // ---------- Lockout: team news and lock times in order, for us and the opponent ----------
@@ -634,7 +646,7 @@
     const now = Date.now(), { id } = currentOpp();
     const xi = recXI(), ids = new Set(xi.map(p => p.id));
     const bench = D.squad.filter(p => !ids.has(p.id));
-    const O = autoLineup(SC.teams[id]);
+    const O = oppXI(id);
     const isOut = p => { const i = injury(p); return !!i && i.chance === 0; };
     const at = p => (L.clubs[p.club] || {}).at || '';
     const slots = new Map(), noTime = [];
@@ -672,7 +684,7 @@
       return `<div class="lks"${locked ? ' style="opacity:.45"' : ''}><div class="lkt"><div><small>Team news</small><b>${dayTime(s.news)}</b></div><div><small>Locks</small><b>${dayTime(s.ko)}</b></div>${status}</div>
         ${block('Parched FC', s.us)}${block(teamName(id), s.them)}${cover}</div>`;
     }).join('');
-    const foot = `<p class="why" style="padding:16px 20px 0;font-size:12px">Team news = ${NEWS_MIN} minutes before kick-off. Players lock at their own kick-off. The app doesn't pull the actual line-ups, so check them before you swap. The opponent's starters are their best XI on our model, not their confirmed pick. Bench cover counts legal swaps you can still make yourself, not the auto-emergency.${noTime.length ? ` No kick-off time: ${esc(noTime.join(', '))}.` : ''}</p>`;
+    const foot = `<p class="why" style="padding:16px 20px 0;font-size:12px">Team news = ${NEWS_MIN} minutes before kick-off. Players lock at their own kick-off. The app doesn't pull the actual line-ups, so check them before you swap. ${O.set ? "The opponent's XI is the one you entered." : "The opponent's starters are their best XI on our model, not their confirmed pick. Change them with Edit XI on the Opponent tab."} Bench cover counts legal swaps you can still make yourself, not the auto-emergency.${noTime.length ? ` No kick-off time: ${esc(noTime.join(', '))}.` : ''}</p>`;
     return header('Lockout', `GW${L.gw} · Times in ${esc(zoneName())}`, updatedLine()) + staleBanner() + top + editBtn() + `<div class="section">${cards}</div>` + foot + catCredit();
   }
   setInterval(() => { if (location.hash === '#lockout' && !editing && document.visibilityState === 'visible') show(true); }, 30000);
