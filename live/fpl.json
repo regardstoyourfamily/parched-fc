@@ -1,6 +1,6 @@
 {
- "fetched": "27 Dec 12:20pm",
- "fetched_utc": "2026-12-27T01:20:30Z",
+ "fetched": "27 Dec 4:03pm",
+ "fetched_utc": "2026-12-27T05:03:18Z",
  "gw": 17,
  "kickoffs": {
   "ARS": "Mon 6:00am",
@@ -6022,7 +6022,7 @@
    "second": "Gvardiol",
    "status": "a",
    "team": "MCI",
-   "xa": "2.06",
+   "xa": "2.07",
    "xg": "1.31"
   },
   {
@@ -6093,7 +6093,7 @@
    "status": "a",
    "team": "MCI",
    "xa": "1.58",
-   "xg": "1.36"
+   "xg": "1.40"
   },
   {
    "chance": 100,
@@ -6121,7 +6121,7 @@
    "status": "a",
    "team": "MCI",
    "xa": "2.06",
-   "xg": "2.44"
+   "xg": "2.52"
   },
   {
    "chance": 100,
@@ -6134,7 +6134,7 @@
    "second": "Doku",
    "status": "a",
    "team": "MCI",
-   "xa": "2.93",
+   "xa": "2.98",
    "xg": "1.09"
   },
   {
@@ -6247,7 +6247,7 @@
    "status": "a",
    "team": "MCI",
    "xa": "1.27",
-   "xg": "13.46"
+   "xg": "13.43"
   },
   {
    "chance": 100,
