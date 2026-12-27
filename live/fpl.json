@@ -1,6 +1,6 @@
 {
- "fetched": "28 Dec 7:50am",
- "fetched_utc": "2026-12-27T20:50:16Z",
+ "fetched": "28 Dec 8:46am",
+ "fetched_utc": "2026-12-27T21:46:18Z",
  "gw": 18,
  "kickoffs": {
   "ARS": "Thu 6:30am",
@@ -86,7 +86,7 @@
    "second": "dos Santos Magalhães",
    "status": "a",
    "team": "ARS",
-   "xa": "0.38",
+   "xa": "0.39",
    "xg": "2.07"
   },
   {
@@ -156,7 +156,7 @@
    "second": "Hincapié",
    "status": "a",
    "team": "ARS",
-   "xa": "0.31",
+   "xa": "0.38",
    "xg": "0.16"
   },
   {
@@ -240,7 +240,7 @@
    "second": "Ødegaard",
    "status": "a",
    "team": "ARS",
-   "xa": "4.14",
+   "xa": "4.15",
    "xg": "3.71"
   },
   {
@@ -3194,7 +3194,7 @@
    "second": "Kamada",
    "status": "a",
    "team": "CRY",
-   "xa": "1.07",
+   "xa": "1.11",
    "xg": "1.54"
   },
   {
