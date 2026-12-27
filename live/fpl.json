@@ -1,6 +1,6 @@
 {
- "fetched": "27 Dec 7:57pm",
- "fetched_utc": "2026-12-27T08:57:23Z",
+ "fetched": "28 Dec 12:07am",
+ "fetched_utc": "2026-12-27T13:07:40Z",
  "gw": 17,
  "kickoffs": {
   "ARS": "Mon 6:00am",
@@ -2330,20 +2330,6 @@
    "xg": "0.83"
   },
   {
-   "chance": 75,
-   "cor": null,
-   "dfk": null,
-   "id": 158,
-   "name": "Gittens",
-   "news": "Unspecified injury - 75% chance of playing",
-   "pen": null,
-   "second": "Bynoe-Gittens",
-   "status": "d",
-   "team": "CHE",
-   "xa": "0.00",
-   "xg": "0.00"
-  },
-  {
    "chance": 100,
    "cor": null,
    "dfk": null,
@@ -2713,10 +2699,10 @@
    "dfk": 2,
    "id": 183,
    "name": "Rudoni",
-   "news": "Shoulder injury - 75% chance of playing",
+   "news": "",
    "pen": 1,
    "second": "Rudoni",
-   "status": "d",
+   "status": "a",
    "team": "COV",
    "xa": "2.79",
    "xg": "3.51"
