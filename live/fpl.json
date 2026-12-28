@@ -1,6 +1,6 @@
 {
- "fetched": "28 Dec 8:46am",
- "fetched_utc": "2026-12-27T21:46:18Z",
+ "fetched": "28 Dec 12:28pm",
+ "fetched_utc": "2026-12-28T01:28:54Z",
  "gw": 18,
  "kickoffs": {
   "ARS": "Thu 6:30am",
@@ -6317,7 +6317,7 @@
    "status": "a",
    "team": "MUN",
    "xa": "1.36",
-   "xg": "1.23"
+   "xg": "1.24"
   },
   {
    "chance": 0,
@@ -6485,7 +6485,7 @@
    "status": "a",
    "team": "MUN",
    "xa": "0.17",
-   "xg": "0.28"
+   "xg": "0.27"
   },
   {
    "chance": 100,
@@ -6527,7 +6527,7 @@
    "status": "a",
    "team": "MUN",
    "xa": "4.58",
-   "xg": "6.52"
+   "xg": "6.54"
   },
   {
    "chance": null,
@@ -6583,7 +6583,7 @@
    "status": "a",
    "team": "MUN",
    "xa": "0.47",
-   "xg": "1.88"
+   "xg": "1.89"
   },
   {
    "chance": 100,
@@ -7087,7 +7087,7 @@
    "status": "a",
    "team": "NFO",
    "xa": "0.89",
-   "xg": "5.09"
+   "xg": "5.08"
   },
   {
    "chance": null,
@@ -7128,7 +7128,7 @@
    "second": "Williams",
    "status": "a",
    "team": "NFO",
-   "xa": "1.44",
+   "xa": "1.45",
    "xg": "1.06"
   },
   {
@@ -7171,7 +7171,7 @@
    "status": "a",
    "team": "NFO",
    "xa": "0.77",
-   "xg": "1.46"
+   "xg": "1.43"
   },
   {
    "chance": null,
@@ -7268,8 +7268,8 @@
    "second": "Gibbs-White",
    "status": "a",
    "team": "NFO",
-   "xa": "3.78",
-   "xg": "5.78"
+   "xa": "3.88",
+   "xg": "5.87"
   },
   {
    "chance": 100,
@@ -7297,7 +7297,7 @@
    "status": "a",
    "team": "NFO",
    "xa": "1.62",
-   "xg": "4.24"
+   "xg": "4.25"
   },
   {
    "chance": 0,
@@ -7436,7 +7436,7 @@
    "second": "Schlager",
    "status": "a",
    "team": "NFO",
-   "xa": "1.22",
+   "xa": "1.49",
    "xg": "0.61"
   },
   {
