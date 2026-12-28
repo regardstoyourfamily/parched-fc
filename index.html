@@ -557,7 +557,7 @@
   const ord = n => n + ([, 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || 'th');
   const ladderLine = id => {
     const t = LG && LG.teams[id];
-    return t ? `${ord(t.pos)} · ${t.w}–${t.l}${t.d ? '–' + t.d : ''} · ${t.pf.toLocaleString('en-AU')} pts` : '';
+    return t ? `${LG.round < L.gw - 1 ? 'After GW' + LG.round + ': ' : ''}${ord(t.pos)} · ${t.w}–${t.l}${t.d ? '–' + t.d : ''} · ${t.pf.toLocaleString('en-AU')} pts` : '';
   };
   // Opponent from the league file when it covers this gameweek
   const fixtureOpp = () => {
