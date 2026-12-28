@@ -1,5 +1,5 @@
 {
- "computed_at": "2026-12-27T21:50:10.758Z",
+ "computed_at": "2026-12-28T04:45:07.356Z",
  "credit": "Projections: FPL Cat model, https://fplcat.com. Trial record for our league's owned players only.",
  "gw": 18,
  "missed": [
@@ -19,7 +19,7 @@
   },
   {
    "base": 0.88,
-   "cat": 0.47,
+   "cat": 0.46,
    "club": "ARS",
    "id": 8,
    "name": "Calafiori"
@@ -89,7 +89,7 @@
   },
   {
    "base": 0.62,
-   "cat": 0.44,
+   "cat": 0.43,
    "club": "BRE",
    "id": 94,
    "name": "Schade"
@@ -166,7 +166,7 @@
   },
   {
    "base": 0.5,
-   "cat": 0.59,
+   "cat": 0.58,
    "club": "MCI",
    "id": 399,
    "name": "Cherki"
@@ -187,7 +187,7 @@
   },
   {
    "base": 0.94,
-   "cat": 0.85,
+   "cat": 0.86,
    "club": "ARS",
    "id": 26,
    "name": "Havertz"
@@ -278,7 +278,7 @@
   },
   {
    "base": 0.38,
-   "cat": 0.64,
+   "cat": 0.65,
    "club": "MUN",
    "id": 429,
    "name": "Rashford"
@@ -404,7 +404,7 @@
   },
   {
    "base": 1.0,
-   "cat": 0.97,
+   "cat": 0.98,
    "club": "HUL",
    "id": 279,
    "name": "Ajayi"
@@ -460,7 +460,7 @@
   },
   {
    "base": 1,
-   "cat": 0.9,
+   "cat": 0.89,
    "club": "BOU",
    "id": 79,
    "name": "Evanilson"
@@ -516,7 +516,7 @@
   },
   {
    "base": 0.7,
-   "cat": 0.69,
+   "cat": 0.68,
    "club": "NEW",
    "id": 445,
    "name": "Thiaw"
@@ -677,7 +677,7 @@
   },
   {
    "base": 0.75,
-   "cat": 0.81,
+   "cat": 0.8,
    "club": "ARS",
    "id": 31,
    "name": "Konsa"
@@ -733,7 +733,7 @@
   },
   {
    "base": 0.33,
-   "cat": 0.7,
+   "cat": 0.72,
    "club": "CHE",
    "id": 165,
    "name": "Pedro"
@@ -761,7 +761,7 @@
   },
   {
    "base": 0.19,
-   "cat": 0.51,
+   "cat": 0.5,
    "club": "CHE",
    "id": 157,
    "name": "Estêvão"
