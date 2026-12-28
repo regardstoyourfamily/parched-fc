@@ -57,5 +57,9 @@ window.PFC_DATA = {
 
   // Claude's notes from the weekly update. Shown only while the live data is for this gameweek.
   // Optional fields: xi (11 names), closeCall, scores (our points by player id during a live round).
-  notes: null
+  notes: {
+    gw: 18,
+    xi: ['Verbruggen', 'Vuskovic', 'Van Hecke', 'Burn', 'Palmer', 'Caicedo', 'Anderson', 'Ahoka', 'Anthony', 'Mbeumo', 'Kroupi'],  // Tom's SuperCoach XI, 28 Dec 11:53am AEDT
+    closeCall: 'Kroupi holds the spot until Leeds name their team. If Gudmundsson starts at Hull, play him instead of Kroupi. Kroupi doesn\u2019t kick off until the next day, so waiting costs nothing.'
+  }
 };
