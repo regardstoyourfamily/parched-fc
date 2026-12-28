@@ -1,6 +1,6 @@
 {
- "fetched": "29 Dec 4:06am",
- "fetched_utc": "2026-12-28T17:06:18Z",
+ "fetched": "29 Dec 7:56am",
+ "fetched_utc": "2026-12-28T20:56:19Z",
  "gw": 18,
  "kickoffs": {
   "ARS": "Thu 6:30am",
@@ -7342,15 +7342,15 @@
    "xg": "1.43"
   },
   {
-   "chance": 75,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 487,
    "name": "Dominguez",
-   "news": "Muscular injury - 75% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Domínguez",
-   "status": "d",
+   "status": "a",
    "team": "NFO",
    "xa": "0.01",
    "xg": "0.00"
