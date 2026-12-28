@@ -1,6 +1,6 @@
 {
- "fetched": "28 Dec 4:24pm",
- "fetched_utc": "2026-12-28T05:24:37Z",
+ "fetched": "28 Dec 8:20pm",
+ "fetched_utc": "2026-12-28T09:20:42Z",
  "gw": 18,
  "kickoffs": {
   "ARS": "Thu 6:30am",
@@ -8923,14 +8923,14 @@
  "teams": {
   "ARS": {
    "away": {
-    "ga": 7,
-    "games": 8,
-    "gf": 9
+    "ga": 8,
+    "games": 9,
+    "gf": 10
    },
    "cs": 7,
-   "ga": 14,
-   "games": 16,
-   "gf": 28,
+   "ga": 15,
+   "games": 17,
+   "gf": 29,
    "home": {
     "ga": 7,
     "games": 8,
@@ -8943,26 +8943,26 @@
     "games": 8,
     "gf": 18
    },
-   "cs": 5,
+   "cs": 6,
    "ga": 23,
-   "games": 16,
-   "gf": 29,
+   "games": 17,
+   "gf": 31,
    "home": {
     "ga": 11,
-    "games": 8,
-    "gf": 11
+    "games": 9,
+    "gf": 13
    }
   },
   "BHA": {
    "away": {
     "ga": 8,
-    "games": 8,
-    "gf": 11
+    "games": 9,
+    "gf": 15
    },
-   "cs": 10,
+   "cs": 11,
    "ga": 11,
-   "games": 16,
-   "gf": 32,
+   "games": 17,
+   "gf": 36,
    "home": {
     "ga": 3,
     "games": 8,
@@ -8971,13 +8971,13 @@
   },
   "BOU": {
    "away": {
-    "ga": 15,
-    "games": 7,
+    "ga": 16,
+    "games": 8,
     "gf": 12
    },
    "cs": 5,
-   "ga": 22,
-   "games": 16,
+   "ga": 23,
+   "games": 17,
    "gf": 22,
    "home": {
     "ga": 7,
@@ -8988,12 +8988,12 @@
   "BRE": {
    "away": {
     "ga": 8,
-    "games": 7,
+    "games": 8,
     "gf": 12
    },
-   "cs": 6,
+   "cs": 7,
    "ga": 17,
-   "games": 16,
+   "games": 17,
    "gf": 29,
    "home": {
     "ga": 9,
@@ -9003,14 +9003,14 @@
   },
   "CHE": {
    "away": {
-    "ga": 14,
-    "games": 7,
-    "gf": 11
+    "ga": 15,
+    "games": 8,
+    "gf": 14
    },
    "cs": 3,
-   "ga": 29,
-   "games": 16,
-   "gf": 30,
+   "ga": 30,
+   "games": 17,
+   "gf": 33,
    "home": {
     "ga": 15,
     "games": 9,
@@ -9024,13 +9024,13 @@
     "gf": 5
    },
    "cs": 2,
-   "ga": 34,
-   "games": 16,
-   "gf": 17,
+   "ga": 37,
+   "games": 17,
+   "gf": 18,
    "home": {
-    "ga": 17,
-    "games": 8,
-    "gf": 12
+    "ga": 20,
+    "games": 9,
+    "gf": 13
    }
   },
   "CRY": {
@@ -9040,13 +9040,13 @@
     "gf": 11
    },
    "cs": 1,
-   "ga": 38,
-   "games": 16,
-   "gf": 22,
+   "ga": 39,
+   "games": 17,
+   "gf": 23,
    "home": {
-    "ga": 17,
-    "games": 7,
-    "gf": 11
+    "ga": 18,
+    "games": 8,
+    "gf": 12
    }
   },
   "EVE": {
@@ -9056,12 +9056,12 @@
     "gf": 7
    },
    "cs": 4,
-   "ga": 23,
-   "games": 16,
+   "ga": 25,
+   "games": 17,
    "gf": 18,
    "home": {
-    "ga": 8,
-    "games": 7,
+    "ga": 10,
+    "games": 8,
     "gf": 11
    }
   },
@@ -9072,12 +9072,12 @@
     "gf": 7
    },
    "cs": 3,
-   "ga": 23,
-   "games": 16,
+   "ga": 27,
+   "games": 17,
    "gf": 15,
    "home": {
-    "ga": 12,
-    "games": 7,
+    "ga": 16,
+    "games": 8,
     "gf": 8
    }
   },
@@ -9088,13 +9088,13 @@
     "gf": 10
    },
    "cs": 6,
-   "ga": 16,
-   "games": 16,
-   "gf": 22,
+   "ga": 17,
+   "games": 17,
+   "gf": 23,
    "home": {
-    "ga": 6,
-    "games": 8,
-    "gf": 12
+    "ga": 7,
+    "games": 9,
+    "gf": 13
    }
   },
   "IPS": {
@@ -9103,25 +9103,25 @@
     "games": 9,
     "gf": 10
    },
-   "cs": 0,
+   "cs": 1,
    "ga": 35,
-   "games": 16,
+   "games": 17,
    "gf": 18,
    "home": {
     "ga": 12,
-    "games": 7,
+    "games": 8,
     "gf": 8
    }
   },
   "LEE": {
    "away": {
-    "ga": 8,
-    "games": 8,
+    "ga": 10,
+    "games": 9,
     "gf": 7
    },
    "cs": 7,
-   "ga": 12,
-   "games": 16,
+   "ga": 14,
+   "games": 17,
    "gf": 22,
    "home": {
     "ga": 4,
@@ -9131,14 +9131,14 @@
   },
   "LIV": {
    "away": {
-    "ga": 8,
-    "games": 7,
-    "gf": 11
+    "ga": 9,
+    "games": 8,
+    "gf": 12
    },
    "cs": 6,
-   "ga": 16,
-   "games": 16,
-   "gf": 23,
+   "ga": 17,
+   "games": 17,
+   "gf": 24,
    "home": {
     "ga": 8,
     "games": 9,
@@ -9147,14 +9147,14 @@
   },
   "MCI": {
    "away": {
-    "ga": 9,
-    "games": 7,
-    "gf": 13
+    "ga": 10,
+    "games": 8,
+    "gf": 15
    },
    "cs": 4,
-   "ga": 21,
-   "games": 16,
-   "gf": 32,
+   "ga": 22,
+   "games": 17,
+   "gf": 34,
    "home": {
     "ga": 12,
     "games": 9,
@@ -9167,14 +9167,14 @@
     "games": 9,
     "gf": 8
    },
-   "cs": 0,
+   "cs": 1,
    "ga": 35,
-   "games": 16,
-   "gf": 21,
+   "games": 17,
+   "gf": 23,
    "home": {
     "ga": 16,
-    "games": 7,
-    "gf": 13
+    "games": 8,
+    "gf": 15
    }
   },
   "NEW": {
@@ -9184,24 +9184,24 @@
     "gf": 15
    },
    "cs": 4,
-   "ga": 21,
-   "games": 16,
-   "gf": 25,
+   "ga": 23,
+   "games": 17,
+   "gf": 26,
    "home": {
-    "ga": 11,
-    "games": 8,
-    "gf": 10
+    "ga": 13,
+    "games": 9,
+    "gf": 11
    }
   },
   "NFO": {
    "away": {
-    "ga": 14,
-    "games": 8,
+    "ga": 16,
+    "games": 9,
     "gf": 9
    },
    "cs": 2,
-   "ga": 21,
-   "games": 16,
+   "ga": 23,
+   "games": 17,
    "gf": 17,
    "home": {
     "ga": 7,
@@ -9212,13 +9212,13 @@
   "SUN": {
    "away": {
     "ga": 15,
-    "games": 8,
-    "gf": 8
+    "games": 9,
+    "gf": 10
    },
-   "cs": 5,
+   "cs": 6,
    "ga": 25,
-   "games": 16,
-   "gf": 14,
+   "games": 17,
+   "gf": 16,
    "home": {
     "ga": 10,
     "games": 8,
@@ -9231,14 +9231,14 @@
     "games": 8,
     "gf": 6
    },
-   "cs": 6,
+   "cs": 7,
    "ga": 17,
-   "games": 16,
-   "gf": 17,
+   "games": 17,
+   "gf": 18,
    "home": {
     "ga": 8,
-    "games": 8,
-    "gf": 11
+    "games": 9,
+    "gf": 12
    }
   }
  }
