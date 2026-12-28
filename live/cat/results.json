@@ -1,0 +1,12 @@
+{
+ "credit": "Projections: FPL Cat model, https://fplcat.com. Trial record for our league's owned players only.",
+ "gws": {
+  "17": {
+   "base": 0.1305,
+   "cat": 0.1092,
+   "doubtful": 39,
+   "doubtful_started": 12,
+   "n": 136
+  }
+ }
+}

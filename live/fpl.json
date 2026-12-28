@@ -1,6 +1,6 @@
 {
- "fetched": "28 Dec 8:20pm",
- "fetched_utc": "2026-12-28T09:20:42Z",
+ "fetched": "29 Dec 12:24am",
+ "fetched_utc": "2026-12-28T13:24:58Z",
  "gw": 18,
  "kickoffs": {
   "ARS": "Thu 6:30am",
@@ -7188,15 +7188,15 @@
    "xg": "0.06"
   },
   {
-   "chance": 100,
+   "chance": 75,
    "cor": null,
    "dfk": null,
    "id": 474,
    "name": "Jair Cunha",
-   "news": "",
+   "news": "Knee injury - 75% chance of playing",
    "pen": null,
    "second": "Paula da Cunha Filho",
-   "status": "a",
+   "status": "d",
    "team": "NFO",
    "xa": "0.24",
    "xg": "0.75"
