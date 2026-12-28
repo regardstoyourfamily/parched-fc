@@ -1,6 +1,6 @@
 {
- "fetched": "29 Dec 12:24am",
- "fetched_utc": "2026-12-28T13:24:58Z",
+ "fetched": "29 Dec 4:06am",
+ "fetched_utc": "2026-12-28T17:06:18Z",
  "gw": 18,
  "kickoffs": {
   "ARS": "Thu 6:30am",
@@ -193,7 +193,7 @@
    "dfk": 2,
    "id": 12,
    "name": "Saka",
-   "news": "Thigh injury - Expected back 30 Dec",
+   "news": "Thigh injury - Expected back 2 Jan",
    "pen": 1,
    "second": "Saka",
    "status": "i",
@@ -4206,15 +4206,15 @@
    "xg": "1.11"
   },
   {
-   "chance": 0,
+   "chance": 25,
    "cor": null,
    "dfk": null,
    "id": 280,
    "name": "Coyle",
-   "news": "Concussion - Expected back 29 Dec",
+   "news": "Concussion - 25% chance of playing",
    "pen": null,
    "second": "Coyle",
-   "status": "i",
+   "status": "d",
    "team": "HUL",
    "xa": "0.16",
    "xg": "0.33"
@@ -7090,15 +7090,15 @@
    "xg": "5.08"
   },
   {
-   "chance": null,
+   "chance": 75,
    "cor": null,
    "dfk": null,
    "id": 201,
    "name": "Muñoz",
-   "news": "",
+   "news": "Knee injury - 75% chance of playing",
    "pen": null,
    "second": "Muñoz Mejía",
-   "status": "a",
+   "status": "d",
    "team": "NFO",
    "xa": "1.18",
    "xg": "1.10"
@@ -7426,15 +7426,15 @@
    "xg": "0.03"
   },
   {
-   "chance": 100,
+   "chance": 75,
    "cor": 3,
    "dfk": null,
    "id": 558,
    "name": "Schlager",
-   "news": "",
+   "news": "Knee injury - 75% chance of playing",
    "pen": null,
    "second": "Schlager",
-   "status": "a",
+   "status": "d",
    "team": "NFO",
    "xa": "1.49",
    "xg": "0.61"
@@ -7547,6 +7547,20 @@
    "pen": null,
    "second": "Kinský",
    "status": "a",
+   "team": "TOT",
+   "xa": "0.00",
+   "xg": "0.00"
+  },
+  {
+   "chance": 0,
+   "cor": null,
+   "dfk": null,
+   "id": 497,
+   "name": "Dubravka",
+   "news": "Unspecified injury - Expected back 3 Jan",
+   "pen": null,
+   "second": "Dubravka",
+   "status": "i",
    "team": "TOT",
    "xa": "0.00",
    "xg": "0.00"
