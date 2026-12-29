@@ -1,6 +1,6 @@
 {
- "fetched": "30 Dec 12:17am",
- "fetched_utc": "2026-12-29T13:17:10Z",
+ "fetched": "30 Dec 4:03am",
+ "fetched_utc": "2026-12-29T17:03:33Z",
  "gw": 18,
  "kickoffs": {
   "ARS": "Thu 6:30am",
@@ -538,15 +538,15 @@
    "xg": "0.99"
   },
   {
-   "chance": 0,
+   "chance": 50,
    "cor": null,
    "dfk": null,
    "id": 37,
    "name": "Lindelöf",
-   "news": "Hamstring injury - Expected back 2 Jan",
+   "news": "Hamstring injury - 50% chance of playing",
    "pen": null,
    "second": "Lindelöf",
-   "status": "i",
+   "status": "d",
    "team": "AVL",
    "xa": "0.25",
    "xg": "0.60"
@@ -1434,15 +1434,15 @@
    "xg": "0.62"
   },
   {
-   "chance": 100,
+   "chance": 0,
    "cor": 1,
    "dfk": 2,
    "id": 97,
    "name": "Jensen",
-   "news": "",
+   "news": "Knock - Unknown return date",
    "pen": 3,
    "second": "Jensen",
-   "status": "a",
+   "status": "i",
    "team": "BRE",
    "xa": "0.95",
    "xg": "0.18"
@@ -2274,15 +2274,15 @@
    "xg": "0.23"
   },
   {
-   "chance": 100,
+   "chance": 0,
    "cor": null,
    "dfk": null,
    "id": 152,
    "name": "Palestra",
-   "news": "",
+   "news": "Unspecified injury - Unknown return date",
    "pen": null,
    "second": "Palestra",
-   "status": "a",
+   "status": "i",
    "team": "CHE",
    "xa": "0.16",
    "xg": "0.14"
@@ -3408,15 +3408,15 @@
    "xg": "0.00"
   },
   {
-   "chance": 0,
+   "chance": 50,
    "cor": null,
    "dfk": null,
    "id": 643,
    "name": "Chilwell",
-   "news": "Calf injury - Unknown return date",
+   "news": "Calf injury - 50% chance of playing",
    "pen": null,
    "second": "Chilwell",
-   "status": "i",
+   "status": "d",
    "team": "CRY",
    "xa": "0.11",
    "xg": "0.27"
@@ -4206,15 +4206,15 @@
    "xg": "1.11"
   },
   {
-   "chance": 25,
+   "chance": 0,
    "cor": null,
    "dfk": null,
    "id": 280,
    "name": "Coyle",
-   "news": "Concussion - 25% chance of playing",
+   "news": "Concussion - Expected back 2 Jan",
    "pen": null,
    "second": "Coyle",
-   "status": "d",
+   "status": "i",
    "team": "HUL",
    "xa": "0.16",
    "xg": "0.33"
@@ -4850,15 +4850,15 @@
    "xg": "1.23"
   },
   {
-   "chance": 75,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 316,
    "name": "Emersonn",
-   "news": "Unspecified injury - 75% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Correia da Silva",
-   "status": "d",
+   "status": "a",
    "team": "IPS",
    "xa": "0.26",
    "xg": "3.47"
@@ -5522,12 +5522,12 @@
    "xg": "0.00"
   },
   {
-   "chance": 25,
+   "chance": 50,
    "cor": null,
    "dfk": null,
    "id": 356,
    "name": "Virgil",
-   "news": "Knee injury - 25% chance of playing",
+   "news": "Knee injury - 50% chance of playing",
    "pen": null,
    "second": "van Dijk",
    "status": "d",
@@ -6432,12 +6432,12 @@
    "xg": "1.49"
   },
   {
-   "chance": 50,
+   "chance": 75,
    "cor": null,
    "dfk": null,
    "id": 419,
    "name": "Martinez",
-   "news": "Unspecified injury - 50% chance of playing",
+   "news": "Unspecified injury - 75% chance of playing",
    "pen": null,
    "second": "Martínez",
    "status": "d",
@@ -6544,12 +6544,12 @@
    "xg": "6.80"
   },
   {
-   "chance": 75,
+   "chance": 50,
    "cor": null,
    "dfk": null,
    "id": 428,
    "name": "Cunha",
-   "news": "Unspecified injury - 75% chance of playing",
+   "news": "Unspecified injury - 50% chance of playing",
    "pen": null,
    "second": "Santos Carneiro da Cunha",
    "status": "d",
@@ -6572,15 +6572,15 @@
    "xg": "1.53"
   },
   {
-   "chance": 100,
+   "chance": 75,
    "cor": 3,
    "dfk": 4,
    "id": 430,
    "name": "Mount",
-   "news": "",
+   "news": "Unspecified injury - 75% chance of playing",
    "pen": null,
    "second": "Mount",
-   "status": "a",
+   "status": "d",
    "team": "MUN",
    "xa": "0.47",
    "xg": "1.89"
@@ -6670,15 +6670,15 @@
    "xg": "0.39"
   },
   {
-   "chance": null,
+   "chance": 75,
    "cor": null,
    "dfk": null,
    "id": 440,
    "name": "Zirkzee",
-   "news": "",
+   "news": "Illness - 75% chance of playing",
    "pen": null,
    "second": "Zirkzee",
-   "status": "a",
+   "status": "d",
    "team": "MUN",
    "xa": "0.64",
    "xg": "1.37"
@@ -7533,6 +7533,20 @@
    "pen": null,
    "second": "Vicario",
    "status": "u",
+   "team": "TOT",
+   "xa": "0.00",
+   "xg": "0.00"
+  },
+  {
+   "chance": 0,
+   "cor": null,
+   "dfk": null,
+   "id": 495,
+   "name": "Austin",
+   "news": "Calf injury - Unknown return date",
+   "pen": null,
+   "second": "Austin",
+   "status": "i",
    "team": "TOT",
    "xa": "0.00",
    "xg": "0.00"
