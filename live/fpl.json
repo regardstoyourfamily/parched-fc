@@ -1,6 +1,6 @@
 {
- "fetched": "29 Dec 8:11pm",
- "fetched_utc": "2026-12-29T09:11:54Z",
+ "fetched": "30 Dec 12:17am",
+ "fetched_utc": "2026-12-29T13:17:10Z",
  "gw": 18,
  "kickoffs": {
   "ARS": "Thu 6:30am",
@@ -8224,12 +8224,12 @@
    "xg": "0.17"
   },
   {
-   "chance": 75,
+   "chance": 50,
    "cor": null,
    "dfk": null,
    "id": 548,
    "name": "Rigg",
-   "news": "Unspecified injury - 75% chance of playing",
+   "news": "Unspecified injury - 50% chance of playing",
    "pen": null,
    "second": "Rigg",
    "status": "d",

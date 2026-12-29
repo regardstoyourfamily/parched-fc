@@ -1,5 +1,5 @@
 {
- "computed_at": "2026-12-29T08:05:09.212Z",
+ "computed_at": "2026-12-29T12:50:09.696Z",
  "credit": "Projections: FPL Cat model, https://fplcat.com. Trial record for our league's owned players only.",
  "gw": 18,
  "missed": [
@@ -19,7 +19,7 @@
   },
   {
    "base": 0.82,
-   "cat": 0.51,
+   "cat": 0.5,
    "club": "ARS",
    "id": 8,
    "name": "Calafiori"
@@ -159,7 +159,7 @@
   },
   {
    "base": 0.35,
-   "cat": 0.06,
+   "cat": 0.07,
    "club": "SUN",
    "id": 542,
    "name": "Le Fée"
@@ -194,7 +194,7 @@
   },
   {
    "base": 0.82,
-   "cat": 0.84,
+   "cat": 0.85,
    "club": "BRE",
    "id": 106,
    "name": "Thiago"
@@ -278,7 +278,7 @@
   },
   {
    "base": 0.35,
-   "cat": 0.83,
+   "cat": 0.84,
    "club": "MUN",
    "id": 429,
    "name": "Rashford"
@@ -376,7 +376,7 @@
   },
   {
    "base": 0.44,
-   "cat": 0.18,
+   "cat": 0.17,
    "club": "MUN",
    "id": 428,
    "name": "Cunha"
@@ -432,7 +432,7 @@
   },
   {
    "base": 0.94,
-   "cat": 0.77,
+   "cat": 0.75,
    "club": "LIV",
    "id": 366,
    "name": "Wirtz"
@@ -460,7 +460,7 @@
   },
   {
    "base": 0.94,
-   "cat": 0.54,
+   "cat": 0.52,
    "club": "BOU",
    "id": 79,
    "name": "Evanilson"
@@ -488,7 +488,7 @@
   },
   {
    "base": 0.88,
-   "cat": 0.96,
+   "cat": 0.97,
    "club": "SUN",
    "id": 533,
    "name": "Mukiele"
@@ -502,7 +502,7 @@
   },
   {
    "base": 0.76,
-   "cat": 0.87,
+   "cat": 0.88,
    "club": "MCI",
    "id": 391,
    "name": "Gvardiol"
@@ -544,7 +544,7 @@
   },
   {
    "base": 0.76,
-   "cat": 0.94,
+   "cat": 0.93,
    "club": "HUL",
    "id": 286,
    "name": "Belloumi"
@@ -593,14 +593,14 @@
   },
   {
    "base": 0.65,
-   "cat": 0.59,
+   "cat": 0.6,
    "club": "ARS",
    "id": 10,
    "name": "White"
   },
   {
    "base": 0.82,
-   "cat": 0.95,
+   "cat": 0.96,
    "club": "SUN",
    "id": 534,
    "name": "Hume"
@@ -677,7 +677,7 @@
   },
   {
    "base": 0.71,
-   "cat": 0.37,
+   "cat": 0.36,
    "club": "ARS",
    "id": 31,
    "name": "Konsa"
@@ -733,7 +733,7 @@
   },
   {
    "base": 0.31,
-   "cat": 0.93,
+   "cat": 0.94,
    "club": "CHE",
    "id": 165,
    "name": "Pedro"
@@ -803,7 +803,7 @@
   },
   {
    "base": 0.59,
-   "cat": 0.86,
+   "cat": 0.87,
    "club": "NEW",
    "id": 448,
    "name": "Burn"
@@ -824,7 +824,7 @@
   },
   {
    "base": 0.41,
-   "cat": 0.88,
+   "cat": 0.9,
    "club": "SUN",
    "id": 613,
    "name": "Ahoka"
@@ -852,7 +852,7 @@
   },
   {
    "base": 0.71,
-   "cat": 0.84,
+   "cat": 0.85,
    "club": "BRE",
    "id": 105,
    "name": "Anthony"
