@@ -1,5 +1,5 @@
 {
- "computed_at": "2026-12-29T04:45:06.647Z",
+ "computed_at": "2026-12-29T08:05:09.212Z",
  "credit": "Projections: FPL Cat model, https://fplcat.com. Trial record for our league's owned players only.",
  "gw": 18,
  "missed": [
@@ -19,7 +19,7 @@
   },
   {
    "base": 0.82,
-   "cat": 0.52,
+   "cat": 0.51,
    "club": "ARS",
    "id": 8,
    "name": "Calafiori"
@@ -47,7 +47,7 @@
   },
   {
    "base": 0.47,
-   "cat": 0.69,
+   "cat": 0.68,
    "club": "CHE",
    "id": 200,
    "name": "Lacroix"
@@ -166,7 +166,7 @@
   },
   {
    "base": 0.47,
-   "cat": 0.29,
+   "cat": 0.28,
    "club": "MCI",
    "id": 399,
    "name": "Cherki"
@@ -229,7 +229,7 @@
   },
   {
    "base": 0.18,
-   "cat": 0.64,
+   "cat": 0.65,
    "club": "ARS",
    "id": 6,
    "name": "Saliba"
@@ -278,7 +278,7 @@
   },
   {
    "base": 0.35,
-   "cat": 0.82,
+   "cat": 0.83,
    "club": "MUN",
    "id": 429,
    "name": "Rashford"
@@ -425,7 +425,7 @@
   },
   {
    "base": 0.76,
-   "cat": 0.95,
+   "cat": 0.96,
    "club": "AVL",
    "id": 53,
    "name": "Manzambi"
@@ -460,7 +460,7 @@
   },
   {
    "base": 0.94,
-   "cat": 0.55,
+   "cat": 0.54,
    "club": "BOU",
    "id": 79,
    "name": "Evanilson"
@@ -537,7 +537,7 @@
   },
   {
    "base": 0.94,
-   "cat": 0.77,
+   "cat": 0.76,
    "club": "IPS",
    "id": 591,
    "name": "Enciso"
@@ -726,7 +726,7 @@
   },
   {
    "base": 0.47,
-   "cat": 0.83,
+   "cat": 0.84,
    "club": "TOT",
    "id": 515,
    "name": "Maddison"
