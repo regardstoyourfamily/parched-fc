@@ -1,5 +1,5 @@
 {
- "computed_at": "2026-12-30T04:45:07.620Z",
+ "computed_at": "2026-12-30T16:45:10.749Z",
  "credit": "Projections: FPL Cat model, https://fplcat.com. Trial record for our league's owned players only.",
  "gw": 19,
  "missed": [
@@ -33,7 +33,7 @@
   },
   {
    "base": 0.47,
-   "cat": 0.83,
+   "cat": 0.8,
    "club": "BHA",
    "id": 328,
    "name": "Struijk"
@@ -103,7 +103,7 @@
   },
   {
    "base": 0.82,
-   "cat": 0.84,
+   "cat": 0.82,
    "club": "BHA",
    "id": 138,
    "name": "Kostoulas"
@@ -243,7 +243,7 @@
   },
   {
    "base": 0.35,
-   "cat": 0.78,
+   "cat": 0.76,
    "club": "BHA",
    "id": 123,
    "name": "Hinshelwood"
@@ -389,8 +389,8 @@
    "name": "Emersonn"
   },
   {
-   "base": 0.66,
-   "cat": 0.63,
+   "base": 0.88,
+   "cat": 0.84,
    "club": "BHA",
    "id": 114,
    "name": "Boscagli"
@@ -628,7 +628,7 @@
   },
   {
    "base": 0.76,
-   "cat": 0.84,
+   "cat": 0.82,
    "club": "BHA",
    "id": 639,
    "name": "Andrés"
@@ -677,7 +677,7 @@
   },
   {
    "base": 0.71,
-   "cat": 0.42,
+   "cat": 0.41,
    "club": "ARS",
    "id": 31,
    "name": "Konsa"
@@ -712,7 +712,7 @@
   },
   {
    "base": 1,
-   "cat": 0.94,
+   "cat": 0.93,
    "club": "BHA",
    "id": 124,
    "name": "Groß"
@@ -915,7 +915,7 @@
   },
   {
    "base": 1,
-   "cat": 0.89,
+   "cat": 0.88,
    "club": "BHA",
    "id": 127,
    "name": "Gómez"
