@@ -1,5 +1,5 @@
 {
- "computed_at": "2026-12-29T19:15:24.875Z",
+ "computed_at": "2026-12-29T23:35:09.598Z",
  "credit": "Projections: FPL Cat model, https://fplcat.com. Trial record for our league's owned players only.",
  "gw": 19,
  "missed": [
@@ -19,21 +19,21 @@
   },
   {
    "base": 0.82,
-   "cat": 0.6,
+   "cat": 0.59,
    "club": "ARS",
    "id": 8,
    "name": "Calafiori"
   },
   {
    "base": 0.65,
-   "cat": 0.93,
+   "cat": 0.92,
    "club": "BRE",
    "id": 85,
    "name": "Van den Berg"
   },
   {
    "base": 0.47,
-   "cat": 0.8,
+   "cat": 0.83,
    "club": "BHA",
    "id": 328,
    "name": "Struijk"
@@ -82,7 +82,7 @@
   },
   {
    "base": 0.76,
-   "cat": 0.84,
+   "cat": 0.85,
    "club": "MCI",
    "id": 155,
    "name": "Fernández"
@@ -103,7 +103,7 @@
   },
   {
    "base": 0.82,
-   "cat": 0.82,
+   "cat": 0.84,
    "club": "BHA",
    "id": 138,
    "name": "Kostoulas"
@@ -124,7 +124,7 @@
   },
   {
    "base": 0.88,
-   "cat": 0.94,
+   "cat": 0.92,
    "club": "EVE",
    "id": 229,
    "name": "Tarkowski"
@@ -243,14 +243,14 @@
   },
   {
    "base": 0.35,
-   "cat": 0.76,
+   "cat": 0.78,
    "club": "BHA",
    "id": 123,
    "name": "Hinshelwood"
   },
   {
    "base": 0.49,
-   "cat": 0.61,
+   "cat": 0.62,
    "club": "TOT",
    "id": 512,
    "name": "Kudus"
@@ -278,7 +278,7 @@
   },
   {
    "base": 0.35,
-   "cat": 0.85,
+   "cat": 0.84,
    "club": "MUN",
    "id": 429,
    "name": "Rashford"
@@ -320,7 +320,7 @@
   },
   {
    "base": 1.0,
-   "cat": 0.92,
+   "cat": 0.9,
    "club": "EVE",
    "id": 230,
    "name": "Branthwaite"
@@ -348,7 +348,7 @@
   },
   {
    "base": 0.66,
-   "cat": 0.69,
+   "cat": 0.7,
    "club": "TOT",
    "id": 455,
    "name": "Tonali"
@@ -389,15 +389,15 @@
    "name": "Emersonn"
   },
   {
-   "base": 0.88,
-   "cat": 0.84,
+   "base": 0.66,
+   "cat": 0.63,
    "club": "BHA",
    "id": 114,
    "name": "Boscagli"
   },
   {
    "base": 0.76,
-   "cat": 0.49,
+   "cat": 0.51,
    "club": "TOT",
    "id": 502,
    "name": "Robertson"
@@ -432,7 +432,7 @@
   },
   {
    "base": 0.94,
-   "cat": 0.75,
+   "cat": 0.76,
    "club": "LIV",
    "id": 366,
    "name": "Wirtz"
@@ -467,7 +467,7 @@
   },
   {
    "base": 1,
-   "cat": 0.88,
+   "cat": 0.84,
    "club": "EVE",
    "id": 249,
    "name": "Barry"
@@ -495,7 +495,7 @@
   },
   {
    "base": 0.62,
-   "cat": 0.47,
+   "cat": 0.49,
    "club": "HUL",
    "id": 586,
    "name": "Mendy"
@@ -523,7 +523,7 @@
   },
   {
    "base": 1,
-   "cat": 0.96,
+   "cat": 0.95,
    "club": "EVE",
    "id": 236,
    "name": "Dewsbury-Hall"
@@ -544,7 +544,7 @@
   },
   {
    "base": 0.82,
-   "cat": 0.83,
+   "cat": 0.84,
    "club": "HUL",
    "id": 286,
    "name": "Belloumi"
@@ -614,7 +614,7 @@
   },
   {
    "base": 1.0,
-   "cat": 0.93,
+   "cat": 0.91,
    "club": "EVE",
    "id": 233,
    "name": "Mykolenko"
@@ -628,14 +628,14 @@
   },
   {
    "base": 0.76,
-   "cat": 0.82,
+   "cat": 0.84,
    "club": "BHA",
    "id": 639,
    "name": "Andrés"
   },
   {
    "base": 0.24,
-   "cat": 0.68,
+   "cat": 0.67,
    "club": "CRY",
    "id": 647,
    "name": "Osorio"
@@ -684,21 +684,21 @@
   },
   {
    "base": 0.65,
-   "cat": 0.87,
+   "cat": 0.88,
    "club": "TOT",
    "id": 499,
    "name": "Porro"
   },
   {
    "base": 0.88,
-   "cat": 0.9,
+   "cat": 0.91,
    "club": "TOT",
    "id": 503,
    "name": "Van de Ven"
   },
   {
    "base": 0.94,
-   "cat": 0.85,
+   "cat": 0.86,
    "club": "MCI",
    "id": 390,
    "name": "Dias"
@@ -712,7 +712,7 @@
   },
   {
    "base": 1,
-   "cat": 0.93,
+   "cat": 0.94,
    "club": "BHA",
    "id": 124,
    "name": "Groß"
@@ -726,14 +726,14 @@
   },
   {
    "base": 0.47,
-   "cat": 0.87,
+   "cat": 0.88,
    "club": "TOT",
    "id": 515,
    "name": "Maddison"
   },
   {
    "base": 0.31,
-   "cat": 0.82,
+   "cat": 0.83,
    "club": "CHE",
    "id": 165,
    "name": "Pedro"
@@ -775,7 +775,7 @@
   },
   {
    "base": 1.0,
-   "cat": 0.94,
+   "cat": 0.95,
    "club": "TOT",
    "id": 112,
    "name": "Van Hecke"
@@ -803,7 +803,7 @@
   },
   {
    "base": 0.59,
-   "cat": 0.87,
+   "cat": 0.86,
    "club": "NEW",
    "id": 448,
    "name": "Burn"
@@ -915,14 +915,14 @@
   },
   {
    "base": 1,
-   "cat": 0.88,
+   "cat": 0.89,
    "club": "BHA",
    "id": 127,
    "name": "Gómez"
   },
   {
    "base": 0.59,
-   "cat": 0.87,
+   "cat": 0.88,
    "club": "BOU",
    "id": 69,
    "name": "Scott"
@@ -936,7 +936,7 @@
   },
   {
    "base": 0.94,
-   "cat": 0.92,
+   "cat": 0.9,
    "club": "EVE",
    "id": 239,
    "name": "Garner"
