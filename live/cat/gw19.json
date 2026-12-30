@@ -1,5 +1,5 @@
 {
- "computed_at": "2026-12-30T16:45:10.749Z",
+ "computed_at": "2026-12-30T20:50:10.469Z",
  "credit": "Projections: FPL Cat model, https://fplcat.com. Trial record for our league's owned players only.",
  "gw": 19,
  "missed": [
@@ -19,13 +19,13 @@
   },
   {
    "base": 0.82,
-   "cat": 0.59,
+   "cat": 0.58,
    "club": "ARS",
    "id": 8,
    "name": "Calafiori"
   },
   {
-   "base": 0.65,
+   "base": 0.71,
    "cat": 0.92,
    "club": "BRE",
    "id": 85,
@@ -39,42 +39,42 @@
    "name": "Struijk"
   },
   {
-   "base": 0.88,
-   "cat": 0.82,
+   "base": 0.94,
+   "cat": 0.79,
    "club": "NFO",
    "id": 469,
    "name": "Williams"
   },
   {
-   "base": 0.47,
-   "cat": 0.7,
+   "base": 0.53,
+   "cat": 0.69,
    "club": "CHE",
    "id": 200,
    "name": "Lacroix"
   },
   {
-   "base": 0.35,
+   "base": 0.41,
    "cat": 0.55,
    "club": "ARS",
    "id": 5,
    "name": "Timber"
   },
   {
-   "base": 0.82,
+   "base": 0.88,
    "cat": 0.93,
    "club": "LIV",
    "id": 368,
    "name": "Szoboszlai"
   },
   {
-   "base": 0.88,
+   "base": 0.94,
    "cat": 0.86,
    "club": "COV",
    "id": 183,
    "name": "Rudoni"
   },
   {
-   "base": 0.88,
+   "base": 0.94,
    "cat": 0.87,
    "club": "AVL",
    "id": 45,
@@ -88,7 +88,7 @@
    "name": "Fernández"
   },
   {
-   "base": 0.59,
+   "base": 0.65,
    "cat": 0.61,
    "club": "BRE",
    "id": 94,
@@ -117,7 +117,7 @@
   },
   {
    "base": 1,
-   "cat": 0.92,
+   "cat": 0.93,
    "club": "LEE",
    "id": 334,
    "name": "Muharemovic"
@@ -130,7 +130,7 @@
    "name": "Tarkowski"
   },
   {
-   "base": 0.94,
+   "base": 1,
    "cat": 0.92,
    "club": "BRE",
    "id": 88,
@@ -144,22 +144,22 @@
    "name": "Elvedi"
   },
   {
-   "base": 0.66,
-   "cat": 0.7,
+   "base": 0.94,
+   "cat": 0.9,
    "club": "NFO",
    "id": 474,
    "name": "Cunha"
   },
   {
-   "base": 0.88,
+   "base": 0.94,
    "cat": 0.92,
    "club": "ARS",
    "id": 13,
    "name": "Rice"
   },
   {
-   "base": 0.35,
-   "cat": 0.04,
+   "base": 0.71,
+   "cat": 0.6,
    "club": "SUN",
    "id": 542,
    "name": "Le Fée"
@@ -186,14 +186,14 @@
    "name": "McBurnie"
   },
   {
-   "base": 0.88,
+   "base": 0.94,
    "cat": 0.85,
    "club": "ARS",
    "id": 26,
    "name": "Havertz"
   },
   {
-   "base": 0.82,
+   "base": 0.88,
    "cat": 0.85,
    "club": "BRE",
    "id": 106,
@@ -215,7 +215,7 @@
   },
   {
    "base": 1,
-   "cat": 0.92,
+   "cat": 0.94,
    "club": "BOU",
    "id": 566,
    "name": "Silva"
@@ -228,7 +228,7 @@
    "name": "Acheampong"
   },
   {
-   "base": 0.18,
+   "base": 0.24,
    "cat": 0.62,
    "club": "ARS",
    "id": 6,
@@ -270,29 +270,29 @@
    "name": "Saka"
   },
   {
-   "base": 0.35,
-   "cat": 0.39,
+   "base": 0.47,
+   "cat": 0.61,
    "club": "AVL",
    "id": 52,
    "name": "Alysson"
   },
   {
-   "base": 0.35,
-   "cat": 0.84,
+   "base": 0.41,
+   "cat": 0.86,
    "club": "MUN",
    "id": 429,
    "name": "Rashford"
   },
   {
-   "base": 0.94,
-   "cat": 0.8,
+   "base": 1,
+   "cat": 0.82,
    "club": "BOU",
    "id": 67,
    "name": "Rayan"
   },
   {
-   "base": 0.59,
-   "cat": 0.65,
+   "base": 0.65,
+   "cat": 0.66,
    "club": "ARS",
    "id": 16,
    "name": "Madueke"
@@ -326,22 +326,22 @@
    "name": "Branthwaite"
   },
   {
-   "base": 0.94,
+   "base": 1.0,
    "cat": 0.94,
    "club": "NFO",
    "id": 472,
    "name": "Murillo"
   },
   {
-   "base": 0.94,
-   "cat": 0.95,
+   "base": 1.0,
+   "cat": 0.94,
    "club": "NFO",
    "id": 480,
    "name": "Gibbs-White"
   },
   {
-   "base": 1,
-   "cat": 0.94,
+   "base": 0.0,
+   "cat": 0,
    "club": "CRY",
    "id": 214,
    "name": "Kamada"
@@ -354,7 +354,7 @@
    "name": "Tonali"
   },
   {
-   "base": 0.59,
+   "base": 0.65,
    "cat": 0.8,
    "club": "BRE",
    "id": 96,
@@ -362,7 +362,7 @@
   },
   {
    "base": 0.76,
-   "cat": 0.74,
+   "cat": 0.73,
    "club": "BRE",
    "id": 95,
    "name": "Ouattara"
@@ -376,7 +376,7 @@
   },
   {
    "base": 0.29,
-   "cat": 0.04,
+   "cat": 0.05,
    "club": "MUN",
    "id": 428,
    "name": "Cunha"
@@ -424,43 +424,43 @@
    "name": "Guéhi"
   },
   {
-   "base": 0.76,
+   "base": 0.82,
    "cat": 0.93,
    "club": "AVL",
    "id": 53,
    "name": "Manzambi"
   },
   {
-   "base": 0.94,
-   "cat": 0.76,
+   "base": 1.0,
+   "cat": 0.73,
    "club": "LIV",
    "id": 366,
    "name": "Wirtz"
   },
   {
-   "base": 0.94,
-   "cat": 0.83,
+   "base": 1.0,
+   "cat": 0.82,
    "club": "AVL",
    "id": 47,
    "name": "Kamara"
   },
   {
    "base": 1.0,
-   "cat": 0.93,
+   "cat": 0.95,
    "club": "CRY",
    "id": 210,
    "name": "Wharton"
   },
   {
    "base": 0.0,
-   "cat": 0.77,
+   "cat": 0.76,
    "club": "AVL",
    "id": 54,
    "name": "Gomes"
   },
   {
-   "base": 0.94,
-   "cat": 0.59,
+   "base": 1,
+   "cat": 0.61,
    "club": "BOU",
    "id": 79,
    "name": "Evanilson"
@@ -487,8 +487,8 @@
    "name": "Trafford"
   },
   {
-   "base": 0.88,
-   "cat": 0.95,
+   "base": 0.94,
+   "cat": 0.94,
    "club": "SUN",
    "id": 533,
    "name": "Mukiele"
@@ -508,15 +508,15 @@
    "name": "Gvardiol"
   },
   {
-   "base": 0.76,
+   "base": 0.82,
    "cat": 0.79,
    "club": "LIV",
    "id": 579,
    "name": "Araujo"
   },
   {
-   "base": 0.66,
-   "cat": 0.66,
+   "base": 0.94,
+   "cat": 0.87,
    "club": "NEW",
    "id": 445,
    "name": "Thiaw"
@@ -529,14 +529,14 @@
    "name": "Dewsbury-Hall"
   },
   {
-   "base": 0.94,
+   "base": 1.0,
    "cat": 0.93,
    "club": "BRE",
    "id": 98,
    "name": "Janelt"
   },
   {
-   "base": 0.94,
+   "base": 1.0,
    "cat": 0.76,
    "club": "IPS",
    "id": 591,
@@ -550,15 +550,15 @@
    "name": "Belloumi"
   },
   {
-   "base": 0.71,
-   "cat": 0.85,
+   "base": 0.76,
+   "cat": 0.87,
    "club": "BOU",
    "id": 70,
    "name": "Kluivert"
   },
   {
-   "base": 0.49,
-   "cat": 0.39,
+   "base": 0.71,
+   "cat": 0.76,
    "club": "LIV",
    "id": 627,
    "name": "Barcola"
@@ -571,7 +571,7 @@
    "name": "Semenyo"
   },
   {
-   "base": 0.94,
+   "base": 1.0,
    "cat": 0.67,
    "club": "BRE",
    "id": 82,
@@ -599,14 +599,14 @@
    "name": "White"
   },
   {
-   "base": 0.82,
-   "cat": 0.93,
+   "base": 0.88,
+   "cat": 0.92,
    "club": "SUN",
    "id": 534,
    "name": "Hume"
   },
   {
-   "base": 0.94,
+   "base": 1.0,
    "cat": 0.94,
    "club": "BRE",
    "id": 87,
@@ -634,8 +634,8 @@
    "name": "Andrés"
   },
   {
-   "base": 0.24,
-   "cat": 0.67,
+   "base": 0.29,
+   "cat": 0.76,
    "club": "CRY",
    "id": 647,
    "name": "Osorio"
@@ -656,7 +656,7 @@
   },
   {
    "base": 0.4,
-   "cat": 0.64,
+   "cat": 0.63,
    "club": "LIV",
    "id": 367,
    "name": "Gakpo"
@@ -704,8 +704,8 @@
    "name": "Dias"
   },
   {
-   "base": 0.82,
-   "cat": 0.77,
+   "base": 0.88,
+   "cat": 0.76,
    "club": "CHE",
    "id": 149,
    "name": "Colwill"
@@ -719,7 +719,7 @@
   },
   {
    "base": 0.94,
-   "cat": 0.93,
+   "cat": 0.94,
    "club": "BOU",
    "id": 68,
    "name": "Tavernier"
@@ -732,36 +732,36 @@
    "name": "Maddison"
   },
   {
-   "base": 0.31,
-   "cat": 0.83,
+   "base": 0.41,
+   "cat": 0.93,
    "club": "CHE",
    "id": 165,
    "name": "Pedro"
   },
   {
-   "base": 0.94,
+   "base": 1,
    "cat": 0.88,
    "club": "AVL",
    "id": 166,
    "name": "Jackson"
   },
   {
-   "base": 0.94,
+   "base": 1.0,
    "cat": 0.82,
    "club": "LIV",
    "id": 379,
    "name": "Isak"
   },
   {
-   "base": 0.65,
-   "cat": 0.81,
+   "base": 0.71,
+   "cat": 0.82,
    "club": "ARS",
    "id": 557,
    "name": "Tzolis"
   },
   {
    "base": 0.18,
-   "cat": 0.26,
+   "cat": 0.25,
    "club": "CHE",
    "id": 157,
    "name": "Estêvão"
@@ -796,21 +796,21 @@
   },
   {
    "base": 0.0,
-   "cat": 0.96,
+   "cat": 0.97,
    "club": "BOU",
    "id": 61,
    "name": "Truffert"
   },
   {
-   "base": 0.59,
-   "cat": 0.86,
+   "base": 0.65,
+   "cat": 0.84,
    "club": "NEW",
    "id": 448,
    "name": "Burn"
   },
   {
-   "base": 0.94,
-   "cat": 0.9,
+   "base": 1.0,
+   "cat": 0.89,
    "club": "CHE",
    "id": 154,
    "name": "Palmer"
@@ -823,14 +823,14 @@
    "name": "Anderson"
   },
   {
-   "base": 0.41,
-   "cat": 0.85,
+   "base": 0.47,
+   "cat": 0.81,
    "club": "SUN",
    "id": 613,
    "name": "Ahoka"
   },
   {
-   "base": 0.71,
+   "base": 0.76,
    "cat": 0.88,
    "club": "CHE",
    "id": 159,
@@ -844,22 +844,22 @@
    "name": "Stach"
   },
   {
-   "base": 0.88,
-   "cat": 0.94,
+   "base": 0.94,
+   "cat": 0.95,
    "club": "MUN",
    "id": 427,
    "name": "Mbeumo"
   },
   {
-   "base": 0.71,
+   "base": 0.76,
    "cat": 0.86,
    "club": "BRE",
    "id": 105,
    "name": "Anthony"
   },
   {
-   "base": 0.18,
-   "cat": 0.45,
+   "base": 0.24,
+   "cat": 0.48,
    "club": "BOU",
    "id": 78,
    "name": "Kroupi"
@@ -872,8 +872,8 @@
    "name": "Petrovic"
   },
   {
-   "base": 1,
-   "cat": 0.95,
+   "base": 0.75,
+   "cat": 0.79,
    "club": "BOU",
    "id": 60,
    "name": "Hill"
@@ -894,20 +894,20 @@
   },
   {
    "base": 0.62,
-   "cat": 0.44,
+   "cat": 0.42,
    "club": "NFO",
    "id": 201,
    "name": "Muñoz"
   },
   {
-   "base": 0.12,
-   "cat": 0.47,
+   "base": 0.18,
+   "cat": 0.48,
    "club": "ARS",
    "id": 9,
    "name": "Hincapié"
   },
   {
-   "base": 0.94,
+   "base": 1.0,
    "cat": 0.97,
    "club": "MUN",
    "id": 426,
@@ -922,13 +922,13 @@
   },
   {
    "base": 0.59,
-   "cat": 0.88,
+   "cat": 0.89,
    "club": "BOU",
    "id": 69,
    "name": "Scott"
   },
   {
-   "base": 0.76,
+   "base": 0.82,
    "cat": 0.87,
    "club": "LIV",
    "id": 372,
@@ -942,7 +942,7 @@
    "name": "Garner"
   },
   {
-   "base": 0.88,
+   "base": 0.94,
    "cat": 0.88,
    "club": "CHE",
    "id": 156,

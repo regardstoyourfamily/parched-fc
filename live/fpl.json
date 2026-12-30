@@ -1,50 +1,50 @@
 {
- "fetched": "31 Dec 3:59am",
- "fetched_utc": "2026-12-30T16:59:54Z",
- "gw": 18,
+ "fetched": "31 Dec 7:57am",
+ "fetched_utc": "2026-12-30T20:57:14Z",
+ "gw": 19,
  "kickoffs": {
-  "ARS": "Thu 6:30am",
-  "AVL": "Thu 7:15am",
-  "BHA": "Wed 6:30am",
-  "BOU": "Thu 6:30am",
-  "BRE": "Thu 6:30am",
-  "CHE": "Thu 7:15am",
-  "COV": "Thu 6:30am",
-  "CRY": "Thu 6:30am",
-  "EVE": "Wed 7:15am",
-  "FUL": "Thu 6:30am",
-  "HUL": "Wed 6:30am",
-  "IPS": "Thu 7:15am",
-  "LEE": "Wed 6:30am",
-  "LIV": "Thu 7:15am",
-  "MCI": "Wed 7:15am",
-  "MUN": "Thu 6:30am",
-  "NEW": "Thu 6:30am",
-  "NFO": "Thu 6:30am",
-  "SUN": "Thu 6:30am",
-  "TOT": "Wed 6:30am"
+  "ARS": "Sun 2:00am",
+  "AVL": "Sun 4:30am",
+  "BHA": "Sat 11:30pm",
+  "BOU": "Sun 4:30am",
+  "BRE": "Sun 2:00am",
+  "CHE": "Mon 1:00am",
+  "COV": "Sun 2:00am",
+  "CRY": "Sun 2:00am",
+  "EVE": "Sat 7:00am",
+  "FUL": "Sun 2:00am",
+  "HUL": "Sun 2:00am",
+  "IPS": "Sun 2:00am",
+  "LEE": "Sat 7:00am",
+  "LIV": "Sun 2:00am",
+  "MCI": "Mon 3:30am",
+  "MUN": "Sat 11:30pm",
+  "NEW": "Mon 1:00am",
+  "NFO": "Sun 2:00am",
+  "SUN": "Sun 2:00am",
+  "TOT": "Mon 3:30am"
  },
  "kickoffs_utc": {
-  "ARS": "2026-12-30T19:30:00Z",
-  "AVL": "2026-12-30T20:15:00Z",
-  "BHA": "2026-12-29T19:30:00Z",
-  "BOU": "2026-12-30T19:30:00Z",
-  "BRE": "2026-12-30T19:30:00Z",
-  "CHE": "2026-12-30T20:15:00Z",
-  "COV": "2026-12-30T19:30:00Z",
-  "CRY": "2026-12-30T19:30:00Z",
-  "EVE": "2026-12-29T20:15:00Z",
-  "FUL": "2026-12-30T19:30:00Z",
-  "HUL": "2026-12-29T19:30:00Z",
-  "IPS": "2026-12-30T20:15:00Z",
-  "LEE": "2026-12-29T19:30:00Z",
-  "LIV": "2026-12-30T20:15:00Z",
-  "MCI": "2026-12-29T20:15:00Z",
-  "MUN": "2026-12-30T19:30:00Z",
-  "NEW": "2026-12-30T19:30:00Z",
-  "NFO": "2026-12-30T19:30:00Z",
-  "SUN": "2026-12-30T19:30:00Z",
-  "TOT": "2026-12-29T19:30:00Z"
+  "ARS": "2027-01-02T15:00:00Z",
+  "AVL": "2027-01-02T17:30:00Z",
+  "BHA": "2027-01-02T12:30:00Z",
+  "BOU": "2027-01-02T17:30:00Z",
+  "BRE": "2027-01-02T15:00:00Z",
+  "CHE": "2027-01-03T14:00:00Z",
+  "COV": "2027-01-02T15:00:00Z",
+  "CRY": "2027-01-02T15:00:00Z",
+  "EVE": "2027-01-01T20:00:00Z",
+  "FUL": "2027-01-02T15:00:00Z",
+  "HUL": "2027-01-02T15:00:00Z",
+  "IPS": "2027-01-02T15:00:00Z",
+  "LEE": "2027-01-01T20:00:00Z",
+  "LIV": "2027-01-02T15:00:00Z",
+  "MCI": "2027-01-03T16:30:00Z",
+  "MUN": "2027-01-02T12:30:00Z",
+  "NEW": "2027-01-03T14:00:00Z",
+  "NFO": "2027-01-02T15:00:00Z",
+  "SUN": "2027-01-02T15:00:00Z",
+  "TOT": "2027-01-03T16:30:00Z"
  },
  "players": [
   {
@@ -87,7 +87,7 @@
    "status": "a",
    "team": "ARS",
    "xa": "0.39",
-   "xg": "2.07"
+   "xg": "2.25"
   },
   {
    "chance": 100,
@@ -100,7 +100,7 @@
    "second": "Timber",
    "status": "a",
    "team": "ARS",
-   "xa": "0.74",
+   "xa": "0.76",
    "xg": "0.67"
   },
   {
@@ -157,7 +157,7 @@
    "status": "a",
    "team": "ARS",
    "xa": "0.38",
-   "xg": "0.16"
+   "xg": "1.31"
   },
   {
    "chance": 100,
@@ -212,7 +212,7 @@
    "second": "Rice",
    "status": "a",
    "team": "ARS",
-   "xa": "3.29",
+   "xa": "3.39",
    "xg": "0.63"
   },
   {
@@ -240,8 +240,8 @@
    "second": "Ødegaard",
    "status": "a",
    "team": "ARS",
-   "xa": "4.14",
-   "xg": "3.71"
+   "xa": "4.37",
+   "xg": "3.84"
   },
   {
    "chance": 100,
@@ -254,8 +254,8 @@
    "second": "Madueke",
    "status": "a",
    "team": "ARS",
-   "xa": "2.18",
-   "xg": "2.20"
+   "xa": "2.72",
+   "xg": "2.26"
   },
   {
    "chance": null,
@@ -380,7 +380,7 @@
    "second": "Havertz",
    "status": "a",
    "team": "ARS",
-   "xa": "0.91",
+   "xa": "1.46",
    "xg": "5.35"
   },
   {
@@ -422,8 +422,8 @@
    "second": "Guimarães Rodriguez Moura",
    "status": "a",
    "team": "ARS",
-   "xa": "0.94",
-   "xg": "1.60"
+   "xa": "1.01",
+   "xg": "1.82"
   },
   {
    "chance": 100,
@@ -436,8 +436,8 @@
    "second": "Tzolis",
    "status": "a",
    "team": "ARS",
-   "xa": "1.74",
-   "xg": "1.21"
+   "xa": "1.82",
+   "xg": "2.14"
   },
   {
    "chance": 100,
@@ -478,8 +478,8 @@
    "second": "Cash",
    "status": "a",
    "team": "AVL",
-   "xa": "0.75",
-   "xg": "0.29"
+   "xa": "0.77",
+   "xg": "0.39"
   },
   {
    "chance": 100,
@@ -492,7 +492,7 @@
    "second": "Mings",
    "status": "a",
    "team": "AVL",
-   "xa": "0.04",
+   "xa": "0.05",
    "xg": "0.20"
   },
   {
@@ -507,7 +507,7 @@
    "status": "a",
    "team": "AVL",
    "xa": "0.58",
-   "xg": "1.21"
+   "xg": "1.50"
   },
   {
    "chance": null,
@@ -534,8 +534,8 @@
    "second": "Maatsen",
    "status": "a",
    "team": "AVL",
-   "xa": "0.93",
-   "xg": "0.99"
+   "xa": "0.99",
+   "xg": "1.04"
   },
   {
    "chance": 50,
@@ -618,8 +618,8 @@
    "second": "McGinn",
    "status": "a",
    "team": "AVL",
-   "xa": "2.45",
-   "xg": "3.72"
+   "xa": "2.52",
+   "xg": "4.51"
   },
   {
    "chance": 100,
@@ -646,7 +646,7 @@
    "second": "Kamara",
    "status": "a",
    "team": "AVL",
-   "xa": "0.50",
+   "xa": "0.52",
    "xg": "0.49"
   },
   {
@@ -692,15 +692,15 @@
    "xg": "0.07"
   },
   {
-   "chance": 75,
+   "chance": 100,
    "cor": 4,
    "dfk": null,
    "id": 52,
    "name": "Alysson",
-   "news": "Unspecified injury - 75% chance of playing",
+   "news": "",
    "pen": null,
    "second": "da Rocha dos Santos",
-   "status": "d",
+   "status": "a",
    "team": "AVL",
    "xa": "0.21",
    "xg": "2.57"
@@ -716,8 +716,8 @@
    "second": "Manzambi",
    "status": "a",
    "team": "AVL",
-   "xa": "2.46",
-   "xg": "2.98"
+   "xa": "2.88",
+   "xg": "3.02"
   },
   {
    "chance": 0,
@@ -786,8 +786,8 @@
    "second": "Jackson",
    "status": "a",
    "team": "AVL",
-   "xa": "1.41",
-   "xg": "7.23"
+   "xa": "1.58",
+   "xg": "7.45"
   },
   {
    "chance": 100,
@@ -885,7 +885,7 @@
    "status": "a",
    "team": "AVL",
    "xa": "0.30",
-   "xg": "0.31"
+   "xg": "0.35"
   },
   {
    "chance": null,
@@ -898,8 +898,8 @@
    "second": "Mbaye",
    "status": "a",
    "team": "AVL",
-   "xa": "0.81",
-   "xg": "0.66"
+   "xa": "0.83",
+   "xg": "0.95"
   },
   {
    "chance": null,
@@ -930,17 +930,17 @@
    "xg": "0.00"
   },
   {
-   "chance": null,
+   "chance": 75,
    "cor": null,
    "dfk": null,
    "id": 60,
    "name": "Hill",
-   "news": "",
+   "news": "Head injury - 75% chance of playing",
    "pen": null,
    "second": "Hill",
-   "status": "a",
+   "status": "d",
    "team": "BOU",
-   "xa": "1.31",
+   "xa": "1.32",
    "xg": "1.04"
   },
   {
@@ -996,8 +996,8 @@
    "second": "Soler Barreto",
    "status": "a",
    "team": "BOU",
-   "xa": "0.12",
-   "xg": "0.00"
+   "xa": "0.16",
+   "xg": "0.05"
   },
   {
    "chance": null,
@@ -1010,8 +1010,8 @@
    "second": "Simplício Rocha",
    "status": "a",
    "team": "BOU",
-   "xa": "1.28",
-   "xg": "3.81"
+   "xa": "1.34",
+   "xg": "4.13"
   },
   {
    "chance": null,
@@ -1052,7 +1052,7 @@
    "second": "Kluivert",
    "status": "a",
    "team": "BOU",
-   "xa": "2.21",
+   "xa": "2.23",
    "xg": "3.01"
   },
   {
@@ -1066,8 +1066,8 @@
    "second": "Cook",
    "status": "a",
    "team": "BOU",
-   "xa": "0.39",
-   "xg": "0.08"
+   "xa": "0.53",
+   "xg": "0.11"
   },
   {
    "chance": 100,
@@ -1094,7 +1094,7 @@
    "second": "Adams",
    "status": "a",
    "team": "BOU",
-   "xa": "0.85",
+   "xa": "0.88",
    "xg": "0.20"
   },
   {
@@ -1112,18 +1112,18 @@
    "xg": "0.60"
   },
   {
-   "chance": 100,
+   "chance": 0,
    "cor": null,
    "dfk": null,
    "id": 75,
    "name": "Christie",
-   "news": "",
+   "news": "Suspended until 5 Jan",
    "pen": null,
    "second": "Christie",
-   "status": "a",
+   "status": "s",
    "team": "BOU",
-   "xa": "1.03",
-   "xg": "1.23"
+   "xa": "1.42",
+   "xg": "1.26"
   },
   {
    "chance": 0,
@@ -1164,8 +1164,8 @@
    "second": "Kroupi",
    "status": "a",
    "team": "BOU",
-   "xa": "0.48",
-   "xg": "1.87"
+   "xa": "0.66",
+   "xg": "2.05"
   },
   {
    "chance": null,
@@ -1178,8 +1178,8 @@
    "second": "de Lima Barbosa",
    "status": "a",
    "team": "BOU",
-   "xa": "1.44",
-   "xg": "6.28"
+   "xa": "1.46",
+   "xg": "6.96"
   },
   {
    "chance": 0,
@@ -1220,7 +1220,7 @@
    "second": "Pereira de Albuquerque Tavares da Silva",
    "status": "a",
    "team": "BOU",
-   "xa": "0.78",
+   "xa": "0.80",
    "xg": "2.81"
   },
   {
@@ -1304,8 +1304,8 @@
    "second": "van den Berg",
    "status": "a",
    "team": "BRE",
-   "xa": "0.23",
-   "xg": "0.42"
+   "xa": "0.46",
+   "xg": "0.53"
   },
   {
    "chance": null,
@@ -1318,8 +1318,8 @@
    "second": "Lewis-Potter",
    "status": "a",
    "team": "BRE",
-   "xa": "2.15",
-   "xg": "2.91"
+   "xa": "2.18",
+   "xg": "2.92"
   },
   {
    "chance": 100,
@@ -1346,7 +1346,7 @@
    "second": "Kayode",
    "status": "a",
    "team": "BRE",
-   "xa": "1.53",
+   "xa": "1.89",
    "xg": "1.04"
   },
   {
@@ -1402,8 +1402,8 @@
    "second": "Schade",
    "status": "a",
    "team": "BRE",
-   "xa": "0.78",
-   "xg": "3.92"
+   "xa": "0.79",
+   "xg": "3.94"
   },
   {
    "chance": null,
@@ -1430,7 +1430,7 @@
    "second": "Damsgaard",
    "status": "a",
    "team": "BRE",
-   "xa": "2.75",
+   "xa": "2.82",
    "xg": "0.62"
   },
   {
@@ -1458,7 +1458,7 @@
    "second": "Janelt",
    "status": "a",
    "team": "BRE",
-   "xa": "1.04",
+   "xa": "1.13",
    "xg": "0.77"
   },
   {
@@ -1486,7 +1486,7 @@
    "second": "Yarmoliuk",
    "status": "a",
    "team": "BRE",
-   "xa": "0.95",
+   "xa": "1.00",
    "xg": "0.25"
   },
   {
@@ -1500,8 +1500,8 @@
    "second": "Anthony",
    "status": "a",
    "team": "BRE",
-   "xa": "1.38",
-   "xg": "3.39"
+   "xa": "1.41",
+   "xg": "3.66"
   },
   {
    "chance": 100,
@@ -1514,22 +1514,8 @@
    "second": "Nascimento Rodrigues",
    "status": "a",
    "team": "BRE",
-   "xa": "1.55",
-   "xg": "6.60"
-  },
-  {
-   "chance": 75,
-   "cor": null,
-   "dfk": null,
-   "id": 107,
-   "name": "Furo",
-   "news": "Foot injury - 75% chance of playing",
-   "pen": null,
-   "second": "Furo",
-   "status": "d",
-   "team": "BRE",
-   "xa": "0.00",
-   "xg": "0.00"
+   "xa": "1.59",
+   "xg": "7.61"
   },
   {
    "chance": 0,
@@ -2088,8 +2074,8 @@
    "second": "Rogers",
    "status": "a",
    "team": "CHE",
-   "xa": "2.43",
-   "xg": "4.08"
+   "xa": "2.45",
+   "xg": "4.17"
   },
   {
    "chance": 100,
@@ -2186,7 +2172,7 @@
    "second": "Gusto",
    "status": "a",
    "team": "CHE",
-   "xa": "0.71",
+   "xa": "0.89",
    "xg": "0.23"
   },
   {
@@ -2242,7 +2228,7 @@
    "second": "Samuels Colwill",
    "status": "a",
    "team": "CHE",
-   "xa": "0.37",
+   "xa": "0.39",
    "xg": "1.69"
   },
   {
@@ -2298,8 +2284,8 @@
    "second": "Palmer",
    "status": "a",
    "team": "CHE",
-   "xa": "2.17",
-   "xg": "3.74"
+   "xa": "2.20",
+   "xg": "4.00"
   },
   {
    "chance": null,
@@ -2312,7 +2298,7 @@
    "second": "Lomba Neto",
    "status": "a",
    "team": "CHE",
-   "xa": "2.92",
+   "xa": "3.02",
    "xg": "2.59"
   },
   {
@@ -2341,7 +2327,7 @@
    "status": "a",
    "team": "CHE",
    "xa": "0.84",
-   "xg": "0.19"
+   "xg": "0.31"
   },
   {
    "chance": null,
@@ -2386,15 +2372,15 @@
    "xg": "0.13"
   },
   {
-   "chance": 75,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 165,
    "name": "João Pedro",
-   "news": "Knee injury - 75% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Junqueira de Jesus",
-   "status": "d",
+   "status": "a",
    "team": "CHE",
    "xa": "0.34",
    "xg": "4.56"
@@ -2494,7 +2480,7 @@
    "second": "Chavarría",
    "status": "a",
    "team": "CHE",
-   "xa": "0.80",
+   "xa": "0.81",
    "xg": "0.14"
   },
   {
@@ -2537,7 +2523,7 @@
    "status": "a",
    "team": "COV",
    "xa": "0.25",
-   "xg": "0.14"
+   "xg": "0.20"
   },
   {
    "chance": null,
@@ -2606,7 +2592,7 @@
    "second": "van Ewijk",
    "status": "a",
    "team": "COV",
-   "xa": "0.65",
+   "xa": "0.66",
    "xg": "0.04"
   },
   {
@@ -2704,8 +2690,8 @@
    "second": "Rudoni",
    "status": "a",
    "team": "COV",
-   "xa": "2.79",
-   "xg": "3.51"
+   "xa": "2.81",
+   "xg": "3.73"
   },
   {
    "chance": null,
@@ -2845,7 +2831,7 @@
    "status": "a",
    "team": "COV",
    "xa": "0.25",
-   "xg": "3.98"
+   "xg": "4.43"
   },
   {
    "chance": null,
@@ -2956,8 +2942,8 @@
    "second": "Gboho",
    "status": "a",
    "team": "COV",
-   "xa": "0.52",
-   "xg": "0.73"
+   "xa": "0.58",
+   "xg": "0.96"
   },
   {
    "chance": null,
@@ -2970,8 +2956,8 @@
    "second": "Mfuni",
    "status": "a",
    "team": "COV",
-   "xa": "1.00",
-   "xg": "0.73"
+   "xa": "1.05",
+   "xg": "0.78"
   },
   {
    "chance": 100,
@@ -2999,7 +2985,7 @@
    "status": "a",
    "team": "CRY",
    "xa": "0.18",
-   "xg": "0.84"
+   "xg": "0.97"
   },
   {
    "chance": 100,
@@ -3040,7 +3026,7 @@
    "second": "Richards",
    "status": "a",
    "team": "CRY",
-   "xa": "0.15",
+   "xa": "0.16",
    "xg": "0.26"
   },
   {
@@ -3139,7 +3125,7 @@
    "status": "a",
    "team": "CRY",
    "xa": "1.66",
-   "xg": "0.58"
+   "xg": "0.63"
   },
   {
    "chance": 100,
@@ -3152,8 +3138,8 @@
    "second": "Pino Santos",
    "status": "a",
    "team": "CRY",
-   "xa": "2.55",
-   "xg": "2.49"
+   "xa": "2.71",
+   "xg": "2.55"
   },
   {
    "chance": null,
@@ -3184,17 +3170,17 @@
    "xg": "1.04"
   },
   {
-   "chance": null,
+   "chance": 0,
    "cor": 3,
    "dfk": null,
    "id": 214,
    "name": "Kamada",
-   "news": "",
+   "news": "Suspended until 6 Jan",
    "pen": null,
    "second": "Kamada",
-   "status": "a",
+   "status": "s",
    "team": "CRY",
-   "xa": "1.11",
+   "xa": "1.20",
    "xg": "1.57"
   },
   {
@@ -3293,7 +3279,7 @@
    "status": "a",
    "team": "CRY",
    "xa": "0.57",
-   "xg": "2.60"
+   "xg": "2.67"
   },
   {
    "chance": 0,
@@ -3348,7 +3334,7 @@
    "second": "McNeil",
    "status": "a",
    "team": "CRY",
-   "xa": "0.56",
+   "xa": "0.71",
    "xg": "0.71"
   },
   {
@@ -3446,7 +3432,7 @@
    "second": "Osorio",
    "status": "a",
    "team": "CRY",
-   "xa": "1.38",
+   "xa": "1.42",
    "xg": "0.93"
   },
   {
@@ -3604,15 +3590,15 @@
    "xg": "3.41"
   },
   {
-   "chance": 0,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 238,
    "name": "Grealish",
-   "news": "Ineligible to face parent club - Expected back 1 Jan",
+   "news": "",
    "pen": null,
    "second": "Grealish",
-   "status": "n",
+   "status": "a",
    "team": "EVE",
    "xa": "1.97",
    "xg": "0.41"
@@ -3824,7 +3810,7 @@
    "second": "Robinson",
    "status": "a",
    "team": "FUL",
-   "xa": "0.93",
+   "xa": "1.00",
    "xg": "0.47"
   },
   {
@@ -3852,7 +3838,7 @@
    "second": "Tete",
    "status": "a",
    "team": "FUL",
-   "xa": "0.43",
+   "xa": "0.44",
    "xg": "0.35"
   },
   {
@@ -3866,8 +3852,8 @@
    "second": "Bassey",
    "status": "a",
    "team": "FUL",
-   "xa": "0.18",
-   "xg": "0.47"
+   "xa": "0.19",
+   "xg": "1.07"
   },
   {
    "chance": null,
@@ -3880,8 +3866,8 @@
    "second": "Castagne",
    "status": "a",
    "team": "FUL",
-   "xa": "1.07",
-   "xg": "0.81"
+   "xa": "1.08",
+   "xg": "0.91"
   },
   {
    "chance": null,
@@ -3894,7 +3880,7 @@
    "second": "Iwobi",
    "status": "a",
    "team": "FUL",
-   "xa": "3.25",
+   "xa": "3.30",
    "xg": "1.75"
   },
   {
@@ -3950,7 +3936,7 @@
    "second": "Berge",
    "status": "a",
    "team": "FUL",
-   "xa": "1.04",
+   "xa": "1.05",
    "xg": "1.26"
   },
   {
@@ -3964,8 +3950,8 @@
    "second": "Cairney",
    "status": "a",
    "team": "FUL",
-   "xa": "0.39",
-   "xg": "0.08"
+   "xa": "0.41",
+   "xg": "0.17"
   },
   {
    "chance": 0,
@@ -4021,7 +4007,7 @@
    "status": "a",
    "team": "FUL",
    "xa": "0.35",
-   "xg": "2.88"
+   "xg": "3.17"
   },
   {
    "chance": null,
@@ -4062,8 +4048,8 @@
    "second": "Charles",
    "status": "a",
    "team": "FUL",
-   "xa": "1.63",
-   "xg": "0.83"
+   "xa": "1.88",
+   "xg": "0.85"
   },
   {
    "chance": 0,
@@ -4248,15 +4234,15 @@
    "xg": "0.05"
   },
   {
-   "chance": 50,
+   "chance": 100,
    "cor": 4,
    "dfk": 3,
    "id": 282,
    "name": "Giles",
-   "news": "Calf injury - 50% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Giles",
-   "status": "d",
+   "status": "a",
    "team": "HUL",
    "xa": "0.89",
    "xg": "0.02"
@@ -4556,15 +4542,15 @@
    "xg": "0.71"
   },
   {
-   "chance": 0,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 589,
    "name": "Gourna-Douath",
-   "news": "Suspended until 2 Jan",
+   "news": "",
    "pen": null,
    "second": "Gourna-Douath",
-   "status": "s",
+   "status": "a",
    "team": "HUL",
    "xa": "0.35",
    "xg": "0.37"
@@ -4612,15 +4598,15 @@
    "xg": "0.00"
   },
   {
-   "chance": 0,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 638,
    "name": "Norton-Cuffy",
-   "news": "Suspended until 2 Jan",
+   "news": "",
    "pen": null,
    "second": "Norton-Cuffy",
-   "status": "s",
+   "status": "a",
    "team": "HUL",
    "xa": "0.04",
    "xg": "0.12"
@@ -4678,7 +4664,7 @@
    "second": "Lukić",
    "status": "a",
    "team": "IPS",
-   "xa": "0.53",
+   "xa": "0.54",
    "xg": "0.02"
   },
   {
@@ -4804,7 +4790,7 @@
    "second": "Matusiwa",
    "status": "a",
    "team": "IPS",
-   "xa": "0.07",
+   "xa": "0.09",
    "xg": "0.03"
   },
   {
@@ -4832,8 +4818,8 @@
    "second": "Clarke",
    "status": "a",
    "team": "IPS",
-   "xa": "0.92",
-   "xg": "1.30"
+   "xa": "0.95",
+   "xg": "1.31"
   },
   {
    "chance": 0,
@@ -5056,8 +5042,8 @@
    "second": "Enciso",
    "status": "a",
    "team": "IPS",
-   "xa": "3.17",
-   "xg": "2.93"
+   "xa": "3.29",
+   "xg": "2.95"
   },
   {
    "chance": null,
@@ -5186,15 +5172,15 @@
    "xg": "2.89"
   },
   {
-   "chance": 50,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 331,
    "name": "Gudmundsson",
-   "news": "Groin injury - 50% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Gudmundsson",
-   "status": "d",
+   "status": "a",
    "team": "LEE",
    "xa": "0.67",
    "xg": "0.30"
@@ -5242,15 +5228,15 @@
    "xg": "1.22"
   },
   {
-   "chance": 50,
+   "chance": 100,
    "cor": 2,
    "dfk": 1,
    "id": 335,
    "name": "Stach",
-   "news": "Knock - 50% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Stach",
-   "status": "d",
+   "status": "a",
    "team": "LEE",
    "xa": "0.78",
    "xg": "1.80"
@@ -5560,8 +5546,8 @@
    "second": "Frimpong",
    "status": "a",
    "team": "LIV",
-   "xa": "0.99",
-   "xg": "0.11"
+   "xa": "1.03",
+   "xg": "0.15"
   },
   {
    "chance": 0,
@@ -5630,7 +5616,7 @@
    "second": "Tsimikas",
    "status": "a",
    "team": "LIV",
-   "xa": "0.20",
+   "xa": "0.25",
    "xg": "0.04"
   },
   {
@@ -5658,7 +5644,7 @@
    "second": "Wirtz",
    "status": "a",
    "team": "LIV",
-   "xa": "3.98",
+   "xa": "4.03",
    "xg": "3.57"
   },
   {
@@ -5686,7 +5672,7 @@
    "second": "Szoboszlai",
    "status": "a",
    "team": "LIV",
-   "xa": "3.08",
+   "xa": "3.10",
    "xg": "3.34"
   },
   {
@@ -5742,8 +5728,8 @@
    "second": "Mac Allister",
    "status": "a",
    "team": "LIV",
-   "xa": "1.81",
-   "xg": "2.20"
+   "xa": "1.82",
+   "xg": "2.23"
   },
   {
    "chance": 0,
@@ -5784,7 +5770,7 @@
    "second": "Nyoni",
    "status": "a",
    "team": "LIV",
-   "xa": "0.50",
+   "xa": "0.51",
    "xg": "0.36"
   },
   {
@@ -5802,15 +5788,15 @@
    "xg": "0.00"
   },
   {
-   "chance": 100,
+   "chance": 75,
    "cor": null,
    "dfk": null,
    "id": 377,
    "name": "Munoz",
-   "news": "",
+   "news": "Illness - 75% chance of playing",
    "pen": null,
    "second": "Munoz",
-   "status": "a",
+   "status": "d",
    "team": "LIV",
    "xa": "0.73",
    "xg": "2.07"
@@ -5840,8 +5826,8 @@
    "second": "Isak",
    "status": "a",
    "team": "LIV",
-   "xa": "0.79",
-   "xg": "9.79"
+   "xa": "0.82",
+   "xg": "9.89"
   },
   {
    "chance": 0,
@@ -5900,18 +5886,18 @@
    "xg": "1.32"
   },
   {
-   "chance": 75,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 627,
    "name": "Barcola",
-   "news": "Unspecified injury - 75% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Barcola",
-   "status": "d",
+   "status": "a",
    "team": "LIV",
-   "xa": "1.88",
-   "xg": "2.91"
+   "xa": "1.92",
+   "xg": "2.97"
   },
   {
    "chance": null,
@@ -6344,7 +6330,7 @@
    "second": "Tielemans",
    "status": "a",
    "team": "MUN",
-   "xa": "1.36",
+   "xa": "1.40",
    "xg": "1.24"
   },
   {
@@ -6372,7 +6358,7 @@
    "second": "Nascimento dos Santos",
    "status": "a",
    "team": "MUN",
-   "xa": "0.39",
+   "xa": "0.42",
    "xg": "0.24"
   },
   {
@@ -6404,18 +6390,18 @@
    "xg": "0.00"
   },
   {
-   "chance": 75,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 415,
    "name": "Dorgu",
-   "news": "Knock - 75% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Dorgu",
-   "status": "d",
+   "status": "a",
    "team": "MUN",
-   "xa": "0.57",
-   "xg": "1.87"
+   "xa": "0.60",
+   "xg": "1.90"
   },
   {
    "chance": 25,
@@ -6456,7 +6442,7 @@
    "second": "Maguire",
    "status": "a",
    "team": "MUN",
-   "xa": "0.67",
+   "xa": "0.68",
    "xg": "1.49"
   },
   {
@@ -6512,7 +6498,7 @@
    "second": "Mazraoui",
    "status": "a",
    "team": "MUN",
-   "xa": "0.17",
+   "xa": "0.22",
    "xg": "0.27"
   },
   {
@@ -6526,7 +6512,7 @@
    "second": "Shaw",
    "status": "a",
    "team": "MUN",
-   "xa": "0.80",
+   "xa": "0.82",
    "xg": "0.63"
   },
   {
@@ -6554,8 +6540,8 @@
    "second": "Borges Fernandes",
    "status": "a",
    "team": "MUN",
-   "xa": "4.58",
-   "xg": "6.54"
+   "xa": "4.65",
+   "xg": "7.33"
   },
   {
    "chance": null,
@@ -6568,8 +6554,8 @@
    "second": "Mbeumo",
    "status": "a",
    "team": "MUN",
-   "xa": "2.58",
-   "xg": "6.80"
+   "xa": "2.66",
+   "xg": "7.04"
   },
   {
    "chance": 50,
@@ -6596,19 +6582,19 @@
    "second": "Rashford",
    "status": "a",
    "team": "MUN",
-   "xa": "1.39",
-   "xg": "1.53"
+   "xa": "1.55",
+   "xg": "1.82"
   },
   {
-   "chance": 75,
+   "chance": 0,
    "cor": 3,
    "dfk": 4,
    "id": 430,
    "name": "Mount",
-   "news": "Unspecified injury - 75% chance of playing",
+   "news": "Unspecified injury - Unknown return date",
    "pen": null,
    "second": "Mount",
-   "status": "d",
+   "status": "i",
    "team": "MUN",
    "xa": "0.47",
    "xg": "1.89"
@@ -6638,7 +6624,7 @@
    "second": "Mainoo",
    "status": "a",
    "team": "MUN",
-   "xa": "1.05",
+   "xa": "1.20",
    "xg": "0.69"
   },
   {
@@ -6698,15 +6684,15 @@
    "xg": "0.39"
   },
   {
-   "chance": 75,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 440,
    "name": "Zirkzee",
-   "news": "Illness - 75% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Zirkzee",
-   "status": "d",
+   "status": "a",
    "team": "MUN",
    "xa": "0.64",
    "xg": "1.37"
@@ -6736,8 +6722,8 @@
    "second": "González Iglesias",
    "status": "a",
    "team": "NEW",
-   "xa": "0.88",
-   "xg": "0.05"
+   "xa": "0.92",
+   "xg": "0.09"
   },
   {
    "chance": 0,
@@ -6754,17 +6740,17 @@
    "xg": "0.00"
   },
   {
-   "chance": 75,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 445,
    "name": "Thiaw",
-   "news": "Head injury - 75% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Thiaw",
-   "status": "d",
+   "status": "a",
    "team": "NEW",
-   "xa": "1.14",
+   "xa": "1.32",
    "xg": "0.60"
   },
   {
@@ -6820,7 +6806,7 @@
    "second": "Hall",
    "status": "a",
    "team": "NEW",
-   "xa": "1.57",
+   "xa": "1.62",
    "xg": "0.78"
   },
   {
@@ -6862,8 +6848,8 @@
    "second": "Barnes",
    "status": "a",
    "team": "NEW",
-   "xa": "2.63",
-   "xg": "5.24"
+   "xa": "2.69",
+   "xg": "6.06"
   },
   {
    "chance": 100,
@@ -6890,8 +6876,8 @@
    "second": "Ramsey",
    "status": "a",
    "team": "NEW",
-   "xa": "0.45",
-   "xg": "0.46"
+   "xa": "0.49",
+   "xg": "0.76"
   },
   {
    "chance": null,
@@ -6904,8 +6890,8 @@
    "second": "Murphy",
    "status": "a",
    "team": "NEW",
-   "xa": "2.07",
-   "xg": "0.69"
+   "xa": "2.10",
+   "xg": "0.95"
   },
   {
    "chance": 100,
@@ -6932,7 +6918,7 @@
    "second": "Miley",
    "status": "a",
    "team": "NEW",
-   "xa": "0.61",
+   "xa": "0.62",
    "xg": "0.56"
   },
   {
@@ -6946,8 +6932,8 @@
    "second": "Willock",
    "status": "a",
    "team": "NEW",
-   "xa": "0.49",
-   "xg": "2.87"
+   "xa": "0.74",
+   "xg": "2.95"
   },
   {
    "chance": 100,
@@ -7100,8 +7086,8 @@
    "second": "Fernandez-Pardo",
    "status": "a",
    "team": "NEW",
-   "xa": "0.46",
-   "xg": "2.08"
+   "xa": "1.04",
+   "xg": "2.13"
   },
   {
    "chance": 100,
@@ -7114,8 +7100,8 @@
    "second": "Delap",
    "status": "a",
    "team": "NFO",
-   "xa": "0.89",
-   "xg": "5.08"
+   "xa": "0.94",
+   "xg": "5.34"
   },
   {
    "chance": 75,
@@ -7142,7 +7128,7 @@
    "second": "Sels",
    "status": "a",
    "team": "NFO",
-   "xa": "0.07",
+   "xa": "0.08",
    "xg": "0.00"
   },
   {
@@ -7156,8 +7142,8 @@
    "second": "Williams",
    "status": "a",
    "team": "NFO",
-   "xa": "1.45",
-   "xg": "1.06"
+   "xa": "1.50",
+   "xg": "1.14"
   },
   {
    "chance": 0,
@@ -7184,7 +7170,7 @@
    "second": "Milenković",
    "status": "a",
    "team": "NFO",
-   "xa": "0.24",
+   "xa": "0.25",
    "xg": "0.53"
   },
   {
@@ -7198,8 +7184,8 @@
    "second": "Costa dos Santos",
    "status": "a",
    "team": "NFO",
-   "xa": "0.77",
-   "xg": "1.43"
+   "xa": "0.80",
+   "xg": "1.67"
   },
   {
    "chance": null,
@@ -7216,17 +7202,17 @@
    "xg": "0.06"
   },
   {
-   "chance": 75,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 474,
    "name": "Jair Cunha",
-   "news": "Knee injury - 75% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Paula da Cunha Filho",
-   "status": "d",
+   "status": "a",
    "team": "NFO",
-   "xa": "0.24",
+   "xa": "0.25",
    "xg": "0.75"
   },
   {
@@ -7268,8 +7254,8 @@
    "second": "Netz",
    "status": "a",
    "team": "NFO",
-   "xa": "0.14",
-   "xg": "0.12"
+   "xa": "0.25",
+   "xg": "0.20"
   },
   {
    "chance": 0,
@@ -7296,8 +7282,8 @@
    "second": "Gibbs-White",
    "status": "a",
    "team": "NFO",
-   "xa": "3.88",
-   "xg": "5.87"
+   "xa": "3.89",
+   "xg": "6.30"
   },
   {
    "chance": 100,
@@ -7314,15 +7300,15 @@
    "xg": "0.21"
   },
   {
-   "chance": 100,
+   "chance": 75,
    "cor": null,
    "dfk": null,
    "id": 483,
    "name": "Ndoye",
-   "news": "",
+   "news": "Thigh injury - 75% chance of playing",
    "pen": null,
    "second": "Ndoye",
-   "status": "a",
+   "status": "d",
    "team": "NFO",
    "xa": "1.62",
    "xg": "4.25"
@@ -7366,8 +7352,8 @@
    "second": "McAtee",
    "status": "a",
    "team": "NFO",
-   "xa": "1.88",
-   "xg": "1.43"
+   "xa": "2.04",
+   "xg": "1.49"
   },
   {
    "chance": 100,
@@ -7394,7 +7380,7 @@
    "second": "Sangaré",
    "status": "a",
    "team": "NFO",
-   "xa": "0.23",
+   "xa": "0.31",
    "xg": "0.15"
   },
   {
@@ -7412,15 +7398,15 @@
    "xg": "0.65"
   },
   {
-   "chance": 0,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 490,
    "name": "Wood",
-   "news": "Hamstring injury - Expected back 5 Jan",
+   "news": "",
    "pen": 2,
    "second": "Wood",
-   "status": "i",
+   "status": "a",
    "team": "NFO",
    "xa": "0.02",
    "xg": "1.65"
@@ -7436,7 +7422,7 @@
    "second": "Maciel da Cruz",
    "status": "a",
    "team": "NFO",
-   "xa": "0.14",
+   "xa": "0.16",
    "xg": "2.14"
   },
   {
@@ -7454,15 +7440,15 @@
    "xg": "0.03"
   },
   {
-   "chance": 75,
+   "chance": 100,
    "cor": 3,
    "dfk": null,
    "id": 558,
    "name": "Schlager",
-   "news": "Knee injury - 75% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Schlager",
-   "status": "d",
+   "status": "a",
    "team": "NFO",
    "xa": "1.49",
    "xg": "0.61"
@@ -7510,15 +7496,15 @@
    "xg": "0.09"
   },
   {
-   "chance": 100,
+   "chance": 0,
    "cor": 8,
    "dfk": 4,
    "id": 401,
    "name": "Marmoush",
-   "news": "",
+   "news": "Ineligible to face parent club - Expected back 6 Jan",
    "pen": 2,
    "second": "Marmoush",
-   "status": "a",
+   "status": "n",
    "team": "TOT",
    "xa": "0.47",
    "xg": "2.09"
@@ -7538,15 +7524,15 @@
    "xg": "0.59"
   },
   {
-   "chance": 100,
+   "chance": 75,
    "cor": 9,
    "dfk": null,
    "id": 455,
    "name": "Tonali",
-   "news": "",
+   "news": "Illness - 75% chance of playing",
    "pen": null,
    "second": "Tonali",
-   "status": "a",
+   "status": "d",
    "team": "TOT",
    "xa": "1.98",
    "xg": "1.57"
@@ -7748,15 +7734,15 @@
    "xg": "0.00"
   },
   {
-   "chance": 100,
+   "chance": 75,
    "cor": 6,
    "dfk": 6,
    "id": 512,
    "name": "Kudus",
-   "news": "",
+   "news": "Knee injury - 75% chance of playing",
    "pen": 3,
    "second": "Kudus",
-   "status": "a",
+   "status": "d",
    "team": "TOT",
    "xa": "1.53",
    "xg": "1.79"
@@ -8010,7 +7996,7 @@
    "second": "Danso",
    "status": "a",
    "team": "SUN",
-   "xa": "0.28",
+   "xa": "0.29",
    "xg": "0.57"
   },
   {
@@ -8066,7 +8052,7 @@
    "second": "Mukiele",
    "status": "a",
    "team": "SUN",
-   "xa": "1.02",
+   "xa": "1.03",
    "xg": "1.49"
   },
   {
@@ -8080,8 +8066,8 @@
    "second": "Hume",
    "status": "a",
    "team": "SUN",
-   "xa": "1.87",
-   "xg": "1.79"
+   "xa": "1.88",
+   "xg": "1.90"
   },
   {
    "chance": 75,
@@ -8108,7 +8094,7 @@
    "second": "Mandava",
    "status": "a",
    "team": "SUN",
-   "xa": "0.80",
+   "xa": "0.81",
    "xg": "0.15"
   },
   {
@@ -8150,7 +8136,7 @@
    "second": "O'Nien",
    "status": "a",
    "team": "SUN",
-   "xa": "0.34",
+   "xa": "0.36",
    "xg": "1.35"
   },
   {
@@ -8182,29 +8168,29 @@
    "xg": "0.50"
   },
   {
-   "chance": 50,
+   "chance": 100,
    "cor": 1,
    "dfk": 3,
    "id": 542,
    "name": "E.Le Fée",
-   "news": "Knee injury - 50% chance of playing",
+   "news": "",
    "pen": 1,
    "second": "Le Fée",
-   "status": "d",
+   "status": "a",
    "team": "SUN",
    "xa": "1.95",
    "xg": "3.99"
   },
   {
-   "chance": 100,
+   "chance": 75,
    "cor": null,
    "dfk": null,
    "id": 543,
    "name": "Diarra",
-   "news": "",
+   "news": "Unspecified injury - 75% chance of playing",
    "pen": 2,
    "second": "Diarra",
-   "status": "a",
+   "status": "d",
    "team": "SUN",
    "xa": "0.64",
    "xg": "0.24"
@@ -8235,7 +8221,7 @@
    "status": "a",
    "team": "SUN",
    "xa": "0.75",
-   "xg": "0.68"
+   "xg": "0.69"
   },
   {
    "chance": 0,
@@ -8305,7 +8291,7 @@
    "status": "a",
    "team": "SUN",
    "xa": "0.03",
-   "xg": "0.00"
+   "xg": "0.12"
   },
   {
    "chance": 0,
@@ -8346,7 +8332,7 @@
    "second": "Isidor",
    "status": "a",
    "team": "SUN",
-   "xa": "0.23",
+   "xa": "0.27",
    "xg": "3.72"
   },
   {
@@ -8374,7 +8360,7 @@
    "second": "Ahoka",
    "status": "a",
    "team": "SUN",
-   "xa": "0.46",
+   "xa": "0.53",
    "xg": "0.57"
   },
   {
@@ -8437,11 +8423,6 @@
  "run": {
   "ARS": [
    [
-    18,
-    "FUL",
-    0
-   ],
-   [
     19,
     "IPS",
     1
@@ -8460,15 +8441,15 @@
     22,
     "NEW",
     1
+   ],
+   [
+    23,
+    "MCI",
+    0
    ]
   ],
   "AVL": [
    [
-    18,
-    "LIV",
-    1
-   ],
-   [
     19,
     "BOU",
     0
@@ -8487,15 +8468,15 @@
     22,
     "FUL",
     0
+   ],
+   [
+    23,
+    "IPS",
+    1
    ]
   ],
   "BHA": [
    [
-    18,
-    "TOT",
-    0
-   ],
-   [
     19,
     "MUN",
     1
@@ -8514,15 +8495,15 @@
     22,
     "MCI",
     1
+   ],
+   [
+    23,
+    "NEW",
+    0
    ]
   ],
   "BOU": [
    [
-    18,
-    "CRY",
-    0
-   ],
-   [
     19,
     "AVL",
     1
@@ -8541,15 +8522,15 @@
     22,
     "NFO",
     0
+   ],
+   [
+    23,
+    "FUL",
+    1
    ]
   ],
   "BRE": [
    [
-    18,
-    "COV",
-    0
-   ],
-   [
     19,
     "CRY",
     1
@@ -8568,15 +8549,15 @@
     22,
     "EVE",
     0
+   ],
+   [
+    23,
+    "MUN",
+    1
    ]
   ],
   "CHE": [
    [
-    18,
-    "IPS",
-    0
-   ],
-   [
     19,
     "NEW",
     1
@@ -8595,15 +8576,15 @@
     22,
     "LEE",
     0
+   ],
+   [
+    23,
+    "NFO",
+    1
    ]
   ],
   "COV": [
    [
-    18,
-    "BRE",
-    1
-   ],
-   [
     19,
     "LIV",
     0
@@ -8622,15 +8603,15 @@
     22,
     "SUN",
     0
+   ],
+   [
+    23,
+    "LEE",
+    1
    ]
   ],
   "CRY": [
    [
-    18,
-    "BOU",
-    1
-   ],
-   [
     19,
     "BRE",
     0
@@ -8649,14 +8630,14 @@
     22,
     "TOT",
     1
+   ],
+   [
+    23,
+    "HUL",
+    0
    ]
   ],
   "EVE": [
-   [
-    18,
-    "MCI",
-    1
-   ],
    [
     19,
     "LEE",
@@ -8676,14 +8657,14 @@
     22,
     "BRE",
     1
+   ],
+   [
+    23,
+    "LIV",
+    0
    ]
   ],
   "FUL": [
-   [
-    18,
-    "ARS",
-    1
-   ],
    [
     19,
     "NFO",
@@ -8703,14 +8684,14 @@
     22,
     "AVL",
     1
+   ],
+   [
+    23,
+    "BOU",
+    0
    ]
   ],
   "HUL": [
-   [
-    18,
-    "LEE",
-    1
-   ],
    [
     19,
     "SUN",
@@ -8730,15 +8711,15 @@
     22,
     "IPS",
     0
+   ],
+   [
+    23,
+    "CRY",
+    1
    ]
   ],
   "IPS": [
    [
-    18,
-    "CHE",
-    1
-   ],
-   [
     19,
     "ARS",
     0
@@ -8757,15 +8738,15 @@
     22,
     "HUL",
     1
+   ],
+   [
+    23,
+    "AVL",
+    0
    ]
   ],
   "LEE": [
    [
-    18,
-    "HUL",
-    0
-   ],
-   [
     19,
     "EVE",
     1
@@ -8784,14 +8765,14 @@
     22,
     "CHE",
     1
+   ],
+   [
+    23,
+    "COV",
+    0
    ]
   ],
   "LIV": [
-   [
-    18,
-    "AVL",
-    0
-   ],
    [
     19,
     "COV",
@@ -8811,14 +8792,14 @@
     22,
     "MUN",
     0
+   ],
+   [
+    23,
+    "EVE",
+    1
    ]
   ],
   "MCI": [
-   [
-    18,
-    "EVE",
-    0
-   ],
    [
     19,
     "TOT",
@@ -8838,14 +8819,14 @@
     22,
     "BHA",
     0
+   ],
+   [
+    23,
+    "ARS",
+    1
    ]
   ],
   "MUN": [
-   [
-    18,
-    "SUN",
-    1
-   ],
    [
     19,
     "BHA",
@@ -8865,14 +8846,14 @@
     22,
     "LIV",
     1
+   ],
+   [
+    23,
+    "BRE",
+    0
    ]
   ],
   "NEW": [
-   [
-    18,
-    "NFO",
-    1
-   ],
    [
     19,
     "CHE",
@@ -8892,14 +8873,14 @@
     22,
     "ARS",
     0
+   ],
+   [
+    23,
+    "BHA",
+    1
    ]
   ],
   "NFO": [
-   [
-    18,
-    "NEW",
-    0
-   ],
    [
     19,
     "FUL",
@@ -8919,14 +8900,14 @@
     22,
     "BOU",
     1
+   ],
+   [
+    23,
+    "CHE",
+    0
    ]
   ],
   "SUN": [
-   [
-    18,
-    "MUN",
-    0
-   ],
    [
     19,
     "HUL",
@@ -8946,14 +8927,14 @@
     22,
     "COV",
     1
+   ],
+   [
+    23,
+    "TOT",
+    0
    ]
   ],
   "TOT": [
-   [
-    18,
-    "BHA",
-    1
-   ],
    [
     19,
     "MCI",
@@ -8973,6 +8954,11 @@
     22,
     "CRY",
     0
+   ],
+   [
+    23,
+    "SUN",
+    1
    ]
   ]
  },
