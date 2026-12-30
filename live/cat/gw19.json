@@ -1,5 +1,5 @@
 {
- "computed_at": "2026-12-29T23:35:09.598Z",
+ "computed_at": "2026-12-30T04:45:07.620Z",
  "credit": "Projections: FPL Cat model, https://fplcat.com. Trial record for our league's owned players only.",
  "gw": 19,
  "missed": [
@@ -82,7 +82,7 @@
   },
   {
    "base": 0.76,
-   "cat": 0.85,
+   "cat": 0.84,
    "club": "MCI",
    "id": 155,
    "name": "Fernández"
@@ -460,7 +460,7 @@
   },
   {
    "base": 0.94,
-   "cat": 0.6,
+   "cat": 0.59,
    "club": "BOU",
    "id": 79,
    "name": "Evanilson"
@@ -558,7 +558,7 @@
   },
   {
    "base": 0.49,
-   "cat": 0.4,
+   "cat": 0.39,
    "club": "LIV",
    "id": 627,
    "name": "Barcola"
@@ -621,7 +621,7 @@
   },
   {
    "base": 1,
-   "cat": 0.93,
+   "cat": 0.94,
    "club": "ARS",
    "id": 15,
    "name": "Ødegaard"

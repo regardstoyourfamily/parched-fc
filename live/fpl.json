@@ -1,6 +1,6 @@
 {
- "fetched": "30 Dec 12:21pm",
- "fetched_utc": "2026-12-30T01:21:50Z",
+ "fetched": "30 Dec 4:12pm",
+ "fetched_utc": "2026-12-30T05:12:41Z",
  "gw": 18,
  "kickoffs": {
   "ARS": "Thu 6:30am",
@@ -1626,8 +1626,8 @@
    "second": "Kadıoğlu",
    "status": "a",
    "team": "BHA",
-   "xa": "1.03",
-   "xg": "0.30"
+   "xa": "1.04",
+   "xg": "0.31"
   },
   {
    "chance": 100,
@@ -1738,8 +1738,8 @@
    "second": "Minteh",
    "status": "a",
    "team": "BHA",
-   "xa": "0.10",
-   "xg": "0.99"
+   "xa": "0.16",
+   "xg": "1.00"
   },
   {
    "chance": 100,
@@ -1766,8 +1766,8 @@
    "second": "Groß",
    "status": "a",
    "team": "BHA",
-   "xa": "4.60",
-   "xg": "5.40"
+   "xa": "4.74",
+   "xg": "5.56"
   },
   {
    "chance": 100,
@@ -1808,7 +1808,7 @@
    "second": "Gómez Amarilla",
    "status": "a",
    "team": "BHA",
-   "xa": "2.70",
+   "xa": "2.69",
    "xg": "3.64"
   },
   {
@@ -1850,7 +1850,7 @@
    "second": "Wieffer",
    "status": "a",
    "team": "BHA",
-   "xa": "0.35",
+   "xa": "0.26",
    "xg": "0.25"
   },
   {
@@ -1921,7 +1921,7 @@
    "status": "a",
    "team": "BHA",
    "xa": "0.67",
-   "xg": "4.85"
+   "xg": "4.82"
   },
   {
    "chance": 0,
@@ -1963,7 +1963,7 @@
    "status": "a",
    "team": "BHA",
    "xa": "0.47",
-   "xg": "1.77"
+   "xg": "1.78"
   },
   {
    "chance": null,
@@ -7632,7 +7632,7 @@
    "second": "Porro Sauceda",
    "status": "a",
    "team": "TOT",
-   "xa": "1.80",
+   "xa": "1.99",
    "xg": "1.63"
   },
   {
@@ -7787,7 +7787,7 @@
    "status": "a",
    "team": "TOT",
    "xa": "0.59",
-   "xg": "0.89"
+   "xg": "0.87"
   },
   {
    "chance": 100,
@@ -7814,7 +7814,7 @@
    "second": "Bentancur",
    "status": "a",
    "team": "TOT",
-   "xa": "0.31",
+   "xa": "0.30",
    "xg": "0.60"
   },
   {
@@ -7871,7 +7871,7 @@
    "status": "a",
    "team": "TOT",
    "xa": "0.32",
-   "xg": "0.26"
+   "xg": "0.46"
   },
   {
    "chance": 100,
@@ -7899,7 +7899,7 @@
    "status": "a",
    "team": "TOT",
    "xa": "0.79",
-   "xg": "0.91"
+   "xg": "0.95"
   },
   {
    "chance": 0,
@@ -7941,7 +7941,7 @@
    "status": "a",
    "team": "TOT",
    "xa": "0.45",
-   "xg": "4.71"
+   "xg": "4.72"
   },
   {
    "chance": 0,
@@ -7997,7 +7997,7 @@
    "status": "a",
    "team": "TOT",
    "xa": "0.67",
-   "xg": "2.07"
+   "xg": "1.95"
   },
   {
    "chance": 100,
