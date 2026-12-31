@@ -1,6 +1,6 @@
 {
- "fetched": "01 Jan 4:01am",
- "fetched_utc": "2026-12-31T17:01:51Z",
+ "fetched": "01 Jan 7:54am",
+ "fetched_utc": "2026-12-31T20:54:34Z",
  "gw": 19,
  "kickoffs": {
   "ARS": "Sun 2:00am",
@@ -4067,7 +4067,7 @@
   },
   {
    "chance": 100,
-   "cor": null,
+   "cor": 6,
    "dfk": null,
    "id": 580,
    "name": "Charles",
@@ -8114,7 +8114,7 @@
   {
    "chance": null,
    "cor": 3,
-   "dfk": null,
+   "dfk": 4,
    "id": 534,
    "name": "Hume",
    "news": "",

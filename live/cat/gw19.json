@@ -1,5 +1,5 @@
 {
- "computed_at": "2026-12-31T16:30:12.978Z",
+ "computed_at": "2026-12-31T17:05:10.622Z",
  "credit": "Projections: FPL Cat model, https://fplcat.com. Trial record for our league's owned players only.",
  "gw": 19,
  "missed": [
@@ -641,14 +641,14 @@
   },
   {
    "base": 0.28,
-   "cat": 0.78,
+   "cat": 0.79,
    "club": "CRY",
    "id": 647,
    "name": "Osorio"
   },
   {
    "base": 0.5,
-   "cat": 0.61,
+   "cat": 0.62,
    "club": "MCI",
    "id": 389,
    "name": "Nunes"
