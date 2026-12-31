@@ -1,6 +1,6 @@
 {
- "fetched": "31 Dec 8:02pm",
- "fetched_utc": "2026-12-31T09:02:07Z",
+ "fetched": "01 Jan 12:13am",
+ "fetched_utc": "2026-12-31T13:13:05Z",
  "gw": 19,
  "kickoffs": {
   "ARS": "Sun 2:00am",
@@ -7356,12 +7356,12 @@
    "xg": "0.21"
   },
   {
-   "chance": 75,
+   "chance": 25,
    "cor": null,
    "dfk": null,
    "id": 483,
    "name": "Ndoye",
-   "news": "Thigh injury - 75% chance of playing",
+   "news": "Thigh injury - 25% chance of playing",
    "pen": null,
    "second": "Ndoye",
    "status": "d",
@@ -9021,14 +9021,14 @@
  "teams": {
   "ARS": {
    "away": {
-    "ga": 8,
-    "games": 9,
-    "gf": 10
+    "ga": 9,
+    "games": 10,
+    "gf": 12
    },
    "cs": 7,
-   "ga": 15,
-   "games": 17,
-   "gf": 29,
+   "ga": 16,
+   "games": 18,
+   "gf": 31,
    "home": {
     "ga": 7,
     "games": 8,
@@ -9042,25 +9042,25 @@
     "gf": 18
    },
    "cs": 6,
-   "ga": 23,
-   "games": 17,
-   "gf": 31,
+   "ga": 28,
+   "games": 18,
+   "gf": 33,
    "home": {
-    "ga": 11,
-    "games": 9,
-    "gf": 13
+    "ga": 16,
+    "games": 10,
+    "gf": 15
    }
   },
   "BHA": {
    "away": {
-    "ga": 8,
-    "games": 9,
-    "gf": 15
+    "ga": 9,
+    "games": 10,
+    "gf": 16
    },
    "cs": 11,
-   "ga": 11,
-   "games": 17,
-   "gf": 36,
+   "ga": 12,
+   "games": 18,
+   "gf": 37,
    "home": {
     "ga": 3,
     "games": 8,
@@ -9070,13 +9070,13 @@
   "BOU": {
    "away": {
     "ga": 16,
-    "games": 8,
-    "gf": 12
+    "games": 9,
+    "gf": 14
    },
-   "cs": 5,
+   "cs": 6,
    "ga": 23,
-   "games": 17,
-   "gf": 22,
+   "games": 18,
+   "gf": 24,
    "home": {
     "ga": 7,
     "games": 9,
@@ -9085,14 +9085,14 @@
   },
   "BRE": {
    "away": {
-    "ga": 8,
-    "games": 8,
-    "gf": 12
+    "ga": 9,
+    "games": 9,
+    "gf": 15
    },
    "cs": 7,
-   "ga": 17,
-   "games": 17,
-   "gf": 29,
+   "ga": 18,
+   "games": 18,
+   "gf": 32,
    "home": {
     "ga": 9,
     "games": 9,
@@ -9102,13 +9102,13 @@
   "CHE": {
    "away": {
     "ga": 15,
-    "games": 8,
-    "gf": 14
+    "games": 9,
+    "gf": 18
    },
-   "cs": 3,
+   "cs": 4,
    "ga": 30,
-   "games": 17,
-   "gf": 33,
+   "games": 18,
+   "gf": 37,
    "home": {
     "ga": 15,
     "games": 9,
@@ -9122,13 +9122,13 @@
     "gf": 5
    },
    "cs": 2,
-   "ga": 37,
-   "games": 17,
-   "gf": 18,
+   "ga": 40,
+   "games": 18,
+   "gf": 19,
    "home": {
-    "ga": 20,
-    "games": 9,
-    "gf": 13
+    "ga": 23,
+    "games": 10,
+    "gf": 14
    }
   },
   "CRY": {
@@ -9138,12 +9138,12 @@
     "gf": 11
    },
    "cs": 1,
-   "ga": 39,
-   "games": 17,
+   "ga": 41,
+   "games": 18,
    "gf": 23,
    "home": {
-    "ga": 18,
-    "games": 8,
+    "ga": 20,
+    "games": 9,
     "gf": 12
    }
   },
@@ -9153,13 +9153,13 @@
     "games": 9,
     "gf": 7
    },
-   "cs": 4,
+   "cs": 5,
    "ga": 25,
-   "games": 17,
+   "games": 18,
    "gf": 18,
    "home": {
     "ga": 10,
-    "games": 8,
+    "games": 9,
     "gf": 11
    }
   },
@@ -9170,13 +9170,13 @@
     "gf": 7
    },
    "cs": 3,
-   "ga": 27,
-   "games": 17,
-   "gf": 15,
+   "ga": 29,
+   "games": 18,
+   "gf": 16,
    "home": {
-    "ga": 16,
-    "games": 8,
-    "gf": 8
+    "ga": 18,
+    "games": 9,
+    "gf": 9
    }
   },
   "HUL": {
@@ -9186,12 +9186,12 @@
     "gf": 10
    },
    "cs": 6,
-   "ga": 17,
-   "games": 17,
+   "ga": 22,
+   "games": 18,
    "gf": 23,
    "home": {
-    "ga": 7,
-    "games": 9,
+    "ga": 12,
+    "games": 10,
     "gf": 13
    }
   },
@@ -9202,25 +9202,25 @@
     "gf": 10
    },
    "cs": 1,
-   "ga": 35,
-   "games": 17,
+   "ga": 39,
+   "games": 18,
    "gf": 18,
    "home": {
-    "ga": 12,
-    "games": 8,
+    "ga": 16,
+    "games": 9,
     "gf": 8
    }
   },
   "LEE": {
    "away": {
     "ga": 10,
-    "games": 9,
-    "gf": 7
+    "games": 10,
+    "gf": 12
    },
-   "cs": 7,
+   "cs": 8,
    "ga": 14,
-   "games": 17,
-   "gf": 22,
+   "games": 18,
+   "gf": 27,
    "home": {
     "ga": 4,
     "games": 8,
@@ -9229,14 +9229,14 @@
   },
   "LIV": {
    "away": {
-    "ga": 9,
-    "games": 8,
-    "gf": 12
+    "ga": 11,
+    "games": 9,
+    "gf": 17
    },
    "cs": 6,
-   "ga": 17,
-   "games": 17,
-   "gf": 24,
+   "ga": 19,
+   "games": 18,
+   "gf": 29,
    "home": {
     "ga": 8,
     "games": 9,
@@ -9246,12 +9246,12 @@
   "MCI": {
    "away": {
     "ga": 10,
-    "games": 8,
+    "games": 9,
     "gf": 15
    },
-   "cs": 4,
+   "cs": 5,
    "ga": 22,
-   "games": 17,
+   "games": 18,
    "gf": 34,
    "home": {
     "ga": 12,
@@ -9265,14 +9265,14 @@
     "games": 9,
     "gf": 8
    },
-   "cs": 1,
+   "cs": 2,
    "ga": 35,
-   "games": 17,
-   "gf": 23,
+   "games": 18,
+   "gf": 25,
    "home": {
     "ga": 16,
-    "games": 8,
-    "gf": 15
+    "games": 9,
+    "gf": 17
    }
   },
   "NEW": {
@@ -9282,25 +9282,25 @@
     "gf": 15
    },
    "cs": 4,
-   "ga": 23,
-   "games": 17,
-   "gf": 26,
+   "ga": 25,
+   "games": 18,
+   "gf": 28,
    "home": {
-    "ga": 13,
-    "games": 9,
-    "gf": 11
+    "ga": 15,
+    "games": 10,
+    "gf": 13
    }
   },
   "NFO": {
    "away": {
-    "ga": 16,
-    "games": 9,
-    "gf": 9
+    "ga": 18,
+    "games": 10,
+    "gf": 11
    },
    "cs": 2,
-   "ga": 23,
-   "games": 17,
-   "gf": 17,
+   "ga": 25,
+   "games": 18,
+   "gf": 19,
    "home": {
     "ga": 7,
     "games": 8,
@@ -9309,13 +9309,13 @@
   },
   "SUN": {
    "away": {
-    "ga": 15,
-    "games": 9,
+    "ga": 17,
+    "games": 10,
     "gf": 10
    },
    "cs": 6,
-   "ga": 25,
-   "games": 17,
+   "ga": 27,
+   "games": 18,
    "gf": 16,
    "home": {
     "ga": 10,
@@ -9330,13 +9330,13 @@
     "gf": 6
    },
    "cs": 7,
-   "ga": 17,
-   "games": 17,
-   "gf": 18,
+   "ga": 18,
+   "games": 18,
+   "gf": 19,
    "home": {
-    "ga": 8,
-    "games": 9,
-    "gf": 12
+    "ga": 9,
+    "games": 10,
+    "gf": 13
    }
   }
  }

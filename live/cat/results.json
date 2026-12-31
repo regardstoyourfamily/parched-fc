@@ -7,6 +7,13 @@
    "doubtful": 39,
    "doubtful_started": 12,
    "n": 136
+  },
+  "18": {
+   "base": 0.1566,
+   "cat": 0.1251,
+   "doubtful": 39,
+   "doubtful_started": 18,
+   "n": 135
   }
  }
 }
