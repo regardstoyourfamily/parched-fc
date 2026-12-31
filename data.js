@@ -2,9 +2,9 @@
 // Sources: SuperCoach (squad, positions, free agency, averages), Solio (club GW odds and tags),
 // FPL feed (kick-off times, injury news, set-piece orders, season xG/xA).
 window.PFC_DATA = {
-  gw: 18,
-  roundLabel: 'Midweek round',
-  updated: { solio: '28 Dec 8:46am', fpl: '28 Dec 8:46am' },
+  gw: 19,
+  roundLabel: 'New Year round',
+  updated: { solio: '31 Dec 11:27am', fpl: '31 Dec 12:18pm' },
 
   // Club colours for the row edge.
   colors: {
@@ -18,26 +18,26 @@ window.PFC_DATA = {
   // This gameweek's club numbers from Solio (CS = clean sheet chance %, GF/GA = projected goals),
   // plus kick-off time in UTC from the FPL feed (the app shows device time).
   clubs: {
-    ARS: { cs: 43, gf: 2.02, ga: 0.84, ko: '2026-12-30T19:30:00Z', fix: '@ FUL' },
-    AVL: { cs: 17, gf: 1.70, ga: 1.77, ko: '2026-12-30T20:15:00Z', fix: 'v LIV' },
-    BHA: { cs: 25, gf: 1.46, ga: 1.40, ko: '2026-12-29T19:30:00Z', fix: '@ TOT' },
-    BOU: { cs: 29, gf: 1.76, ga: 1.23, ko: '2026-12-30T19:30:00Z', fix: '@ CRY' },
-    BRE: { cs: 30, gf: 1.91, ga: 1.20, ko: '2026-12-30T19:30:00Z', fix: '@ COV' },
-    CHE: { cs: 34, gf: 2.10, ga: 1.09, ko: '2026-12-30T20:15:00Z', fix: '@ IPS' },
-    COV: { cs: 15, gf: 1.20, ga: 1.91, ko: '2026-12-30T19:30:00Z', fix: 'v BRE' },
-    CRY: { cs: 17, gf: 1.23, ga: 1.76, ko: '2026-12-30T19:30:00Z', fix: 'v BOU' },
-    EVE: { cs: 14, gf: 1.06, ga: 1.97, ko: '2026-12-29T20:15:00Z', fix: 'v MCI' },
-    FUL: { cs: 13, gf: 0.84, ga: 2.02, ko: '2026-12-30T19:30:00Z', fix: 'v ARS' },
-    HUL: { cs: 20, gf: 0.88, ga: 1.61, ko: '2026-12-29T19:30:00Z', fix: 'v LEE' },
-    IPS: { cs: 12, gf: 1.09, ga: 2.10, ko: '2026-12-30T20:15:00Z', fix: 'v CHE' },
-    LEE: { cs: 41, gf: 1.61, ga: 0.88, ko: '2026-12-29T19:30:00Z', fix: '@ HUL' },
-    LIV: { cs: 18, gf: 1.77, ga: 1.70, ko: '2026-12-30T20:15:00Z', fix: '@ AVL' },
-    MCI: { cs: 35, gf: 1.97, ga: 1.06, ko: '2026-12-29T20:15:00Z', fix: '@ EVE' },
-    MUN: { cs: 37, gf: 2.06, ga: 0.98, ko: '2026-12-30T19:30:00Z', fix: 'v SUN' },
-    NEW: { cs: 31, gf: 1.59, ga: 1.16, ko: '2026-12-30T19:30:00Z', fix: 'v NFO' },
-    NFO: { cs: 20, gf: 1.16, ga: 1.59, ko: '2026-12-30T19:30:00Z', fix: '@ NEW' },
-    SUN: { cs: 13, gf: 0.98, ga: 2.06, ko: '2026-12-30T19:30:00Z', fix: '@ MUN' },
-    TOT: { cs: 23, gf: 1.40, ga: 1.46, ko: '2026-12-29T19:30:00Z', fix: 'v BHA' }
+    ARS: { cs: 53, gf: 2.76, ga: 0.64, ko: '2027-01-02T15:00:00Z', fix: 'v IPS' },
+    AVL: { cs: 20, gf: 1.42, ga: 1.62, ko: '2027-01-02T17:30:00Z', fix: '@ BOU' },
+    BHA: { cs: 28, gf: 1.96, ga: 1.28, ko: '2027-01-02T12:30:00Z', fix: 'v MUN' },
+    BOU: { cs: 24, gf: 1.62, ga: 1.42, ko: '2027-01-02T17:30:00Z', fix: 'v AVL' },
+    BRE: { cs: 34, gf: 2.06, ga: 1.09, ko: '2027-01-02T15:00:00Z', fix: 'v CRY' },
+    CHE: { cs: 30, gf: 1.95, ga: 1.22, ko: '2027-01-03T14:00:00Z', fix: 'v NEW' },
+    COV: { cs: 6, gf: 0.89, ga: 2.80, ko: '2027-01-02T15:00:00Z', fix: '@ LIV' },
+    CRY: { cs: 13, gf: 1.09, ga: 2.06, ko: '2027-01-02T15:00:00Z', fix: '@ BRE' },
+    EVE: { cs: 21, gf: 0.90, ga: 1.56, ko: '2027-01-01T20:00:00Z', fix: '@ LEE' },
+    FUL: { cs: 21, gf: 0.95, ga: 1.56, ko: '2027-01-02T15:00:00Z', fix: '@ NFO' },
+    HUL: { cs: 24, gf: 0.92, ga: 1.42, ko: '2027-01-02T15:00:00Z', fix: '@ SUN' },
+    IPS: { cs: 6, gf: 0.64, ga: 2.76, ko: '2027-01-02T15:00:00Z', fix: '@ ARS' },
+    LEE: { cs: 41, gf: 1.56, ga: 0.90, ko: '2027-01-01T20:00:00Z', fix: 'v EVE' },
+    LIV: { cs: 41, gf: 2.80, ga: 0.89, ko: '2027-01-02T15:00:00Z', fix: 'v COV' },
+    MCI: { cs: 32, gf: 2.00, ga: 1.13, ko: '2027-01-03T16:30:00Z', fix: 'v TOT' },
+    MUN: { cs: 14, gf: 1.28, ga: 1.96, ko: '2027-01-02T12:30:00Z', fix: '@ BHA' },
+    NEW: { cs: 14, gf: 1.22, ga: 1.95, ko: '2027-01-03T14:00:00Z', fix: '@ CHE' },
+    NFO: { cs: 39, gf: 1.56, ga: 0.95, ko: '2027-01-02T15:00:00Z', fix: 'v FUL' },
+    SUN: { cs: 40, gf: 1.42, ga: 0.92, ko: '2027-01-02T15:00:00Z', fix: 'v HUL' },
+    TOT: { cs: 14, gf: 1.13, ga: 2.00, ko: '2027-01-03T16:30:00Z', fix: '@ MCI' }
   },
 
   // The previous Solio update's club numbers. The app compares against these to show ▲▼.
@@ -57,9 +57,6 @@ window.PFC_DATA = {
 
   // Claude's notes from the weekly update. Shown only while the live data is for this gameweek.
   // Optional fields: xi (11 names), closeCall, scores (our points by player id during a live round).
-  notes: {
-    gw: 18,
-    xi: ['Verbruggen', 'Vuskovic', 'Van Hecke', 'Burn', 'Palmer', 'Caicedo', 'Anderson', 'Ahoka', 'Anthony', 'Mbeumo', 'Kroupi'],  // Tom's SuperCoach XI, 28 Dec 11:53am AEDT
-    closeCall: 'Kroupi holds the spot until Leeds name their team. If Gudmundsson starts at Hull, play him instead of Kroupi. Kroupi doesn\u2019t kick off until the next day, so waiting costs nothing.'
-  }
+  // Optional fields: xi (11 names), closeCall, scores (our points by player id during a live round).
+  notes: null
 };
