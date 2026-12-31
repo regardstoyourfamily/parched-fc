@@ -1,6 +1,6 @@
 {
- "fetched": "31 Dec 7:57am",
- "fetched_utc": "2026-12-30T20:57:14Z",
+ "fetched": "31 Dec 12:18pm",
+ "fetched_utc": "2026-12-31T01:18:07Z",
  "gw": 19,
  "kickoffs": {
   "ARS": "Sun 2:00am",
@@ -86,7 +86,7 @@
    "second": "dos Santos Magalhães",
    "status": "a",
    "team": "ARS",
-   "xa": "0.39",
+   "xa": "0.40",
    "xg": "2.25"
   },
   {
@@ -100,7 +100,7 @@
    "second": "Timber",
    "status": "a",
    "team": "ARS",
-   "xa": "0.76",
+   "xa": "0.77",
    "xg": "0.67"
   },
   {
@@ -114,7 +114,7 @@
    "second": "Saliba",
    "status": "a",
    "team": "ARS",
-   "xa": "0.01",
+   "xa": "0.02",
    "xg": "0.26"
   },
   {
@@ -156,7 +156,7 @@
    "second": "Hincapié",
    "status": "a",
    "team": "ARS",
-   "xa": "0.38",
+   "xa": "0.48",
    "xg": "1.31"
   },
   {
@@ -240,7 +240,7 @@
    "second": "Ødegaard",
    "status": "a",
    "team": "ARS",
-   "xa": "4.37",
+   "xa": "4.38",
    "xg": "3.84"
   },
   {
@@ -254,7 +254,7 @@
    "second": "Madueke",
    "status": "a",
    "team": "ARS",
-   "xa": "2.72",
+   "xa": "2.73",
    "xg": "2.26"
   },
   {
@@ -367,7 +367,7 @@
    "status": "a",
    "team": "ARS",
    "xa": "1.14",
-   "xg": "2.02"
+   "xg": "2.05"
   },
   {
    "chance": 100,
@@ -422,8 +422,8 @@
    "second": "Guimarães Rodriguez Moura",
    "status": "a",
    "team": "ARS",
-   "xa": "1.01",
-   "xg": "1.82"
+   "xa": "1.05",
+   "xg": "1.94"
   },
   {
    "chance": 100,
@@ -436,8 +436,8 @@
    "second": "Tzolis",
    "status": "a",
    "team": "ARS",
-   "xa": "1.82",
-   "xg": "2.14"
+   "xa": "1.88",
+   "xg": "2.22"
   },
   {
    "chance": 100,
@@ -478,19 +478,19 @@
    "second": "Cash",
    "status": "a",
    "team": "AVL",
-   "xa": "0.77",
+   "xa": "0.85",
    "xg": "0.39"
   },
   {
-   "chance": 100,
+   "chance": 0,
    "cor": null,
    "dfk": null,
    "id": 33,
    "name": "Mings",
-   "news": "",
+   "news": "Suspended until 16 Jan",
    "pen": null,
    "second": "Mings",
-   "status": "a",
+   "status": "s",
    "team": "AVL",
    "xa": "0.05",
    "xg": "0.20"
@@ -618,7 +618,7 @@
    "second": "McGinn",
    "status": "a",
    "team": "AVL",
-   "xa": "2.52",
+   "xa": "2.73",
    "xg": "4.51"
   },
   {
@@ -632,7 +632,7 @@
    "second": "Barkley",
    "status": "a",
    "team": "AVL",
-   "xa": "0.29",
+   "xa": "0.30",
    "xg": "0.69"
   },
   {
@@ -646,7 +646,7 @@
    "second": "Kamara",
    "status": "a",
    "team": "AVL",
-   "xa": "0.52",
+   "xa": "0.53",
    "xg": "0.49"
   },
   {
@@ -702,7 +702,7 @@
    "second": "da Rocha dos Santos",
    "status": "a",
    "team": "AVL",
-   "xa": "0.21",
+   "xa": "0.22",
    "xg": "2.57"
   },
   {
@@ -716,19 +716,19 @@
    "second": "Manzambi",
    "status": "a",
    "team": "AVL",
-   "xa": "2.88",
+   "xa": "3.15",
    "xg": "3.02"
   },
   {
-   "chance": 0,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 54,
    "name": "Gomes",
-   "news": "Suspended until 2 Jan",
+   "news": "",
    "pen": null,
    "second": "Gomes",
-   "status": "s",
+   "status": "a",
    "team": "AVL",
    "xa": "0.41",
    "xg": "0.74"
@@ -786,8 +786,8 @@
    "second": "Jackson",
    "status": "a",
    "team": "AVL",
-   "xa": "1.58",
-   "xg": "7.45"
+   "xa": "1.61",
+   "xg": "7.49"
   },
   {
    "chance": 100,
@@ -800,7 +800,7 @@
    "second": "Madjo",
    "status": "a",
    "team": "AVL",
-   "xa": "0.21",
+   "xa": "0.22",
    "xg": "1.24"
   },
   {
@@ -885,7 +885,7 @@
    "status": "a",
    "team": "AVL",
    "xa": "0.30",
-   "xg": "0.35"
+   "xg": "0.54"
   },
   {
    "chance": null,
@@ -899,7 +899,7 @@
    "status": "a",
    "team": "AVL",
    "xa": "0.83",
-   "xg": "0.95"
+   "xg": "1.14"
   },
   {
    "chance": null,
@@ -944,15 +944,15 @@
    "xg": "1.04"
   },
   {
-   "chance": 0,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 61,
    "name": "Truffert",
-   "news": "Suspended until 2 Jan",
+   "news": "",
    "pen": null,
    "second": "Truffert",
-   "status": "s",
+   "status": "a",
    "team": "BOU",
    "xa": "1.85",
    "xg": "0.28"
@@ -996,8 +996,8 @@
    "second": "Soler Barreto",
    "status": "a",
    "team": "BOU",
-   "xa": "0.16",
-   "xg": "0.05"
+   "xa": "0.17",
+   "xg": "0.07"
   },
   {
    "chance": null,
@@ -1011,7 +1011,7 @@
    "status": "a",
    "team": "BOU",
    "xa": "1.34",
-   "xg": "4.13"
+   "xg": "4.14"
   },
   {
    "chance": null,
@@ -1024,8 +1024,8 @@
    "second": "Tavernier",
    "status": "a",
    "team": "BOU",
-   "xa": "3.39",
-   "xg": "4.93"
+   "xa": "3.69",
+   "xg": "4.97"
   },
   {
    "chance": 100,
@@ -1038,7 +1038,7 @@
    "second": "Scott",
    "status": "a",
    "team": "BOU",
-   "xa": "1.46",
+   "xa": "1.47",
    "xg": "1.32"
   },
   {
@@ -1052,8 +1052,8 @@
    "second": "Kluivert",
    "status": "a",
    "team": "BOU",
-   "xa": "2.23",
-   "xg": "3.01"
+   "xa": "2.25",
+   "xg": "3.88"
   },
   {
    "chance": null,
@@ -1066,7 +1066,7 @@
    "second": "Cook",
    "status": "a",
    "team": "BOU",
-   "xa": "0.53",
+   "xa": "0.46",
    "xg": "0.11"
   },
   {
@@ -1094,8 +1094,8 @@
    "second": "Adams",
    "status": "a",
    "team": "BOU",
-   "xa": "0.88",
-   "xg": "0.20"
+   "xa": "0.89",
+   "xg": "0.22"
   },
   {
    "chance": 100,
@@ -1108,8 +1108,8 @@
    "second": "Brooks",
    "status": "a",
    "team": "BOU",
-   "xa": "0.27",
-   "xg": "0.60"
+   "xa": "0.28",
+   "xg": "1.46"
   },
   {
    "chance": 0,
@@ -1123,7 +1123,7 @@
    "status": "s",
    "team": "BOU",
    "xa": "1.42",
-   "xg": "1.26"
+   "xg": "1.27"
   },
   {
    "chance": 0,
@@ -1164,8 +1164,8 @@
    "second": "Kroupi",
    "status": "a",
    "team": "BOU",
-   "xa": "0.66",
-   "xg": "2.05"
+   "xa": "0.65",
+   "xg": "2.07"
   },
   {
    "chance": null,
@@ -1319,7 +1319,7 @@
    "status": "a",
    "team": "BRE",
    "xa": "2.18",
-   "xg": "2.92"
+   "xg": "2.97"
   },
   {
    "chance": 100,
@@ -1346,7 +1346,7 @@
    "second": "Kayode",
    "status": "a",
    "team": "BRE",
-   "xa": "1.89",
+   "xa": "1.97",
    "xg": "1.04"
   },
   {
@@ -1403,7 +1403,7 @@
    "status": "a",
    "team": "BRE",
    "xa": "0.79",
-   "xg": "3.94"
+   "xg": "4.00"
   },
   {
    "chance": null,
@@ -1417,7 +1417,7 @@
    "status": "a",
    "team": "BRE",
    "xa": "1.92",
-   "xg": "2.71"
+   "xg": "2.73"
   },
   {
    "chance": 100,
@@ -1430,7 +1430,7 @@
    "second": "Damsgaard",
    "status": "a",
    "team": "BRE",
-   "xa": "2.82",
+   "xa": "2.83",
    "xg": "0.62"
   },
   {
@@ -1458,8 +1458,8 @@
    "second": "Janelt",
    "status": "a",
    "team": "BRE",
-   "xa": "1.13",
-   "xg": "0.77"
+   "xa": "1.21",
+   "xg": "0.81"
   },
   {
    "chance": 100,
@@ -1473,7 +1473,7 @@
    "status": "a",
    "team": "BRE",
    "xa": "0.60",
-   "xg": "1.18"
+   "xg": "2.07"
   },
   {
    "chance": 100,
@@ -1500,7 +1500,7 @@
    "second": "Anthony",
    "status": "a",
    "team": "BRE",
-   "xa": "1.41",
+   "xa": "1.42",
    "xg": "3.66"
   },
   {
@@ -1515,7 +1515,7 @@
    "status": "a",
    "team": "BRE",
    "xa": "1.59",
-   "xg": "7.61"
+   "xg": "7.74"
   },
   {
    "chance": 0,
@@ -1542,7 +1542,7 @@
    "second": "Sangaré",
    "status": "a",
    "team": "BRE",
-   "xa": "1.03",
+   "xa": "1.04",
    "xg": "0.80"
   },
   {
@@ -1556,7 +1556,7 @@
    "second": "Diouf",
    "status": "a",
    "team": "BRE",
-   "xa": "0.25",
+   "xa": "0.27",
    "xg": "0.15"
   },
   {
@@ -2074,8 +2074,8 @@
    "second": "Rogers",
    "status": "a",
    "team": "CHE",
-   "xa": "2.45",
-   "xg": "4.17"
+   "xa": "2.53",
+   "xg": "4.20"
   },
   {
    "chance": 100,
@@ -2092,15 +2092,15 @@
    "xg": "0.48"
   },
   {
-   "chance": 100,
+   "chance": 75,
    "cor": null,
    "dfk": null,
    "id": 136,
    "name": "Welbeck",
-   "news": "",
+   "news": "Unspecified injury - 75% chance of playing",
    "pen": null,
    "second": "Welbeck",
-   "status": "a",
+   "status": "d",
    "team": "CHE",
    "xa": "0.21",
    "xg": "0.72"
@@ -2172,8 +2172,8 @@
    "second": "Gusto",
    "status": "a",
    "team": "CHE",
-   "xa": "0.89",
-   "xg": "0.23"
+   "xa": "0.84",
+   "xg": "0.25"
   },
   {
    "chance": 100,
@@ -2228,8 +2228,8 @@
    "second": "Samuels Colwill",
    "status": "a",
    "team": "CHE",
-   "xa": "0.39",
-   "xg": "1.69"
+   "xa": "0.40",
+   "xg": "1.75"
   },
   {
    "chance": 0,
@@ -2284,8 +2284,8 @@
    "second": "Palmer",
    "status": "a",
    "team": "CHE",
-   "xa": "2.20",
-   "xg": "4.00"
+   "xa": "2.23",
+   "xg": "4.08"
   },
   {
    "chance": null,
@@ -2298,8 +2298,8 @@
    "second": "Lomba Neto",
    "status": "a",
    "team": "CHE",
-   "xa": "3.02",
-   "xg": "2.59"
+   "xa": "3.05",
+   "xg": "2.92"
   },
   {
    "chance": null,
@@ -2319,6 +2319,20 @@
    "chance": 100,
    "cor": null,
    "dfk": null,
+   "id": 158,
+   "name": "Gittens",
+   "news": "",
+   "pen": null,
+   "second": "Bynoe-Gittens",
+   "status": "a",
+   "team": "CHE",
+   "xa": "0.00",
+   "xg": "0.00"
+  },
+  {
+   "chance": 100,
+   "cor": null,
+   "dfk": null,
    "id": 159,
    "name": "Caicedo",
    "news": "",
@@ -2326,8 +2340,8 @@
    "second": "Caicedo Corozo",
    "status": "a",
    "team": "CHE",
-   "xa": "0.84",
-   "xg": "0.31"
+   "xa": "0.87",
+   "xg": "0.38"
   },
   {
    "chance": null,
@@ -2340,8 +2354,8 @@
    "second": "Lavia",
    "status": "a",
    "team": "CHE",
-   "xa": "0.30",
-   "xg": "0.96"
+   "xa": "0.32",
+   "xg": "0.99"
   },
   {
    "chance": 0,
@@ -2383,7 +2397,7 @@
    "status": "a",
    "team": "CHE",
    "xa": "0.34",
-   "xg": "4.56"
+   "xg": "4.70"
   },
   {
    "chance": 0,
@@ -2424,8 +2438,8 @@
    "second": "Lacroix",
    "status": "a",
    "team": "CHE",
-   "xa": "0.23",
-   "xg": "0.40"
+   "xa": "0.24",
+   "xg": "0.42"
   },
   {
    "chance": null,
@@ -2480,7 +2494,7 @@
    "second": "Chavarría",
    "status": "a",
    "team": "CHE",
-   "xa": "0.81",
+   "xa": "0.85",
    "xg": "0.14"
   },
   {
@@ -2501,6 +2515,20 @@
    "chance": null,
    "cor": null,
    "dfk": null,
+   "id": 693,
+   "name": "Ezenwata",
+   "news": "",
+   "pen": null,
+   "second": "Ezenwata",
+   "status": "a",
+   "team": "CHE",
+   "xa": "0.04",
+   "xg": "0.26"
+  },
+  {
+   "chance": null,
+   "cor": null,
+   "dfk": null,
    "id": 91,
    "name": "Pinnock",
    "news": "",
@@ -2512,15 +2540,15 @@
    "xg": "0.74"
   },
   {
-   "chance": 100,
+   "chance": 0,
    "cor": null,
    "dfk": null,
    "id": 104,
    "name": "Onyeka",
-   "news": "",
+   "news": "Suspended until 6 Jan",
    "pen": null,
    "second": "Onyeka",
-   "status": "a",
+   "status": "s",
    "team": "COV",
    "xa": "0.25",
    "xg": "0.20"
@@ -2690,7 +2718,7 @@
    "second": "Rudoni",
    "status": "a",
    "team": "COV",
-   "xa": "2.81",
+   "xa": "2.83",
    "xg": "3.73"
   },
   {
@@ -2704,7 +2732,7 @@
    "second": "Grimes",
    "status": "a",
    "team": "COV",
-   "xa": "0.46",
+   "xa": "0.47",
    "xg": "0.17"
   },
   {
@@ -2719,7 +2747,7 @@
    "status": "a",
    "team": "COV",
    "xa": "0.73",
-   "xg": "1.06"
+   "xg": "1.10"
   },
   {
    "chance": 100,
@@ -2831,7 +2859,7 @@
    "status": "a",
    "team": "COV",
    "xa": "0.25",
-   "xg": "4.43"
+   "xg": "4.47"
   },
   {
    "chance": null,
@@ -2844,7 +2872,7 @@
    "second": "Simms",
    "status": "a",
    "team": "COV",
-   "xa": "0.01",
+   "xa": "0.03",
    "xg": "0.40"
   },
   {
@@ -2890,15 +2918,15 @@
    "xg": "2.90"
   },
   {
-   "chance": 0,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 575,
    "name": "Yirenkyi",
-   "news": "Suspended until 2 Jan",
+   "news": "",
    "pen": null,
    "second": "Yirenkyi",
-   "status": "s",
+   "status": "a",
    "team": "COV",
    "xa": "0.20",
    "xg": "0.15"
@@ -2914,8 +2942,8 @@
    "second": "Hamer",
    "status": "a",
    "team": "COV",
-   "xa": "1.01",
-   "xg": "0.20"
+   "xa": "1.02",
+   "xg": "0.21"
   },
   {
    "chance": null,
@@ -2956,7 +2984,7 @@
    "second": "Mfuni",
    "status": "a",
    "team": "COV",
-   "xa": "1.05",
+   "xa": "1.10",
    "xg": "0.78"
   },
   {
@@ -2971,7 +2999,7 @@
    "status": "a",
    "team": "CRY",
    "xa": "0.27",
-   "xg": "0.14"
+   "xg": "0.27"
   },
   {
    "chance": 100,
@@ -2998,7 +3026,7 @@
    "second": "Henderson",
    "status": "a",
    "team": "CRY",
-   "xa": "0.00",
+   "xa": "0.01",
    "xg": "0.00"
   },
   {
@@ -3139,7 +3167,7 @@
    "status": "a",
    "team": "CRY",
    "xa": "2.71",
-   "xg": "2.55"
+   "xg": "2.51"
   },
   {
    "chance": null,
@@ -3180,7 +3208,7 @@
    "second": "Kamada",
    "status": "s",
    "team": "CRY",
-   "xa": "1.20",
+   "xa": "1.37",
    "xg": "1.57"
   },
   {
@@ -3278,7 +3306,7 @@
    "second": "Strand Larsen",
    "status": "a",
    "team": "CRY",
-   "xa": "0.57",
+   "xa": "0.58",
    "xg": "2.67"
   },
   {
@@ -3307,7 +3335,7 @@
    "status": "a",
    "team": "CRY",
    "xa": "0.64",
-   "xg": "2.33"
+   "xg": "2.48"
   },
   {
    "chance": 0,
@@ -3377,7 +3405,7 @@
    "status": "a",
    "team": "CRY",
    "xa": "0.03",
-   "xg": "0.44"
+   "xg": "0.53"
   },
   {
    "chance": 0,
@@ -3880,7 +3908,7 @@
    "second": "Iwobi",
    "status": "a",
    "team": "FUL",
-   "xa": "3.30",
+   "xa": "3.31",
    "xg": "1.75"
   },
   {
@@ -3908,7 +3936,7 @@
    "second": "Santos Lopes de Macedo",
    "status": "a",
    "team": "FUL",
-   "xa": "0.44",
+   "xa": "0.46",
    "xg": "0.31"
   },
   {
@@ -3936,7 +3964,7 @@
    "second": "Berge",
    "status": "a",
    "team": "FUL",
-   "xa": "1.05",
+   "xa": "1.06",
    "xg": "1.26"
   },
   {
@@ -3950,7 +3978,7 @@
    "second": "Cairney",
    "status": "a",
    "team": "FUL",
-   "xa": "0.41",
+   "xa": "0.42",
    "xg": "0.17"
   },
   {
@@ -4049,7 +4077,7 @@
    "status": "a",
    "team": "FUL",
    "xa": "1.88",
-   "xg": "0.85"
+   "xg": "0.93"
   },
   {
    "chance": 0,
@@ -4528,15 +4556,15 @@
    "xg": "0.02"
   },
   {
-   "chance": 75,
+   "chance": 0,
    "cor": null,
    "dfk": null,
    "id": 586,
    "name": "Mendy",
-   "news": "Thigh injury - 75% chance of playing",
+   "news": "Hamstring injury - Expected back 31 Jan",
    "pen": null,
    "second": "Mendy",
-   "status": "d",
+   "status": "i",
    "team": "HUL",
    "xa": "0.01",
    "xg": "0.71"
@@ -4654,15 +4682,15 @@
    "xg": "0.71"
   },
   {
-   "chance": 100,
+   "chance": 75,
    "cor": 5,
    "dfk": null,
    "id": 267,
    "name": "Lukić",
-   "news": "",
+   "news": "Unspecified injury - 75% chance of playing",
    "pen": null,
    "second": "Lukić",
-   "status": "a",
+   "status": "d",
    "team": "IPS",
    "xa": "0.54",
    "xg": "0.02"
@@ -4720,7 +4748,7 @@
    "second": "Davis",
    "status": "a",
    "team": "IPS",
-   "xa": "0.92",
+   "xa": "0.93",
    "xg": "2.50"
   },
   {
@@ -4818,7 +4846,7 @@
    "second": "Clarke",
    "status": "a",
    "team": "IPS",
-   "xa": "0.95",
+   "xa": "0.97",
    "xg": "1.31"
   },
   {
@@ -4847,7 +4875,7 @@
    "status": "a",
    "team": "IPS",
    "xa": "2.06",
-   "xg": "1.23"
+   "xg": "1.29"
   },
   {
    "chance": 100,
@@ -4888,7 +4916,7 @@
    "second": "Philogene",
    "status": "a",
    "team": "IPS",
-   "xa": "0.13",
+   "xa": "0.14",
    "xg": "0.25"
   },
   {
@@ -5042,8 +5070,8 @@
    "second": "Enciso",
    "status": "a",
    "team": "IPS",
-   "xa": "3.29",
-   "xg": "2.95"
+   "xa": "3.31",
+   "xg": "3.01"
   },
   {
    "chance": null,
@@ -5546,19 +5574,19 @@
    "second": "Frimpong",
    "status": "a",
    "team": "LIV",
-   "xa": "1.03",
+   "xa": "1.04",
    "xg": "0.15"
   },
   {
-   "chance": 0,
+   "chance": 100,
    "cor": 4,
    "dfk": null,
    "id": 358,
    "name": "Kerkez",
-   "news": "Suspended until 2 Jan",
+   "news": "",
    "pen": null,
    "second": "Kerkez",
-   "status": "s",
+   "status": "a",
    "team": "LIV",
    "xa": "0.69",
    "xg": "0.27"
@@ -5574,7 +5602,7 @@
    "second": "Gomez",
    "status": "a",
    "team": "LIV",
-   "xa": "0.09",
+   "xa": "0.11",
    "xg": "0.15"
   },
   {
@@ -5602,8 +5630,22 @@
    "second": "Jacquet",
    "status": "a",
    "team": "LIV",
-   "xa": "0.38",
+   "xa": "0.40",
    "xg": "1.10"
+  },
+  {
+   "chance": 100,
+   "cor": null,
+   "dfk": null,
+   "id": 363,
+   "name": "Leoni",
+   "news": "",
+   "pen": null,
+   "second": "Leoni",
+   "status": "a",
+   "team": "LIV",
+   "xa": "0.00",
+   "xg": "0.00"
   },
   {
    "chance": null,
@@ -5616,7 +5658,7 @@
    "second": "Tsimikas",
    "status": "a",
    "team": "LIV",
-   "xa": "0.25",
+   "xa": "0.34",
    "xg": "0.04"
   },
   {
@@ -5644,8 +5686,8 @@
    "second": "Wirtz",
    "status": "a",
    "team": "LIV",
-   "xa": "4.03",
-   "xg": "3.57"
+   "xa": "4.82",
+   "xg": "4.11"
   },
   {
    "chance": 75,
@@ -5672,8 +5714,8 @@
    "second": "Szoboszlai",
    "status": "a",
    "team": "LIV",
-   "xa": "3.10",
-   "xg": "3.34"
+   "xa": "3.65",
+   "xg": "3.39"
   },
   {
    "chance": null,
@@ -5686,8 +5728,8 @@
    "second": "Ngumoha",
    "status": "a",
    "team": "LIV",
-   "xa": "2.87",
-   "xg": "1.20"
+   "xa": "2.92",
+   "xg": "1.21"
   },
   {
    "chance": 100,
@@ -5700,8 +5742,8 @@
    "second": "Chiesa",
    "status": "a",
    "team": "LIV",
-   "xa": "0.03",
-   "xg": "0.00"
+   "xa": "0.04",
+   "xg": "0.18"
   },
   {
    "chance": 0,
@@ -5728,8 +5770,8 @@
    "second": "Mac Allister",
    "status": "a",
    "team": "LIV",
-   "xa": "1.82",
-   "xg": "2.23"
+   "xa": "1.83",
+   "xg": "2.96"
   },
   {
    "chance": 0,
@@ -5770,8 +5812,8 @@
    "second": "Nyoni",
    "status": "a",
    "team": "LIV",
-   "xa": "0.51",
-   "xg": "0.36"
+   "xa": "0.75",
+   "xg": "0.46"
   },
   {
    "chance": 0,
@@ -5826,8 +5868,8 @@
    "second": "Isak",
    "status": "a",
    "team": "LIV",
-   "xa": "0.82",
-   "xg": "9.89"
+   "xa": "0.91",
+   "xg": "10.14"
   },
   {
    "chance": 0,
@@ -5855,7 +5897,7 @@
    "status": "a",
    "team": "LIV",
    "xa": "0.04",
-   "xg": "0.90"
+   "xg": "2.08"
   },
   {
    "chance": 0,
@@ -5882,22 +5924,22 @@
    "second": "Araujo",
    "status": "a",
    "team": "LIV",
-   "xa": "0.44",
+   "xa": "0.45",
    "xg": "1.32"
   },
   {
-   "chance": 100,
+   "chance": 75,
    "cor": null,
    "dfk": null,
    "id": 627,
    "name": "Barcola",
-   "news": "",
+   "news": "Leg injury - 75% chance of playing",
    "pen": null,
    "second": "Barcola",
-   "status": "a",
+   "status": "d",
    "team": "LIV",
-   "xa": "1.92",
-   "xg": "2.97"
+   "xa": "1.93",
+   "xg": "3.08"
   },
   {
    "chance": null,
@@ -6330,7 +6372,7 @@
    "second": "Tielemans",
    "status": "a",
    "team": "MUN",
-   "xa": "1.40",
+   "xa": "1.41",
    "xg": "1.24"
   },
   {
@@ -6348,15 +6390,15 @@
    "xg": "0.14"
   },
   {
-   "chance": null,
+   "chance": 0,
    "cor": null,
    "dfk": null,
    "id": 162,
    "name": "Andrey Santos",
-   "news": "",
+   "news": "Suspended until 7 Jan",
    "pen": null,
    "second": "Nascimento dos Santos",
-   "status": "a",
+   "status": "s",
    "team": "MUN",
    "xa": "0.42",
    "xg": "0.24"
@@ -6400,7 +6442,7 @@
    "second": "Dorgu",
    "status": "a",
    "team": "MUN",
-   "xa": "0.60",
+   "xa": "0.61",
    "xg": "1.90"
   },
   {
@@ -6443,7 +6485,7 @@
    "status": "a",
    "team": "MUN",
    "xa": "0.68",
-   "xg": "1.49"
+   "xg": "1.56"
   },
   {
    "chance": 75,
@@ -6512,7 +6554,7 @@
    "second": "Shaw",
    "status": "a",
    "team": "MUN",
-   "xa": "0.82",
+   "xa": "0.83",
    "xg": "0.63"
   },
   {
@@ -6540,8 +6582,8 @@
    "second": "Borges Fernandes",
    "status": "a",
    "team": "MUN",
-   "xa": "4.65",
-   "xg": "7.33"
+   "xa": "4.74",
+   "xg": "7.56"
   },
   {
    "chance": null,
@@ -6582,7 +6624,7 @@
    "second": "Rashford",
    "status": "a",
    "team": "MUN",
-   "xa": "1.55",
+   "xa": "1.58",
    "xg": "1.82"
   },
   {
@@ -6610,7 +6652,7 @@
    "second": "Diallo",
    "status": "a",
    "team": "MUN",
-   "xa": "0.55",
+   "xa": "0.58",
    "xg": "1.56"
   },
   {
@@ -6665,6 +6707,20 @@
    "pen": null,
    "second": "Collyer",
    "status": "u",
+   "team": "MUN",
+   "xa": "0.00",
+   "xg": "0.00"
+  },
+  {
+   "chance": null,
+   "cor": null,
+   "dfk": null,
+   "id": 438,
+   "name": "Fletcher",
+   "news": "",
+   "pen": null,
+   "second": "Fletcher",
+   "status": "a",
    "team": "MUN",
    "xa": "0.00",
    "xg": "0.00"
@@ -6750,7 +6806,7 @@
    "second": "Thiaw",
    "status": "a",
    "team": "NEW",
-   "xa": "1.32",
+   "xa": "1.30",
    "xg": "0.60"
   },
   {
@@ -6782,15 +6838,15 @@
    "xg": "0.24"
   },
   {
-   "chance": 100,
+   "chance": 0,
    "cor": null,
    "dfk": null,
    "id": 448,
    "name": "Burn",
-   "news": "",
+   "news": "Suspended until 16 Jan",
    "pen": null,
    "second": "Burn",
-   "status": "a",
+   "status": "s",
    "team": "NEW",
    "xa": "0.24",
    "xg": "0.51"
@@ -6807,7 +6863,7 @@
    "status": "a",
    "team": "NEW",
    "xa": "1.62",
-   "xg": "0.78"
+   "xg": "0.88"
   },
   {
    "chance": 0,
@@ -6848,8 +6904,8 @@
    "second": "Barnes",
    "status": "a",
    "team": "NEW",
-   "xa": "2.69",
-   "xg": "6.06"
+   "xa": "2.71",
+   "xg": "5.98"
   },
   {
    "chance": 100,
@@ -6862,7 +6918,7 @@
    "second": "Elanga",
    "status": "a",
    "team": "NEW",
-   "xa": "0.88",
+   "xa": "0.94",
    "xg": "1.21"
   },
   {
@@ -6877,7 +6933,7 @@
    "status": "a",
    "team": "NEW",
    "xa": "0.49",
-   "xg": "0.76"
+   "xg": "0.77"
   },
   {
    "chance": null,
@@ -6891,7 +6947,7 @@
    "status": "a",
    "team": "NEW",
    "xa": "2.10",
-   "xg": "0.95"
+   "xg": "0.92"
   },
   {
    "chance": 100,
@@ -6904,7 +6960,7 @@
    "second": "Apolinário de Lira",
    "status": "a",
    "team": "NEW",
-   "xa": "0.21",
+   "xa": "0.22",
    "xg": "0.66"
   },
   {
@@ -6933,7 +6989,7 @@
    "status": "a",
    "team": "NEW",
    "xa": "0.74",
-   "xg": "2.95"
+   "xg": "2.96"
   },
   {
    "chance": 100,
@@ -7030,7 +7086,7 @@
    "second": "Bamba",
    "status": "a",
    "team": "NEW",
-   "xa": "0.05",
+   "xa": "0.07",
    "xg": "0.05"
   },
   {
@@ -7086,7 +7142,7 @@
    "second": "Fernandez-Pardo",
    "status": "a",
    "team": "NEW",
-   "xa": "1.04",
+   "xa": "0.90",
    "xg": "2.13"
   },
   {
@@ -7101,7 +7157,7 @@
    "status": "a",
    "team": "NFO",
    "xa": "0.94",
-   "xg": "5.34"
+   "xg": "5.36"
   },
   {
    "chance": 75,
@@ -7143,7 +7199,7 @@
    "status": "a",
    "team": "NFO",
    "xa": "1.50",
-   "xg": "1.14"
+   "xg": "1.18"
   },
   {
    "chance": 0,
@@ -7184,8 +7240,8 @@
    "second": "Costa dos Santos",
    "status": "a",
    "team": "NFO",
-   "xa": "0.80",
-   "xg": "1.67"
+   "xa": "0.82",
+   "xg": "1.60"
   },
   {
    "chance": null,
@@ -7212,8 +7268,8 @@
    "second": "Paula da Cunha Filho",
    "status": "a",
    "team": "NFO",
-   "xa": "0.25",
-   "xg": "0.75"
+   "xa": "0.26",
+   "xg": "1.05"
   },
   {
    "chance": 0,
@@ -7255,7 +7311,7 @@
    "status": "a",
    "team": "NFO",
    "xa": "0.25",
-   "xg": "0.20"
+   "xg": "0.21"
   },
   {
    "chance": 0,
@@ -7282,8 +7338,8 @@
    "second": "Gibbs-White",
    "status": "a",
    "team": "NFO",
-   "xa": "3.89",
-   "xg": "6.30"
+   "xa": "4.08",
+   "xg": "6.34"
   },
   {
    "chance": 100,
@@ -7352,8 +7408,8 @@
    "second": "McAtee",
    "status": "a",
    "team": "NFO",
-   "xa": "2.04",
-   "xg": "1.49"
+   "xa": "2.02",
+   "xg": "1.54"
   },
   {
    "chance": 100,
@@ -7380,7 +7436,7 @@
    "second": "Sangaré",
    "status": "a",
    "team": "NFO",
-   "xa": "0.31",
+   "xa": "0.53",
    "xg": "0.15"
   },
   {
@@ -7395,7 +7451,7 @@
    "status": "a",
    "team": "NFO",
    "xa": "0.05",
-   "xg": "0.65"
+   "xg": "1.02"
   },
   {
    "chance": 100,
@@ -7422,8 +7478,8 @@
    "second": "Maciel da Cruz",
    "status": "a",
    "team": "NFO",
-   "xa": "0.16",
-   "xg": "2.14"
+   "xa": "0.17",
+   "xg": "2.36"
   },
   {
    "chance": null,
@@ -7450,19 +7506,19 @@
    "second": "Schlager",
    "status": "a",
    "team": "NFO",
-   "xa": "1.49",
+   "xa": "1.50",
    "xg": "0.61"
   },
   {
-   "chance": null,
+   "chance": 75,
    "cor": null,
    "dfk": null,
    "id": 581,
    "name": "Diomande",
-   "news": "",
+   "news": "Illness - 75% chance of playing",
    "pen": null,
    "second": "Diomande",
-   "status": "a",
+   "status": "d",
    "team": "NFO",
    "xa": "0.07",
    "xg": "0.85"
@@ -7996,7 +8052,7 @@
    "second": "Danso",
    "status": "a",
    "team": "SUN",
-   "xa": "0.29",
+   "xa": "0.30",
    "xg": "0.57"
   },
   {
@@ -8052,7 +8108,7 @@
    "second": "Mukiele",
    "status": "a",
    "team": "SUN",
-   "xa": "1.03",
+   "xa": "1.08",
    "xg": "1.49"
   },
   {
@@ -8066,7 +8122,7 @@
    "second": "Hume",
    "status": "a",
    "team": "SUN",
-   "xa": "1.88",
+   "xa": "1.95",
    "xg": "1.90"
   },
   {
@@ -8094,7 +8150,7 @@
    "second": "Mandava",
    "status": "a",
    "team": "SUN",
-   "xa": "0.81",
+   "xa": "0.82",
    "xg": "0.15"
   },
   {
@@ -8136,8 +8192,8 @@
    "second": "O'Nien",
    "status": "a",
    "team": "SUN",
-   "xa": "0.36",
-   "xg": "1.35"
+   "xa": "0.37",
+   "xg": "1.36"
   },
   {
    "chance": 0,
@@ -8182,12 +8238,12 @@
    "xg": "3.99"
   },
   {
-   "chance": 75,
+   "chance": 50,
    "cor": null,
    "dfk": null,
    "id": 543,
    "name": "Diarra",
-   "news": "Unspecified injury - 75% chance of playing",
+   "news": "Unspecified injury - 50% chance of playing",
    "pen": 2,
    "second": "Diarra",
    "status": "d",
@@ -8220,8 +8276,8 @@
    "second": "Sadiki",
    "status": "a",
    "team": "SUN",
-   "xa": "0.75",
-   "xg": "0.69"
+   "xa": "0.76",
+   "xg": "0.76"
   },
   {
    "chance": 0,
@@ -8294,15 +8350,15 @@
    "xg": "0.12"
   },
   {
-   "chance": 0,
+   "chance": 100,
    "cor": null,
    "dfk": 2,
    "id": 551,
    "name": "N.Angulo",
-   "news": "Suspended until 2 Jan",
+   "news": "",
    "pen": null,
    "second": "Angulo",
-   "status": "s",
+   "status": "a",
    "team": "SUN",
    "xa": "0.42",
    "xg": "1.00"
@@ -8336,15 +8392,15 @@
    "xg": "3.72"
   },
   {
-   "chance": 100,
+   "chance": 50,
    "cor": null,
    "dfk": null,
    "id": 612,
    "name": "Methalie",
-   "news": "",
+   "news": "Unspecified injury - 50% chance of playing",
    "pen": null,
    "second": "Méthalie",
-   "status": "a",
+   "status": "d",
    "team": "SUN",
    "xa": "0.01",
    "xg": "0.03"
