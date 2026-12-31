@@ -1,6 +1,6 @@
 {
- "fetched": "01 Jan 12:13am",
- "fetched_utc": "2026-12-31T13:13:05Z",
+ "fetched": "01 Jan 4:01am",
+ "fetched_utc": "2026-12-31T17:01:51Z",
  "gw": 19,
  "kickoffs": {
   "ARS": "Sun 2:00am",
@@ -1070,15 +1070,15 @@
    "xg": "0.11"
   },
   {
-   "chance": 100,
+   "chance": 0,
    "cor": null,
    "dfk": null,
    "id": 72,
    "name": "Gannon-Doak",
-   "news": "",
+   "news": "Concussion - Expected back 5 Jan",
    "pen": null,
    "second": "Gannon-Doak",
-   "status": "a",
+   "status": "i",
    "team": "BOU",
    "xa": "0.30",
    "xg": "0.12"
@@ -3422,29 +3422,29 @@
    "xg": "0.00"
   },
   {
-   "chance": 50,
+   "chance": 0,
    "cor": null,
    "dfk": null,
    "id": 643,
    "name": "Chilwell",
-   "news": "Calf injury - 50% chance of playing",
+   "news": "Calf injury - Expected back 24 Jan",
    "pen": null,
    "second": "Chilwell",
-   "status": "d",
+   "status": "i",
    "team": "CRY",
    "xa": "0.11",
    "xg": "0.27"
   },
   {
-   "chance": 0,
+   "chance": 50,
    "cor": null,
    "dfk": null,
    "id": 644,
    "name": "Timber",
-   "news": "Ankle injury - Expected back 2 Jan",
+   "news": "Ankle injury - 50% chance of playing",
    "pen": null,
    "second": "Timber",
-   "status": "i",
+   "status": "d",
    "team": "CRY",
    "xa": "0.40",
    "xg": "0.49"
@@ -4234,15 +4234,15 @@
    "xg": "1.11"
   },
   {
-   "chance": 0,
+   "chance": 75,
    "cor": null,
    "dfk": null,
    "id": 280,
    "name": "Coyle",
-   "news": "Concussion - Expected back 2 Jan",
+   "news": "Concussion - 75% chance of playing",
    "pen": null,
    "second": "Coyle",
-   "status": "i",
+   "status": "d",
    "team": "HUL",
    "xa": "0.16",
    "xg": "0.33"
@@ -7216,15 +7216,15 @@
    "xg": "0.00"
   },
   {
-   "chance": 100,
+   "chance": 75,
    "cor": null,
    "dfk": null,
    "id": 471,
    "name": "Milenković",
-   "news": "",
+   "news": "Ankle injury - 75% chance of playing",
    "pen": null,
    "second": "Milenković",
-   "status": "a",
+   "status": "d",
    "team": "NFO",
    "xa": "0.25",
    "xg": "0.53"
