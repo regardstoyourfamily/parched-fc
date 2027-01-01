@@ -1,6 +1,6 @@
 {
- "fetched": "02 Jan 12:13am",
- "fetched_utc": "2027-01-01T13:13:32Z",
+ "fetched": "02 Jan 3:58am",
+ "fetched_utc": "2027-01-01T16:58:06Z",
  "gw": 19,
  "kickoffs": {
   "ARS": "Sun 2:00am",
@@ -1140,15 +1140,15 @@
    "xg": "0.00"
   },
   {
-   "chance": 100,
+   "chance": 75,
    "cor": null,
    "dfk": 5,
    "id": 77,
    "name": "Adli",
-   "news": "",
+   "news": "Illness - 75% chance of playing",
    "pen": null,
    "second": "Adli",
-   "status": "a",
+   "status": "d",
    "team": "BOU",
    "xa": "0.54",
    "xg": "0.98"
@@ -4234,15 +4234,15 @@
    "xg": "1.11"
   },
   {
-   "chance": 75,
+   "chance": 100,
    "cor": null,
    "dfk": null,
    "id": 280,
    "name": "Coyle",
-   "news": "Concussion - 75% chance of playing",
+   "news": "",
    "pen": null,
    "second": "Coyle",
-   "status": "d",
+   "status": "a",
    "team": "HUL",
    "xa": "0.16",
    "xg": "0.33"
@@ -4528,15 +4528,15 @@
    "xg": "0.13"
   },
   {
-   "chance": 0,
+   "chance": 50,
    "cor": null,
    "dfk": null,
    "id": 576,
    "name": "Stroud",
-   "news": "Calf injury - Unknown return date",
+   "news": "Calf injury - 50% chance of playing",
    "pen": null,
    "second": "Stroud",
-   "status": "i",
+   "status": "d",
    "team": "HUL",
    "xa": "0.32",
    "xg": "0.18"
@@ -4682,12 +4682,12 @@
    "xg": "0.71"
   },
   {
-   "chance": 75,
+   "chance": 50,
    "cor": 5,
    "dfk": null,
    "id": 267,
    "name": "Lukić",
-   "news": "Unspecified injury - 75% chance of playing",
+   "news": "Hamstring injury - 50% chance of playing",
    "pen": null,
    "second": "Lukić",
    "status": "d",
@@ -5550,12 +5550,12 @@
    "xg": "0.00"
   },
   {
-   "chance": 50,
+   "chance": 25,
    "cor": null,
    "dfk": null,
    "id": 356,
    "name": "Virgil",
-   "news": "Knee injury - 50% chance of playing",
+   "news": "Knee injury - 25% chance of playing",
    "pen": null,
    "second": "van Dijk",
    "status": "d",
@@ -5578,15 +5578,15 @@
    "xg": "0.17"
   },
   {
-   "chance": 100,
+   "chance": 75,
    "cor": 4,
    "dfk": null,
    "id": 358,
    "name": "Kerkez",
-   "news": "",
+   "news": "Illness - 75% chance of playing",
    "pen": null,
    "second": "Kerkez",
-   "status": "a",
+   "status": "d",
    "team": "LIV",
    "xa": "0.69",
    "xg": "0.27"
@@ -5746,15 +5746,15 @@
    "xg": "0.18"
   },
   {
-   "chance": 0,
+   "chance": 50,
    "cor": null,
    "dfk": null,
    "id": 371,
    "name": "Gravenberch",
-   "news": "Foot injury - Unknown return date",
+   "news": "Foot injury - 50% chance of playing",
    "pen": null,
    "second": "Gravenberch",
-   "status": "i",
+   "status": "d",
    "team": "LIV",
    "xa": "0.17",
    "xg": "0.17"
@@ -7361,7 +7361,7 @@
    "dfk": null,
    "id": 483,
    "name": "Ndoye",
-   "news": "Thigh injury - 25% chance of playing",
+   "news": "Hip injury - 25% chance of playing",
    "pen": null,
    "second": "Ndoye",
    "status": "d",
@@ -8210,12 +8210,12 @@
    "xg": "0.00"
   },
   {
-   "chance": 25,
+   "chance": 50,
    "cor": null,
    "dfk": null,
    "id": 541,
    "name": "Meunier",
-   "news": "Muscular injury - 25% chance of playing",
+   "news": "Muscular injury - 50% chance of playing",
    "pen": null,
    "second": "Meunier",
    "status": "d",
@@ -8294,26 +8294,26 @@
    "xg": "0.00"
   },
   {
-   "chance": 0,
+   "chance": 50,
    "cor": null,
    "dfk": null,
    "id": 547,
    "name": "Mundle",
-   "news": "Knee injury - Expected back 2 Jan",
+   "news": "Knee injury - 50% chance of playing",
    "pen": null,
    "second": "Mundle",
-   "status": "i",
+   "status": "d",
    "team": "SUN",
    "xa": "0.00",
    "xg": "0.17"
   },
   {
-   "chance": 50,
+   "chance": 75,
    "cor": null,
    "dfk": null,
    "id": 548,
    "name": "Rigg",
-   "news": "Unspecified injury - 50% chance of playing",
+   "news": "Unspecified injury - 75% chance of playing",
    "pen": null,
    "second": "Rigg",
    "status": "d",

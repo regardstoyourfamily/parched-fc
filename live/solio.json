@@ -31,67 +31,376 @@
    "team": "NFO"
   },
   {
-   "player": "Rice",
-   "pos": "MID",
-   "rank": 6,
-   "team": "ARS"
-  },
-  {
    "player": "Doku",
    "pos": "MID",
-   "rank": 7,
+   "rank": 6,
    "team": "MCI"
   },
   {
-   "player": "Neto",
+   "player": "Rice",
    "pos": "MID",
-   "rank": 8,
-   "team": "CHE"
+   "rank": 7,
+   "team": "ARS"
   },
   {
    "player": "B.Fernandes",
    "pos": "MID",
-   "rank": 9,
+   "rank": 8,
    "team": "MUN"
   },
   {
-   "player": "Ngumoha",
+   "player": "Neto",
    "pos": "MID",
-   "rank": 10,
-   "team": "LIV"
+   "rank": 9,
+   "team": "CHE"
   },
   {
-   "player": "O.Dango",
+   "player": "Damsgaard",
    "pos": "MID",
-   "rank": 11,
+   "rank": 10,
    "team": "BRE"
   },
   {
    "player": "Rogers",
    "pos": "MID",
-   "rank": 12,
+   "rank": 11,
    "team": "CHE"
   },
   {
    "player": "De Cuyper",
    "pos": "DEF",
-   "rank": 13,
+   "rank": 12,
    "team": "BHA"
   },
   {
-   "player": "Damsgaard",
+   "player": "Madueke",
    "pos": "MID",
-   "rank": 14,
-   "team": "BRE"
+   "rank": 13,
+   "team": "ARS"
   },
   {
    "player": "Palmer",
    "pos": "MID",
-   "rank": 15,
+   "rank": 14,
    "team": "CHE"
+  },
+  {
+   "player": "O.Dango",
+   "pos": "MID",
+   "rank": 15,
+   "team": "BRE"
   }
  ],
  "clubs": {
+  "ARS": {
+   "cs": 57.0,
+   "fix": "v IPS",
+   "ga": 0.57,
+   "gf": 2.88
+  },
+  "AVL": {
+   "cs": 17,
+   "fix": "@ BOU",
+   "ga": 1.75,
+   "gf": 1.41
+  },
+  "BHA": {
+   "cs": 29.0,
+   "fix": "v MUN",
+   "ga": 1.25,
+   "gf": 2.01
+  },
+  "BOU": {
+   "cs": 24,
+   "fix": "v AVL",
+   "ga": 1.41,
+   "gf": 1.75
+  },
+  "BRE": {
+   "cs": 36.0,
+   "fix": "v CRY",
+   "ga": 1.03,
+   "gf": 2.07
+  },
+  "CHE": {
+   "cs": 30.0,
+   "fix": "v NEW",
+   "ga": 1.2,
+   "gf": 1.91
+  },
+  "COV": {
+   "cs": 6,
+   "fix": "@ LIV",
+   "ga": 2.86,
+   "gf": 0.87
+  },
+  "CRY": {
+   "cs": 13,
+   "fix": "@ BRE",
+   "ga": 2.07,
+   "gf": 1.03
+  },
+  "EVE": {
+   "cs": 22,
+   "fix": "@ LEE",
+   "ga": 1.53,
+   "gf": 0.87
+  },
+  "FUL": {
+   "cs": 21,
+   "fix": "@ NFO",
+   "ga": 1.58,
+   "gf": 0.96
+  },
+  "HUL": {
+   "cs": 25.0,
+   "fix": "@ SUN",
+   "ga": 1.4,
+   "gf": 0.89
+  },
+  "IPS": {
+   "cs": 6,
+   "fix": "@ ARS",
+   "ga": 2.88,
+   "gf": 0.57
+  },
+  "LEE": {
+   "cs": 42.0,
+   "fix": "v EVE",
+   "ga": 0.87,
+   "gf": 1.53
+  },
+  "LIV": {
+   "cs": 42.0,
+   "fix": "v COV",
+   "ga": 0.87,
+   "gf": 2.86
+  },
+  "MCI": {
+   "cs": 33.0,
+   "fix": "v TOT",
+   "ga": 1.11,
+   "gf": 2.02
+  },
+  "MUN": {
+   "cs": 13,
+   "fix": "@ BHA",
+   "ga": 2.01,
+   "gf": 1.25
+  },
+  "NEW": {
+   "cs": 15,
+   "fix": "@ CHE",
+   "ga": 1.91,
+   "gf": 1.2
+  },
+  "NFO": {
+   "cs": 38.0,
+   "fix": "v FUL",
+   "ga": 0.96,
+   "gf": 1.58
+  },
+  "SUN": {
+   "cs": 41.0,
+   "fix": "v HUL",
+   "ga": 0.89,
+   "gf": 1.4
+  },
+  "TOT": {
+   "cs": 13,
+   "fix": "@ MCI",
+   "ga": 2.02,
+   "gf": 1.11
+  }
+ },
+ "deadline": "2027-01-01T18:30:00.000Z",
+ "defcon": [
+  {
+   "player": "Thomas",
+   "pos": "DEF",
+   "rank": 1,
+   "team": "COV"
+  },
+  {
+   "player": "Richards",
+   "pos": "DEF",
+   "rank": 2,
+   "team": "CRY"
+  },
+  {
+   "player": "Pinnock",
+   "pos": "DEF",
+   "rank": 3,
+   "team": "COV"
+  },
+  {
+   "player": "Branthwaite",
+   "pos": "DEF",
+   "rank": 4,
+   "team": "EVE"
+  },
+  {
+   "player": "Tarkowski",
+   "pos": "DEF",
+   "rank": 5,
+   "team": "EVE"
+  },
+  {
+   "player": "Canvot",
+   "pos": "DEF",
+   "rank": 6,
+   "team": "CRY"
+  },
+  {
+   "player": "Disasi",
+   "pos": "DEF",
+   "rank": 7,
+   "team": "CRY"
+  },
+  {
+   "player": "Affengruber",
+   "pos": "DEF",
+   "rank": 8,
+   "team": "FUL"
+  },
+  {
+   "player": "Diop",
+   "pos": "DEF",
+   "rank": 9,
+   "team": "IPS"
+  },
+  {
+   "player": "O'Shea",
+   "pos": "DEF",
+   "rank": 10,
+   "team": "IPS"
+  },
+  {
+   "player": "Botman",
+   "pos": "DEF",
+   "rank": 11,
+   "team": "NEW"
+  },
+  {
+   "player": "Garner",
+   "pos": "MID",
+   "rank": 12,
+   "team": "EVE"
+  },
+  {
+   "player": "Silva",
+   "pos": "DEF",
+   "rank": 13,
+   "team": "BOU"
+  },
+  {
+   "player": "Hill",
+   "pos": "DEF",
+   "rank": 14,
+   "team": "BOU"
+  },
+  {
+   "player": "Muharemović",
+   "pos": "DEF",
+   "rank": 15,
+   "team": "LEE"
+  }
+ ],
+ "generated": "2027-01-01T16:58:06.154Z",
+ "goals": [
+  {
+   "player": "Haaland",
+   "pos": "FWD",
+   "rank": 1,
+   "team": "MCI"
+  },
+  {
+   "player": "Isak",
+   "pos": "FWD",
+   "rank": 2,
+   "team": "LIV"
+  },
+  {
+   "player": "Thiago",
+   "pos": "FWD",
+   "rank": 3,
+   "team": "BRE"
+  },
+  {
+   "player": "Gyökeres",
+   "pos": "FWD",
+   "rank": 4,
+   "team": "ARS"
+  },
+  {
+   "player": "Calvert-Lewin",
+   "pos": "FWD",
+   "rank": 5,
+   "team": "LEE"
+  },
+  {
+   "player": "João Pedro",
+   "pos": "FWD",
+   "rank": 6,
+   "team": "CHE"
+  },
+  {
+   "player": "Delap",
+   "pos": "FWD",
+   "rank": 7,
+   "team": "NFO"
+  },
+  {
+   "player": "Palmer",
+   "pos": "MID",
+   "rank": 8,
+   "team": "CHE"
+  },
+  {
+   "player": "Isidor",
+   "pos": "FWD",
+   "rank": 9,
+   "team": "SUN"
+  },
+  {
+   "player": "Wirtz",
+   "pos": "MID",
+   "rank": 10,
+   "team": "LIV"
+  },
+  {
+   "player": "Gibbs-White",
+   "pos": "MID",
+   "rank": 11,
+   "team": "NFO"
+  },
+  {
+   "player": "N.Jackson",
+   "pos": "FWD",
+   "rank": 12,
+   "team": "AVL"
+  },
+  {
+   "player": "Evanilson",
+   "pos": "FWD",
+   "rank": 13,
+   "team": "BOU"
+  },
+  {
+   "player": "Barcola",
+   "pos": "MID",
+   "rank": 14,
+   "team": "LIV"
+  },
+  {
+   "player": "Eze",
+   "pos": "MID",
+   "rank": 15,
+   "team": "ARS"
+  }
+ ],
+ "gw": 19,
+ "prev": {
   "ARS": {
    "cs": 55.0,
    "fix": "v IPS",
@@ -213,314 +522,5 @@
    "gf": 1.13
   }
  },
- "deadline": "2027-01-01T18:30:00.000Z",
- "defcon": [
-  {
-   "player": "Thomas",
-   "pos": "DEF",
-   "rank": 1,
-   "team": "COV"
-  },
-  {
-   "player": "Richards",
-   "pos": "DEF",
-   "rank": 2,
-   "team": "CRY"
-  },
-  {
-   "player": "Pinnock",
-   "pos": "DEF",
-   "rank": 3,
-   "team": "COV"
-  },
-  {
-   "player": "Branthwaite",
-   "pos": "DEF",
-   "rank": 4,
-   "team": "EVE"
-  },
-  {
-   "player": "Tarkowski",
-   "pos": "DEF",
-   "rank": 5,
-   "team": "EVE"
-  },
-  {
-   "player": "Canvot",
-   "pos": "DEF",
-   "rank": 6,
-   "team": "CRY"
-  },
-  {
-   "player": "Disasi",
-   "pos": "DEF",
-   "rank": 7,
-   "team": "CRY"
-  },
-  {
-   "player": "Affengruber",
-   "pos": "DEF",
-   "rank": 8,
-   "team": "FUL"
-  },
-  {
-   "player": "Diop",
-   "pos": "DEF",
-   "rank": 9,
-   "team": "IPS"
-  },
-  {
-   "player": "O'Shea",
-   "pos": "DEF",
-   "rank": 10,
-   "team": "IPS"
-  },
-  {
-   "player": "Botman",
-   "pos": "DEF",
-   "rank": 11,
-   "team": "NEW"
-  },
-  {
-   "player": "Garner",
-   "pos": "MID",
-   "rank": 12,
-   "team": "EVE"
-  },
-  {
-   "player": "Silva",
-   "pos": "DEF",
-   "rank": 13,
-   "team": "BOU"
-  },
-  {
-   "player": "Hill",
-   "pos": "DEF",
-   "rank": 14,
-   "team": "BOU"
-  },
-  {
-   "player": "Muharemović",
-   "pos": "DEF",
-   "rank": 15,
-   "team": "LEE"
-  }
- ],
- "generated": "2027-01-01T13:00:25.248Z",
- "goals": [
-  {
-   "player": "Haaland",
-   "pos": "FWD",
-   "rank": 1,
-   "team": "MCI"
-  },
-  {
-   "player": "Isak",
-   "pos": "FWD",
-   "rank": 2,
-   "team": "LIV"
-  },
-  {
-   "player": "Thiago",
-   "pos": "FWD",
-   "rank": 3,
-   "team": "BRE"
-  },
-  {
-   "player": "Gyökeres",
-   "pos": "FWD",
-   "rank": 4,
-   "team": "ARS"
-  },
-  {
-   "player": "Calvert-Lewin",
-   "pos": "FWD",
-   "rank": 5,
-   "team": "LEE"
-  },
-  {
-   "player": "João Pedro",
-   "pos": "FWD",
-   "rank": 6,
-   "team": "CHE"
-  },
-  {
-   "player": "Delap",
-   "pos": "FWD",
-   "rank": 7,
-   "team": "NFO"
-  },
-  {
-   "player": "Wirtz",
-   "pos": "MID",
-   "rank": 8,
-   "team": "LIV"
-  },
-  {
-   "player": "Gibbs-White",
-   "pos": "MID",
-   "rank": 9,
-   "team": "NFO"
-  },
-  {
-   "player": "Palmer",
-   "pos": "MID",
-   "rank": 10,
-   "team": "CHE"
-  },
-  {
-   "player": "Isidor",
-   "pos": "FWD",
-   "rank": 11,
-   "team": "SUN"
-  },
-  {
-   "player": "N.Jackson",
-   "pos": "FWD",
-   "rank": 12,
-   "team": "AVL"
-  },
-  {
-   "player": "Evanilson",
-   "pos": "FWD",
-   "rank": 13,
-   "team": "BOU"
-  },
-  {
-   "player": "Hinshelwood",
-   "pos": "MID",
-   "rank": 14,
-   "team": "BHA"
-  },
-  {
-   "player": "Eze",
-   "pos": "MID",
-   "rank": 15,
-   "team": "ARS"
-  }
- ],
- "gw": 19,
- "prev": {
-  "ARS": {
-   "cs": 54.0,
-   "fix": "v IPS",
-   "ga": 0.62,
-   "gf": 2.82
-  },
-  "AVL": {
-   "cs": 18,
-   "fix": "@ BOU",
-   "ga": 1.69,
-   "gf": 1.47
-  },
-  "BHA": {
-   "cs": 29.0,
-   "fix": "v MUN",
-   "ga": 1.25,
-   "gf": 1.95
-  },
-  "BOU": {
-   "cs": 23,
-   "fix": "v AVL",
-   "ga": 1.47,
-   "gf": 1.69
-  },
-  "BRE": {
-   "cs": 34.0,
-   "fix": "v CRY",
-   "ga": 1.08,
-   "gf": 2.05
-  },
-  "CHE": {
-   "cs": 30.0,
-   "fix": "v NEW",
-   "ga": 1.2,
-   "gf": 1.93
-  },
-  "COV": {
-   "cs": 6,
-   "fix": "@ LIV",
-   "ga": 2.8,
-   "gf": 0.87
-  },
-  "CRY": {
-   "cs": 13,
-   "fix": "@ BRE",
-   "ga": 2.05,
-   "gf": 1.08
-  },
-  "EVE": {
-   "cs": 22,
-   "fix": "@ LEE",
-   "ga": 1.5,
-   "gf": 0.86
-  },
-  "FUL": {
-   "cs": 21,
-   "fix": "@ NFO",
-   "ga": 1.58,
-   "gf": 0.97
-  },
-  "HUL": {
-   "cs": 24.0,
-   "fix": "@ SUN",
-   "ga": 1.41,
-   "gf": 0.91
-  },
-  "IPS": {
-   "cs": 6,
-   "fix": "@ ARS",
-   "ga": 2.82,
-   "gf": 0.62
-  },
-  "LEE": {
-   "cs": 42.0,
-   "fix": "v EVE",
-   "ga": 0.86,
-   "gf": 1.5
-  },
-  "LIV": {
-   "cs": 42.0,
-   "fix": "v COV",
-   "ga": 0.87,
-   "gf": 2.8
-  },
-  "MCI": {
-   "cs": 32.0,
-   "fix": "v TOT",
-   "ga": 1.13,
-   "gf": 1.99
-  },
-  "MUN": {
-   "cs": 14,
-   "fix": "@ BHA",
-   "ga": 1.95,
-   "gf": 1.25
-  },
-  "NEW": {
-   "cs": 15,
-   "fix": "@ CHE",
-   "ga": 1.93,
-   "gf": 1.2
-  },
-  "NFO": {
-   "cs": 38.0,
-   "fix": "v FUL",
-   "ga": 0.97,
-   "gf": 1.58
-  },
-  "SUN": {
-   "cs": 40.0,
-   "fix": "v HUL",
-   "ga": 0.91,
-   "gf": 1.41
-  },
-  "TOT": {
-   "cs": 14,
-   "fix": "@ MCI",
-   "ga": 1.99,
-   "gf": 1.13
-  }
- },
- "prevGenerated": "2027-01-01T09:03:36.714Z"
+ "prevGenerated": "2027-01-01T13:00:25.248Z"
 }
