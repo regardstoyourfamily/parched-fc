@@ -1,6 +1,6 @@
 {
- "fetched": "02 Jan 3:58am",
- "fetched_utc": "2027-01-01T16:58:06Z",
+ "fetched": "02 Jan 7:54am",
+ "fetched_utc": "2027-01-01T20:54:13Z",
  "gw": 19,
  "kickoffs": {
   "ARS": "Sun 2:00am",
@@ -3643,7 +3643,7 @@
    "status": "a",
    "team": "EVE",
    "xa": "1.91",
-   "xg": "0.90"
+   "xg": "0.96"
   },
   {
    "chance": null,
@@ -3670,8 +3670,8 @@
    "second": "Alcaraz Durán",
    "status": "a",
    "team": "EVE",
-   "xa": "0.11",
-   "xg": "1.02"
+   "xa": "0.12",
+   "xg": "1.14"
   },
   {
    "chance": 100,
@@ -3712,7 +3712,7 @@
    "second": "Röhl",
    "status": "a",
    "team": "EVE",
-   "xa": "0.47",
+   "xa": "0.48",
    "xg": "0.11"
   },
   {
@@ -5196,8 +5196,8 @@
    "second": "Bogle",
    "status": "a",
    "team": "LEE",
-   "xa": "1.48",
-   "xg": "2.89"
+   "xa": "1.49",
+   "xg": "2.93"
   },
   {
    "chance": 100,
@@ -5210,7 +5210,7 @@
    "second": "Gudmundsson",
    "status": "a",
    "team": "LEE",
-   "xa": "0.67",
+   "xa": "0.69",
    "xg": "0.30"
   },
   {
@@ -5224,7 +5224,7 @@
    "second": "Justin",
    "status": "a",
    "team": "LEE",
-   "xa": "1.69",
+   "xa": "2.20",
    "xg": "1.36"
   },
   {
@@ -5252,7 +5252,7 @@
    "second": "Muharemović",
    "status": "a",
    "team": "LEE",
-   "xa": "0.43",
+   "xa": "0.44",
    "xg": "1.22"
   },
   {
@@ -5280,8 +5280,8 @@
    "second": "Okafor",
    "status": "a",
    "team": "LEE",
-   "xa": "0.92",
-   "xg": "1.63"
+   "xa": "0.93",
+   "xg": "2.03"
   },
   {
    "chance": 0,
@@ -5308,7 +5308,7 @@
    "second": "Ampadu",
    "status": "a",
    "team": "LEE",
-   "xa": "1.30",
+   "xa": "1.31",
    "xg": "0.61"
   },
   {
@@ -5322,8 +5322,8 @@
    "second": "Longstaff",
    "status": "a",
    "team": "LEE",
-   "xa": "1.16",
-   "xg": "1.13"
+   "xa": "1.19",
+   "xg": "1.17"
   },
   {
    "chance": 0,
@@ -5392,7 +5392,7 @@
    "second": "Ao",
    "status": "a",
    "team": "LEE",
-   "xa": "0.41",
+   "xa": "0.43",
    "xg": "2.04"
   },
   {
@@ -5406,8 +5406,8 @@
    "second": "Calvert-Lewin",
    "status": "a",
    "team": "LEE",
-   "xa": "0.78",
-   "xg": "10.98"
+   "xa": "0.79",
+   "xg": "12.25"
   },
   {
    "chance": 100,
