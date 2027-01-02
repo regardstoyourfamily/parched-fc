@@ -1,6 +1,6 @@
 {
- "fetched": "02 Jan 12:18pm",
- "fetched_utc": "2027-01-02T01:18:34Z",
+ "fetched": "02 Jan 3:59pm",
+ "fetched_utc": "2027-01-02T04:59:39Z",
  "gw": 19,
  "kickoffs": {
   "ARS": "Sun 2:00am",
@@ -3615,7 +3615,7 @@
    "status": "a",
    "team": "EVE",
    "xa": "2.72",
-   "xg": "3.61"
+   "xg": "3.58"
   },
   {
    "chance": 100,
@@ -3643,7 +3643,7 @@
    "status": "a",
    "team": "EVE",
    "xa": "2.04",
-   "xg": "0.99"
+   "xg": "1.01"
   },
   {
    "chance": null,
@@ -3671,7 +3671,7 @@
    "status": "a",
    "team": "EVE",
    "xa": "0.13",
-   "xg": "1.20"
+   "xg": "1.21"
   },
   {
    "chance": 100,
@@ -5196,7 +5196,7 @@
    "second": "Bogle",
    "status": "a",
    "team": "LEE",
-   "xa": "1.57",
+   "xa": "1.54",
    "xg": "2.97"
   },
   {
@@ -5280,8 +5280,8 @@
    "second": "Okafor",
    "status": "a",
    "team": "LEE",
-   "xa": "1.04",
-   "xg": "2.03"
+   "xa": "0.96",
+   "xg": "1.91"
   },
   {
    "chance": 0,
@@ -5308,7 +5308,7 @@
    "second": "Ampadu",
    "status": "a",
    "team": "LEE",
-   "xa": "1.35",
+   "xa": "1.36",
    "xg": "0.61"
   },
   {
@@ -5322,7 +5322,7 @@
    "second": "Longstaff",
    "status": "a",
    "team": "LEE",
-   "xa": "1.28",
+   "xa": "1.27",
    "xg": "1.17"
   },
   {
@@ -5393,7 +5393,7 @@
    "status": "a",
    "team": "LEE",
    "xa": "0.44",
-   "xg": "2.25"
+   "xg": "2.24"
   },
   {
    "chance": 100,
@@ -5407,7 +5407,7 @@
    "status": "a",
    "team": "LEE",
    "xa": "0.79",
-   "xg": "12.39"
+   "xg": "12.29"
   },
   {
    "chance": 100,

@@ -1,5 +1,5 @@
 {
- "computed_at": "2027-01-02T00:30:08.941Z",
+ "computed_at": "2027-01-02T04:45:06.968Z",
  "credit": "Projections: FPL Cat model, https://fplcat.com. Trial record for our league's owned players only.",
  "gw": 20,
  "missed": [
@@ -277,7 +277,7 @@
   },
   {
    "base": 0.39,
-   "cat": 0.9,
+   "cat": 0.91,
    "club": "MUN",
    "id": 429,
    "name": "Rashford"
