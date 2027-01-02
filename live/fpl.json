@@ -1,6 +1,6 @@
 {
- "fetched": "02 Jan 7:54am",
- "fetched_utc": "2027-01-01T20:54:13Z",
+ "fetched": "02 Jan 11:49am",
+ "fetched_utc": "2027-01-02T00:49:29Z",
  "gw": 19,
  "kickoffs": {
   "ARS": "Sun 2:00am",
@@ -193,10 +193,10 @@
    "dfk": 2,
    "id": 12,
    "name": "Saka",
-   "news": "Thigh injury - Expected back 2 Jan",
+   "news": "Thigh injury - 50% chance of playing",
    "pen": 1,
    "second": "Saka",
-   "status": "i",
+   "status": "d",
    "team": "ARS",
    "xa": "1.20",
    "xg": "3.63"
@@ -1887,10 +1887,10 @@
    "dfk": null,
    "id": 137,
    "name": "Tzimas",
-   "news": "Lack of match fitness - 50% chance of playing",
+   "news": "Lack of match fitness - Expected back 5 Jan",
    "pen": null,
    "second": "Tzimas",
-   "status": "d",
+   "status": "i",
    "team": "BHA",
    "xa": "0.00",
    "xg": "0.00"
@@ -3516,7 +3516,7 @@
    "second": "Tarkowski",
    "status": "a",
    "team": "EVE",
-   "xa": "0.22",
+   "xa": "0.25",
    "xg": "0.24"
   },
   {
@@ -3544,8 +3544,8 @@
    "second": "Keane",
    "status": "a",
    "team": "EVE",
-   "xa": "0.02",
-   "xg": "0.18"
+   "xa": "0.10",
+   "xg": "0.22"
   },
   {
    "chance": null,
@@ -3572,7 +3572,7 @@
    "second": "Mykolenko",
    "status": "a",
    "team": "EVE",
-   "xa": "1.10",
+   "xa": "1.20",
    "xg": "0.38"
   },
   {
@@ -3614,8 +3614,8 @@
    "second": "Dewsbury-Hall",
    "status": "a",
    "team": "EVE",
-   "xa": "2.71",
-   "xg": "3.41"
+   "xa": "2.72",
+   "xg": "3.61"
   },
   {
    "chance": 100,
@@ -3628,7 +3628,7 @@
    "second": "Grealish",
    "status": "a",
    "team": "EVE",
-   "xa": "1.97",
+   "xa": "1.98",
    "xg": "0.41"
   },
   {
@@ -3642,8 +3642,8 @@
    "second": "Garner",
    "status": "a",
    "team": "EVE",
-   "xa": "1.91",
-   "xg": "0.96"
+   "xa": "2.04",
+   "xg": "0.99"
   },
   {
    "chance": null,
@@ -3670,8 +3670,8 @@
    "second": "Alcaraz Durán",
    "status": "a",
    "team": "EVE",
-   "xa": "0.12",
-   "xg": "1.14"
+   "xa": "0.13",
+   "xg": "1.20"
   },
   {
    "chance": 100,
@@ -3685,7 +3685,7 @@
    "status": "a",
    "team": "EVE",
    "xa": "0.89",
-   "xg": "1.38"
+   "xg": "1.49"
   },
   {
    "chance": null,
@@ -3755,7 +3755,7 @@
    "status": "a",
    "team": "EVE",
    "xa": "0.52",
-   "xg": "10.00"
+   "xg": "10.09"
   },
   {
    "chance": null,
@@ -5140,8 +5140,8 @@
    "second": "Wilson",
    "status": "a",
    "team": "LEE",
-   "xa": "1.41",
-   "xg": "0.96"
+   "xa": "1.42",
+   "xg": "1.20"
   },
   {
    "chance": 0,
@@ -5196,8 +5196,8 @@
    "second": "Bogle",
    "status": "a",
    "team": "LEE",
-   "xa": "1.49",
-   "xg": "2.93"
+   "xa": "1.57",
+   "xg": "2.97"
   },
   {
    "chance": 100,
@@ -5252,7 +5252,7 @@
    "second": "Muharemović",
    "status": "a",
    "team": "LEE",
-   "xa": "0.44",
+   "xa": "0.45",
    "xg": "1.22"
   },
   {
@@ -5266,8 +5266,8 @@
    "second": "Stach",
    "status": "a",
    "team": "LEE",
-   "xa": "0.78",
-   "xg": "1.80"
+   "xa": "0.90",
+   "xg": "1.84"
   },
   {
    "chance": 100,
@@ -5280,7 +5280,7 @@
    "second": "Okafor",
    "status": "a",
    "team": "LEE",
-   "xa": "0.93",
+   "xa": "1.04",
    "xg": "2.03"
   },
   {
@@ -5308,7 +5308,7 @@
    "second": "Ampadu",
    "status": "a",
    "team": "LEE",
-   "xa": "1.31",
+   "xa": "1.35",
    "xg": "0.61"
   },
   {
@@ -5322,7 +5322,7 @@
    "second": "Longstaff",
    "status": "a",
    "team": "LEE",
-   "xa": "1.19",
+   "xa": "1.28",
    "xg": "1.17"
   },
   {
@@ -5392,8 +5392,8 @@
    "second": "Ao",
    "status": "a",
    "team": "LEE",
-   "xa": "0.43",
-   "xg": "2.04"
+   "xa": "0.44",
+   "xg": "2.25"
   },
   {
    "chance": 100,
@@ -5407,7 +5407,7 @@
    "status": "a",
    "team": "LEE",
    "xa": "0.79",
-   "xg": "12.25"
+   "xg": "12.39"
   },
   {
    "chance": 100,
@@ -5462,7 +5462,7 @@
    "second": "Trafford",
    "status": "a",
    "team": "LEE",
-   "xa": "0.02",
+   "xa": "0.03",
    "xg": "0.00"
   },
   {
@@ -5476,7 +5476,7 @@
    "second": "Elvedi",
    "status": "a",
    "team": "LEE",
-   "xa": "0.98",
+   "xa": "0.99",
    "xg": "1.02"
   },
   {
@@ -8243,10 +8243,10 @@
    "dfk": null,
    "id": 543,
    "name": "Diarra",
-   "news": "Unspecified injury - 50% chance of playing",
+   "news": "Unspecified injury - Unknown return date",
    "pen": 2,
    "second": "Diarra",
-   "status": "d",
+   "status": "i",
    "team": "SUN",
    "xa": "0.64",
    "xg": "0.24"
