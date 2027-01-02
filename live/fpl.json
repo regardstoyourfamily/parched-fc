@@ -1,6 +1,6 @@
 {
- "fetched": "02 Jan 7:57pm",
- "fetched_utc": "2027-01-02T08:57:38Z",
+ "fetched": "03 Jan 12:04am",
+ "fetched_utc": "2027-01-02T13:04:30Z",
  "gw": 19,
  "kickoffs": {
   "ARS": "Sun 2:00am",
@@ -1612,7 +1612,7 @@
    "second": "Kadıoğlu",
    "status": "a",
    "team": "BHA",
-   "xa": "1.04",
+   "xa": "1.06",
    "xg": "0.31"
   },
   {
@@ -1626,7 +1626,7 @@
    "second": "Boscagli",
    "status": "a",
    "team": "BHA",
-   "xa": "1.70",
+   "xa": "1.73",
    "xg": "0.49"
   },
   {
@@ -1641,7 +1641,7 @@
    "status": "a",
    "team": "BHA",
    "xa": "3.79",
-   "xg": "4.04"
+   "xg": "4.54"
   },
   {
    "chance": 0,
@@ -1739,7 +1739,7 @@
    "status": "a",
    "team": "BHA",
    "xa": "0.42",
-   "xg": "4.69"
+   "xg": "4.71"
   },
   {
    "chance": null,
@@ -1794,8 +1794,8 @@
    "second": "Gómez Amarilla",
    "status": "a",
    "team": "BHA",
-   "xa": "2.69",
-   "xg": "3.64"
+   "xa": "2.72",
+   "xg": "3.69"
   },
   {
    "chance": 0,
@@ -1906,7 +1906,7 @@
    "second": "Kostoulas",
    "status": "a",
    "team": "BHA",
-   "xa": "0.67",
+   "xa": "0.68",
    "xg": "4.82"
   },
   {
@@ -1948,7 +1948,7 @@
    "second": "Vušković",
    "status": "a",
    "team": "BHA",
-   "xa": "0.47",
+   "xa": "0.49",
    "xg": "1.78"
   },
   {
@@ -2032,7 +2032,7 @@
    "second": "Andrés Baixauli",
    "status": "a",
    "team": "BHA",
-   "xa": "0.62",
+   "xa": "0.73",
    "xg": "0.93"
   },
   {
@@ -6372,7 +6372,7 @@
    "second": "Tielemans",
    "status": "a",
    "team": "MUN",
-   "xa": "1.41",
+   "xa": "1.42",
    "xg": "1.24"
   },
   {
@@ -6471,7 +6471,7 @@
    "status": "a",
    "team": "MUN",
    "xa": "1.36",
-   "xg": "0.67"
+   "xg": "0.81"
   },
   {
    "chance": 100,
@@ -6540,7 +6540,7 @@
    "second": "Mazraoui",
    "status": "a",
    "team": "MUN",
-   "xa": "0.22",
+   "xa": "0.23",
    "xg": "0.27"
   },
   {
@@ -6582,7 +6582,7 @@
    "second": "Borges Fernandes",
    "status": "a",
    "team": "MUN",
-   "xa": "4.70",
+   "xa": "4.73",
    "xg": "7.50"
   },
   {
@@ -6596,7 +6596,7 @@
    "second": "Mbeumo",
    "status": "a",
    "team": "MUN",
-   "xa": "2.65",
+   "xa": "2.76",
    "xg": "7.09"
   },
   {
@@ -6624,8 +6624,8 @@
    "second": "Rashford",
    "status": "a",
    "team": "MUN",
-   "xa": "1.63",
-   "xg": "1.79"
+   "xa": "1.71",
+   "xg": "1.94"
   },
   {
    "chance": 0,
@@ -6666,7 +6666,7 @@
    "second": "Mainoo",
    "status": "a",
    "team": "MUN",
-   "xa": "1.20",
+   "xa": "1.21",
    "xg": "0.69"
   },
   {
