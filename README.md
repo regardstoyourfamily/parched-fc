@@ -64,3 +64,7 @@ Ours on Lineup, theirs on Opponent, once a match has kicked off. Points typed pe
 Save `Current!A1:AX900` from the Vault as JSON, then `python scripts/vault.py current.json players.json owners.json` and `python scripts/weekly.py players.json owners.json <round>`. The ladder isn't in the Vault.
 
 After any change to data.js, sc.js or league.js, bump the `?v=` stamp on their script tags in index.html, or browsers can keep the old copy for about 10 minutes.
+
+## Gameweek tab
+
+Solio's fixtures (projected goals, clean-sheet chance) and its top 15 for goals, assists and DefCon, tagged with the owner from sc.js. `v` on each list row in live/solio.json is the projected figure. FPL-scored lists (points, captains, bonus, transfers) are left out on purpose.

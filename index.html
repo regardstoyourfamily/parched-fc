@@ -122,6 +122,21 @@
   .pin { width: 64px; height: 40px; margin: 4px 0; box-sizing: border-box; padding: 0 8px; border: 1px solid #48484A; border-radius: 10px; background: #2C2C2E; color: var(--text); font: inherit; font-size: 17px; font-weight: 600; text-align: center; -moz-appearance: textfield; }
   .pin::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   .pin:focus { outline: 2px solid var(--orange); }
+  #gameweek .chips { display:flex; gap:8px; padding:12px 20px 0; }
+  #gameweek .chips button { font:inherit; font-size:14px; font-weight:600; min-height:36px; padding:0 14px; border-radius:18px; border:0; background:var(--card); color:var(--text); }
+  #gameweek .chips button.on { background:var(--orange); color:#000; }
+  #gameweek .seg button { flex:1; border-radius:10px; }
+  .gm { background:var(--card); border-radius:14px; padding:12px 14px; margin-bottom:10px; }
+  .gh, .gt { display:grid; grid-template-columns:1fr 70px 84px; align-items:center; }
+  .gh { font-size:12px; color:var(--muted); padding-bottom:6px; } .gh span+span, .gt span { text-align:right; }
+  .gt { grid-template-columns:4px 1fr 70px 84px; column-gap:0; min-height:30px; font-variant-numeric:tabular-nums; }
+  .gt i { height:16px; border-radius:2px; } .gt b { padding-left:10px; font-size:16px; } .gt span { font-weight:600; } .gt em { font-style:normal; font-size:9px; margin-left:3px; }
+  .gm p { margin:8px 0 0; padding-top:8px; border-top:.5px solid #3A3A3C; font-size:13px; color:var(--muted); } .gm p+p { border:0; padding-top:0; margin-top:3px; } .gm p b { margin-right:4px; color:var(--text); }
+  .tag.free { color:#30D158; border:1px solid #1E5B30; background:#0D2414; }
+  nav a { min-width:64px; }
+  .pl { flex:1; min-width:0; } .pl .lkn { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .pl small { display:block; font-size:12px; color:var(--muted); }
+  #gameweek .chips button { white-space:nowrap; } #gameweek .chips:not(.seg) { gap:6px; } #gameweek .chips:not(.seg) button { padding:0 12px; }
+  #gameweek .erow { cursor:default; min-height:54px; } #gameweek button { cursor:pointer; }
 </style>
 </head>
 <body>
@@ -130,12 +145,14 @@
   <main id="opponent" hidden></main>
   <main id="lockout" hidden></main>
   <main id="watch" hidden></main>
+  <main id="gameweek" hidden></main>
 </div>
 <nav aria-label="Tabs"><div class="wrap">
   <a href="#lineup" data-tab="lineup"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12h18"/><circle cx="12" cy="12" r="3"/></svg>Lineup</a>
   <a href="#opponent" data-tab="opponent"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="m5 14 4 4M7 17l-3 3M3 19l2 2"/></svg>Opponent</a>
   <a href="#lockout" data-tab="lockout"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><path d="M12 15v2"/></svg>Lockout</a>
   <a href="#watch" data-tab="watch"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Watch</a>
+  <a href="#gameweek" data-tab="gameweek"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Gameweek</a>
 </div></nav>
 
 <script src="data.js?v=20261231-2"></script>
@@ -898,7 +915,41 @@
       <div class="section" style="padding-top:28px"><div class="label">EMERGING</div><p class="why" style="padding:0 4px 8px;font-size:12px">Rising average, base or minutes, or a strong fixture run. Compared with our weakest player in that position on season and last-5 average. ${runNote}</p></div><div class="cards" style="padding-top:0">${eCards}</div>` + catCredit();
   }
 
-  const views = { lineup, opponent, lockout, watch };
+  // ---------- Gameweek: Solio's fixtures and top-player lists, tagged with who owns whom ----------
+  let gwView = 'fixtures', gwList = 'goals', gwFree = false;
+  function ownerOf(r) {
+    const hit = p => r.team === p.club && (surname(r.player) === surname(p.name) || norm(r.player).includes(surname(p.name)));
+    for (const t in SC.teams) { const p = SC.teams[t].find(hit); if (p) return { t, p }; }
+    const f = D.fa.find(hit); return { t: null, p: f };
+  }
+  const mgr = t => t === SC.myTeam ? 'Ours' : LG && LG.teams[t] ? LG.teams[t].manager : 'Owned';
+  function gwFixtures() {
+    const opp = currentOpp().id, mine = D.squad, theirs = SC.teams[opp], M = {};
+    for (const k in L.clubs) { const c = L.clubs[k]; if (/^v [A-Z]{3}$/.test(c.fix || '') && L.clubs[c.fix.slice(2)]) M[k] = { h: k, a: c.fix.slice(2), at: c.at, ko: c.ko }; }
+    const mv = (k, f) => { const a = L.clubs[k][f], b = L.prev[k] && L.prev[k][f], m = f === 'cs' ? 2 : .05; return b == null || Math.abs(a - b) < m ? '' : a > b ? '<em style="color:#30D158">▲</em>' : '<em style="color:#FF6961">▼</em>'; };
+    const side = k => { const c = L.clubs[k]; return `<div class="gt"><i style="background:${color(k)}"></i><b>${k}</b><span>${c.gf.toFixed(2)}${mv(k, 'gf')}</span><span>${Math.round(c.cs)}%${mv(k, 'cs')}</span></div>`; };
+    const names = (sq, m) => sq.filter(p => p.club === m.h || p.club === m.a).map(p => p.name).join(', ');
+    if (!L.live || !Object.keys(M).length) return '<p class="why">Solio\u2019s fixtures aren\u2019t loaded yet. They refresh every 4 hours.</p>';
+    return Object.values(M).sort((a, b) => (a.at || 'z').localeCompare(b.at || 'z')).map(m => {
+      const us = names(mine, m), th = names(theirs, m), started = Date.parse(m.at) <= Date.now();
+      return `<div class="gm"${started ? ' style="opacity:.55"' : ''}><div class="gh"><span>${esc(m.ko)}${started ? ' · Started' : ''}</span><span>Goals</span><span>Clean sheet</span></div>${side(m.h)}${side(m.a)}${us ? `<p><b style="color:var(--orange)">Ours</b> ${esc(us)}</p>` : ''}${th ? `<p><b>${esc(mgr(opp))}</b> ${esc(th)}</p>` : ''}</div>`;
+    }).join('');
+  }
+  function gwPlayers() {
+    const unit = { goals: 'Projected goals', assists: 'Projected assists', defcon: 'Chance of FPL\u2019s defensive bonus' };
+    const rows = (L.lists[gwList] || []).map(r => ({ r, o: ownerOf(r) })).filter(x => !gwFree || !x.o.t);
+    return `<div class="chips">${[['goals', 'Goals'], ['assists', 'Assists'], ['defcon', 'Defence']].map(([k, n]) => `<button type="button" class="${gwList === k ? 'on' : ''}" data-gl="${k}">${n}</button>`).join('')}<button type="button" class="${gwFree ? 'on' : ''}" data-gf style="margin-left:auto">Free only</button></div>
+    <div class="section" style="padding-top:12px"><div class="label">${unit[gwList].toUpperCase()}</div><div class="list">${rows.map(({ r, o }) => { const c = L.clubs[r.team] || {}; return `<div class="erow"><span style="width:20px;color:var(--muted)">${r.rank}</span><i style="background:${color(r.team)}"></i><span class="pl"><span class="lkn">${esc(r.player)}</span><small>${r.team} ${esc(c.fix || '')}</small></span><span class="tag ${o.t === SC.myTeam ? 'solio' : o.t ? 'sp' : 'free'}">${o.t ? esc(mgr(o.t)) : 'Free'}</span><b style="width:44px;text-align:right">${r.v == null ? '–' : gwList === 'defcon' ? Math.round(r.v) + '%' : r.v.toFixed(2)}</b></div>`; }).join('') || `<p class="why" style="padding:14px">${L.live ? 'None of Solio\u2019s top 15 are free.' : 'Solio\u2019s lists aren\u2019t loaded yet.'}</p>`}</div><p class="why" style="margin-top:10px">${gwList === 'defcon' ? 'A rough guide only: this is FPL\u2019s defensive bonus, not SuperCoach points. ' : ''}Free means unowned in our last ownership file. Check SuperCoach before you move.</p></div>`;
+  }
+  function gameweek() {
+    return header('Gameweek', `GW${L.gw} · Solio projections`) + `<div class="chips seg">${[['fixtures', 'Fixtures'], ['players', 'Top players']].map(([k, n]) => `<button type="button" class="${gwView === k ? 'on' : ''}" data-gv="${k}">${n}</button>`).join('')}</div>` + (gwView === 'fixtures' ? `<div class="section" style="padding-top:12px">${gwFixtures()}</div>` : gwPlayers());
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-gv],[data-gl],[data-gf]'); if (!b) return;
+    if (b.dataset.gv) gwView = b.dataset.gv; else if (b.dataset.gl) gwList = b.dataset.gl; else gwFree = !gwFree;
+    show(true);
+  });
+  const views = { lineup, opponent, lockout, watch, gameweek };
   function show(keepScroll) {
     const tab = (location.hash || '#lineup').slice(1);
     const t = views[tab] ? tab : 'lineup';

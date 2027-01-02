@@ -123,10 +123,10 @@ def parse_solio(md):
         if c.get("cs") is None and c.get("ga") is not None:
             c["cs"] = round(100 * math.exp(-c["ga"]))  # same Poisson link Solio's own figures follow
 
-    def plist(words):
+    def plist(words, col):
         rows = []
         for row in section(t, words):
-            rows.append({"rank": int(row.get("#", 0) or 0), "player": row.get("Player", ""), "team": row.get("Team", ""), "pos": row.get("Pos", "")})
+            rows.append({"rank": int(row.get("#", 0) or 0), "player": row.get("Player", ""), "team": row.get("Team", ""), "pos": row.get("Pos", ""), "v": num(row.get(col))})
         return rows
 
     return {
@@ -134,9 +134,9 @@ def parse_solio(md):
         "generated": gen.group(1) if gen else None,
         "deadline": deadline.group(1) if deadline else None,
         "clubs": clubs,
-        "goals": plist(["projected goals"]),
-        "assists": plist(["projected assists"]),
-        "defcon": plist(["defcon"]),
+        "goals": plist(["projected goals"], "prG"),
+        "assists": plist(["projected assists"], "prA"),
+        "defcon": plist(["defcon"], "DefCon %"),
     }
 
 
@@ -304,7 +304,7 @@ def main():
     if len(new["clubs"]) < 20:
         print("WARNING: only %d clubs in the Solio feed" % len(new["clubs"]))
     same = old.get("generated") == new["generated"]
-    if not same or set(old.get("clubs", {})) != set(new["clubs"]):  # also rewrite when a parser fix finds more clubs
+    if not same or set(old.get("clubs", {})) != set(new["clubs"]) or "v" not in (old.get("goals") or [{}])[0]:  # also rewrite when a parser fix finds more clubs
         if same:
             new["prev"], new["prevGenerated"] = old.get("prev"), old.get("prevGenerated")
         elif old.get("clubs") and old.get("gw") == new["gw"] and old["clubs"] != new["clubs"]:
